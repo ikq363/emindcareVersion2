@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<title>My Tasks &amp; Reminders · Dashboard · e-MindCare</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 18c-6.6 0-12 5-12 11.2 0 3.8 2 7.2 5 9.2v5.6c0 1.2 1 2.2 2.2 2.2h9.6c1.2 0 2.2-1 2.2-2.2v-5.6c3-2 5-5.4 5-9.2C44 23 38.6 18 32 18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--teal:#0F766E;--teal-light:#14B8A6;--indigo:#4F46E5;--indigo-light:#6366F1;--cyan:#06B6D4;--purple:#8B5CF6;--pink:#EC4899;--emerald:#10B981;--amber:#F59E0B;--rose:#EF4444;--bg:#F4F7FB;--card:#FFF;--card-2:#F8FAFC;--sb:#0F172A;--ink:#0F172A;--soft:#64748B;--light:#94A3B8;--line:rgba(15,23,42,.08);--shadow:0 12px 34px rgba(15,23,42,.06);--sw:274px}
+html[data-theme="dark"]{--bg:#0B1120;--card:#131E33;--card-2:#182640;--sb:#080E1B;--ink:#F1F5F9;--soft:#94A3B8;--light:#64748B;--line:rgba(241,245,249,.1);--shadow:0 18px 46px rgba(0,0,0,.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.55;overflow-x:hidden;transition:background .3s,color .3s}
+.mono{font-family:'JetBrains Mono',monospace}
+.app{display:flex;min-height:100vh}
+.sidebar{width:var(--sw);flex-shrink:0;background:var(--sb);color:#E2E8F0;display:flex;flex-direction:column;height:100vh;position:fixed;left:0;top:0;z-index:80;border-right:1px solid rgba(255,255,255,.06);transition:transform .3s}
+.sb-brand{padding:1rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:.75rem}
+.sb-logo{width:40px;height:40px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--teal-light),var(--indigo));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;overflow:hidden}
+.sb-logo img{width:100%;height:100%;object-fit:cover}
+.sb-brand-text strong{display:block;font-family:'Fraunces',serif;font-size:1rem;font-weight:900;color:#fff;line-height:1.1}
+.sb-brand-text span{font-size:.63rem;color:#5EEAD4;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.sb-search-box{padding:.6rem .75rem .25rem}
+.sb-search-box input{width:100%;padding:.46rem .72rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.75rem;outline:none;font-family:inherit}
+.sb-search-box input:focus{border-color:var(--teal-light)}
+.sb-nav{flex:1;overflow-y:auto;padding:.35rem .65rem 1.4rem}
+.sb-nav::-webkit-scrollbar{width:5px}
+.sb-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:10px}
+.sb-group{font-size:.61rem;font-weight:800;color:#64748B;letter-spacing:1.2px;text-transform:uppercase;padding:.8rem .6rem .28rem}
+.sb-item{width:100%;text-decoration:none;color:#94A3B8;padding:.46rem .68rem;border-radius:10px;font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:.58rem;transition:.2s;margin-bottom:2px}
+.sb-item i{width:16px;text-align:center;font-size:.8rem}
+.sb-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.sb-item.active{background:linear-gradient(120deg,rgba(20,184,166,.24),rgba(99,102,241,.22));color:#5EEAD4;font-weight:700;box-shadow:inset 3px 0 0 var(--teal-light)}
+.sb-footer{padding:.75rem .9rem;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:.6rem}
+.sb-profile-link{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0;text-decoration:none}
+.sb-avatar{width:34px;height:34px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,var(--teal-light),var(--indigo));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sb-avatar img{width:100%;height:100%;object-fit:cover}
+.sb-profile-meta{flex:1;min-width:0}
+.sb-profile-meta strong{display:block;font-size:.76rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-profile-meta span{font-size:.64rem;color:#5EEAD4;font-weight:600}
+.sb-logout{width:31px;height:31px;border-radius:9px;border:1px solid rgba(239,68,68,.3);background:rgba(239,68,68,.12);color:#FCA5A5;cursor:pointer}
+.sb-logout:hover{background:var(--rose);color:#fff}
+.main{flex:1;margin-left:var(--sw);min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(244,247,251,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:.75rem 1.35rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+html[data-theme="dark"] .topbar{background:rgba(11,17,32,.88)}
+.tb-left{display:flex;align-items:center;gap:.75rem}
+.tb-toggle{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tb-title h1{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:900;line-height:1.15}
+.tb-title p{font-size:.72rem;color:var(--soft)}
+.tb-right{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.tb-chip{display:inline-flex;align-items:center;gap:.38rem;padding:.35rem .7rem;border-radius:50px;background:var(--card);border:1px solid var(--line);font-size:.71rem;font-weight:600;color:var(--soft)}
+.tb-chip.clock{font-family:'JetBrains Mono',monospace;color:var(--teal);font-weight:700}
+.tb-icon-btn{width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.2s}
+.tb-icon-btn:hover{border-color:var(--teal);color:var(--teal)}
+.content{padding:1.3rem;max-width:1240px;width:100%;margin:0 auto}
+.hero-banner{border-radius:20px;background:linear-gradient(135deg,#0F766E 0%,#1E3A8A 55%,#4F46E5 100%);color:#fff;padding:1.35rem 1.6rem;margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-banner::after{content:"";position:absolute;right:-35px;top:-35px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%);pointer-events:none}
+.hero-banner h2{font-family:'Fraunces',serif;font-size:1.32rem;font-weight:900;margin-bottom:.2rem}
+.hero-banner p{font-size:.79rem;color:rgba(255,255,255,.86);max-width:610px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.2rem}
+.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.85rem}
+.kpi-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;flex-shrink:0}
+.kpi-meta strong{display:block;font-family:'Fraunces',serif;font-size:1.35rem;font-weight:900;line-height:1.1}
+.kpi-meta span{font-size:.72rem;color:var(--soft);font-weight:600}
+.quick-bar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.75rem .95rem;box-shadow:var(--shadow);margin-bottom:1.1rem;display:flex;gap:.55rem;flex-wrap:wrap;align-items:center}
+.quick-input{flex:1;min-width:220px;padding:.55rem .85rem;border-radius:10px;border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);font-family:inherit;font-size:.82rem;outline:none}
+.quick-input:focus{border-color:var(--teal)}
+.quick-select,.quick-date{padding:.55rem .75rem;border-radius:10px;border:1.5px solid var(--line);background:var(--card-2);color:var(--ink);font-family:inherit;font-size:.78rem;outline:none}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.filter-pills{display:flex;gap:.4rem;flex-wrap:wrap}
+.pill{padding:.46rem .88rem;border-radius:50px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:.75rem;font-weight:700;cursor:pointer;transition:.2s}
+.pill:hover{border-color:var(--teal);color:var(--teal)}
+.pill.active{background:linear-gradient(120deg,var(--teal),var(--indigo));color:#fff;border-color:transparent}
+.search-input{padding:.5rem .85rem;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.78rem;min-width:220px;outline:none}
+.search-input:focus{border-color:var(--teal)}
+.layout-main{display:grid;grid-template-columns:1.5fr .85fr;gap:1.2rem;align-items:start}
+.task-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem 1.2rem;box-shadow:var(--shadow);margin-bottom:.8rem;display:flex;gap:.85rem;align-items:flex-start;position:relative;overflow:hidden;transition:.2s}
+.task-card:hover{transform:translateY(-2px)}
+.task-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
+.task-card.high::before{background:var(--rose)}
+.task-card.medium::before{background:var(--amber)}
+.task-card.completed{opacity:.72}
+.task-card.completed::before{background:var(--emerald)}
+.task-check{width:22px;height:22px;border-radius:7px;border:2px solid var(--light);background:var(--card-2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:transparent;transition:.2s}
+.task-check:hover{border-color:var(--teal)}
+.task-card.completed .task-check{background:var(--emerald);border-color:var(--emerald);color:#fff}
+.task-body{flex:1;min-width:0}
+.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;margin-bottom:.28rem;flex-wrap:wrap}
+.task-title{font-family:'Fraunces',serif;font-size:.98rem;font-weight:900}
+.task-card.completed .task-title{text-decoration:line-through;color:var(--soft)}
+.badges{display:flex;gap:.38rem;flex-wrap:wrap}
+.badge{padding:.16rem .55rem;border-radius:50px;font-size:.61rem;font-weight:800;text-transform:uppercase;letter-spacing:.35px}
+.b-high{background:rgba(239,68,68,.14);color:var(--rose)}
+.b-medium{background:rgba(245,158,11,.15);color:var(--amber)}
+.b-normal{background:rgba(20,184,166,.13);color:var(--teal)}
+.b-cat{background:rgba(79,70,229,.12);color:var(--indigo-light)}
+.b-overdue{background:var(--rose);color:#fff}
+.task-desc{font-size:.77rem;color:var(--soft);margin-bottom:.6rem}
+.task-foot{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;font-size:.71rem;color:var(--soft)}
+.task-actions{display:flex;gap:.35rem}
+.side-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.2rem;box-shadow:var(--shadow);margin-bottom:1.1rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:.7rem;margin-bottom:.85rem;border-bottom:1px solid var(--line)}
+.panel-head h3{font-family:'Fraunces',serif;font-size:.98rem;font-weight:900;display:flex;align-items:center;gap:.45rem}
+.prog-ring-box{display:flex;align-items:center;gap:1rem;padding:.75rem .9rem;border-radius:14px;background:var(--card-2);border:1px solid var(--line);margin-bottom:.85rem}
+.prog-pct{font-family:'Fraunces',serif;font-size:1.65rem;font-weight:900;color:var(--teal)}
+.bar-bg{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:.35rem}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--indigo));transition:.3s}
+.rem-item{padding:.68rem .8rem;border-radius:12px;background:var(--card-2);border-left:3px solid var(--amber);margin-bottom:.52rem;font-size:.75rem}
+.rem-item strong{display:block;font-size:.78rem}.rem-item span{color:var(--soft);font-size:.69rem}
+.btn{padding:.54rem .96rem;border-radius:11px;border:none;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.38rem;transition:.2s;text-decoration:none}
+.btn-xs{padding:.34rem .62rem;font-size:.7rem;border-radius:8px}
+.btn-primary{background:linear-gradient(120deg,var(--teal),var(--indigo));color:#fff}
+.btn-white{background:#fff;color:#0F172A}
+.btn-secondary{background:var(--card-2);color:var(--ink);border:1px solid var(--line)}
+.btn-secondary:hover{border-color:var(--teal);color:var(--teal)}
+.btn-danger-soft{background:rgba(239,68,68,.12);color:var(--rose);border:1px solid rgba(239,68,68,.24)}
+.btn-danger-soft:hover{background:var(--rose);color:#fff}
+.modal{position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.65);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1.1rem}
+.modal.active{display:flex}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.45rem;width:100%;max-width:540px;box-shadow:var(--shadow);max-height:90vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:.75rem;margin-bottom:1rem;border-bottom:1px solid var(--line)}
+.modal-head h3{font-family:'Fraunces',serif;font-size:1.06rem;font-weight:900}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form-group.full{grid-column:1/-1}
+.form-label{display:block;font-size:.67rem;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.7px;margin-bottom:.28rem}
+.input-field,.select-field,.textarea-field{width:100%;padding:.62rem .8rem;background:var(--card-2);border:1.5px solid var(--line);border-radius:10px;color:var(--ink);font-family:inherit;font-size:.82rem;outline:none}
+.input-field:focus,.select-field:focus,.textarea-field:focus{border-color:var(--teal)}
+.textarea-field{min-height:76px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem}
+.toast-container{position:fixed;top:1rem;right:1rem;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
+.toast{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--emerald);border-radius:12px;padding:.78rem .95rem;min-width:250px;max-width:360px;box-shadow:var(--shadow);font-size:.79rem;display:flex;gap:.6rem}
+.toast.error{border-left-color:var(--rose)}.toast.info{border-left-color:var(--cyan)}
+.sb-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:75}.sb-backdrop.active{display:block}
+.empty-box{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:2.2rem 1.2rem;text-align:center;color:var(--soft)}
+@media(max-width:1060px){.layout-main{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.tb-toggle{display:inline-flex;align-items:center;justify-content:center}}
+@media(max-width:600px){.kpi-grid,.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sb-backdrop" id="sbBackdrop" onclick="toggleSidebar(false)"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo" id="sbLogo"><i class="fas fa-brain"></i></div>
+      <div class="sb-brand-text"><strong id="sbBrandName">e-MindCare</strong><span>Counsellor Workspace</span></div>
+    </div>
+    <div class="sb-search-box"><input type="text" id="sbFilter" placeholder="Cari halaman / modul..."></div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-footer">
+      <a href="dashboard-profile.html" class="sb-profile-link">
+        <div class="sb-avatar" id="sbAvatar">K</div>
+        <div class="sb-profile-meta"><strong id="sbProfileName">Kaunselor UBK</strong><span>● Kaunselor Berdaftar</span></div>
+      </a>
+      <button class="sb-logout" onclick="logout()" title="Log Keluar"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="tb-toggle" onclick="toggleSidebar(true)" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <div class="tb-title"><h1>My Tasks &amp; Reminders</h1><p>Senarai tugasan harian, peringatan tindakan susulan kes &amp; pengurusan masa kaunselor</p></div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-chip clock"><i class="fas fa-clock"></i> <span id="liveClock">--:--:--</span></div>
+        <div class="tb-chip"><i class="fas fa-calendar"></i> <span id="liveDate">—</span></div>
+        <div class="tb-chip"><i class="fas fa-moon" style="color:var(--emerald);"></i> <span id="liveHijri">—</span></div>
+        <button class="tb-icon-btn" id="themeToggle" title="Tukar Tema"><i class="fas fa-moon"></i></button>
+        <a href="dashboard-kaunselor.html" class="tb-icon-btn" title="Overview"><i class="fas fa-arrow-left"></i></a>
+        <a href="index.html" class="tb-icon-btn" title="Portal Awam"><i class="fas fa-external-link-alt"></i></a>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="hero-banner">
+        <div>
+          <h2>Perancang Tugasan &amp; Peringatan Kaunselor UBK</h2>
+          <p>Susun keutamaan tindakan susulan kes murid, penyediaan laporan sesi, konsultasi waris dan persiapan program dengan peringatan jadual yang teratur.</p>
+        </div>
+        <button type="button" class="btn btn-white" onclick="openTaskModal()"><i class="fas fa-plus"></i> Tugasan Terperinci</button>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-ico" style="background:linear-gradient(135deg,#0F766E,#14B8A6);"><i class="fas fa-tasks"></i></div><div class="kpi-meta"><strong id="kpiTotal">0</strong><span>Jumlah Tugasan</span></div></div>
+        <div class="kpi-card"><div class="kpi-ico" style="background:linear-gradient(135deg,#F59E0B,#D97706);"><i class="fas fa-hourglass-half"></i></div><div class="kpi-meta"><strong id="kpiPending">0</strong><span>Belum Selesai</span></div></div>
+        <div class="kpi-card"><div class="kpi-ico" style="background:linear-gradient(135deg,#EF4444,#DC2626);"><i class="fas fa-exclamation-circle"></i></div><div class="kpi-meta"><strong id="kpiHigh">0</strong><span>Keutamaan Tinggi</span></div></div>
+        <div class="kpi-card"><div class="kpi-ico" style="background:linear-gradient(135deg,#10B981,#059669);"><i class="fas fa-check-circle"></i></div><div class="kpi-meta"><strong id="kpiCompleted">0</strong><span>Selesai</span></div></div>
+      </section>
+
+      <!-- QUICK ADD BAR -->
+      <form class="quick-bar" id="quickAddForm">
+        <input type="text" id="qTitle" class="quick-input" placeholder="Tambah tugasan pantas (cth: Hubungi waris pelajar 4 Ibnu Sina)..." required>
+        <select id="qCategory" class="quick-select">
+          <option value="susulan">Tindakan Susulan</option>
+          <option value="sesi">Sesi &amp; Temujanji</option>
+          <option value="laporan">Laporan &amp; Rekod</option>
+          <option value="program">Program UBK</option>
+        </select>
+        <select id="qPriority" class="quick-select">
+          <option value="normal">Biasa</option>
+          <option value="medium">Sederhana</option>
+          <option value="high">Tinggi / Segera</option>
+        </select>
+        <input type="date" id="qDue" class="quick-date">
+        <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Tambah</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="pill active" data-f="all">Semua</button>
+          <button type="button" class="pill" data-f="pending">Belum Selesai</button>
+          <button type="button" class="pill" data-f="today">Hari Ini</button>
+          <button type="button" class="pill" data-f="high">Keutamaan Tinggi</button>
+          <button type="button" class="pill" data-f="completed">Selesai</button>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+          <input type="text" id="taskSearch" class="search-input" placeholder="Cari tugasan atau catatan...">
+          <button type="button" class="btn btn-secondary btn-xs" onclick="clearCompletedTasks()"><i class="fas fa-broom"></i> Padam Selesai</button>
+        </div>
+      </div>
+
+      <div class="layout-main">
+        <div id="taskList"></div>
+
+        <div>
+          <div class="side-panel">
+            <div class="panel-head"><h3><i class="fas fa-chart-line" style="color:var(--teal);"></i> Kadar Penyelesaian</h3></div>
+            <div class="prog-ring-box">
+              <div class="prog-pct" id="completionPct">0%</div>
+              <div style="flex:1;">
+                <strong style="font-size:.82rem;">Kemajuan Tugasan Semasa</strong>
+                <div style="font-size:.7rem;color:var(--soft);" id="completionText">0 daripada 0 tugasan selesai</div>
+                <div class="bar-bg"><div class="bar-fill" id="completionBar" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-panel">
+            <div class="panel-head"><h3><i class="fas fa-bell" style="color:var(--amber);"></i> Peringatan Terdekat</h3></div>
+            <div id="upcomingReminders"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL TUGASAN TERPERINCI -->
+<div class="modal" id="taskModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="taskModalTitle">Tambah Tugasan &amp; Peringatan</h3>
+      <button type="button" class="btn btn-secondary btn-xs" onclick="closeTaskModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="taskForm">
+      <input type="hidden" id="tId">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label" for="tTitle">Tajuk Tugasan / Peringatan *</label>
+          <input type="text" id="tTitle" class="input-field" placeholder="Cth: Lengkapkan laporan sesi kaunseling individu #018" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tCategory">Kategori Kerja</label>
+          <select id="tCategory" class="select-field">
+            <option value="susulan">Tindakan Susulan</option>
+            <option value="sesi">Sesi &amp; Temujanji</option>
+            <option value="laporan">Laporan &amp; Rekod</option>
+            <option value="program">Program UBK</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tPriority">Tahap Keutamaan</label>
+          <select id="tPriority" class="select-field">
+            <option value="normal">Biasa</option>
+            <option value="medium">Sederhana</option>
+            <option value="high">Tinggi / Segera</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tDueDate">Tarikh Peringatan *</label>
+          <input type="date" id="tDueDate" class="input-field" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tDueTime">Masa Peringatan</label>
+          <input type="time" id="tDueTime" class="input-field" value="09:00">
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="tNotes">Catatan / Perincian Tindakan</label>
+          <textarea id="tNotes" class="textarea-field" placeholder="Nyatakan kod kes, nama murid atau langkah tindakan yang perlu diambil..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeTaskModal()">Batal</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Tugasan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyAfXO8zWkBvBQUxTx4tNnuTx0lX7D_dgyE",authDomain:"emindcareversion2.firebaseapp.com",projectId:"emindcareversion2",storageBucket:"emindcareversion2.firebasestorage.app",messagingSenderId:"918688001032",appId:"1:918688001032:web:31f7a12c02127d13edf5bd",measurementId:"G-ZCDQ8Z705C"};
+const SESSION_KEY='emindcare_session';
+const app=initializeApp(firebaseConfig),analytics=typeof window!=="undefined"?getAnalytics(app):null,db=getFirestore(app);
+
+const NAV=[
+  ['01 · MAIN',['dashboard-kaunselor.html','fa-home','Dashboard'],['dashboard-notifications.html','fa-bell','Notifications Centre'],['dashboard-tasks.html','fa-tasks','My Tasks & Reminders']],
+  ['02 · STUDENT MANAGEMENT',['dashboard-users.html','fa-user-graduate','Student Management'],['dashboard-student-profile.html','fa-id-badge','Student Profile'],['dashboard-parents.html','fa-user-friends','Parent & Guardian']],
+  ['03 · COUNSELLING',['dashboard-cases.html','fa-folder-open','Counselling Case Mgmt'],['dashboard-appointments.html','fa-calendar-check','Appointment Mgmt'],['dashboard-sessions.html','fa-notes-medical','Session Records'],['dashboard-followups.html','fa-redo','Follow-Up Management'],['dashboard-calendar.html','fa-calendar-alt','Counselling Calendar'],['dashboard-rooms.html','fa-door-open','Room Management']],
+  ['04 · STUDENT WELLNESS',['dashboard-wellness.html','fa-heart','Student Wellness'],['dashboard-mood.html','fa-smile','Mood Check-In'],['dashboard-inventories.html','fa-clipboard-check','Psychometric & Ujian'],['dashboard-mindfulness.html','fa-spa','Mindfulness & Self-Help']],
+  ['05 · CAREERPATH',['dashboard-careerpath.html','fa-chart-area','CareerPath Dashboard'],['dashboard-careers.html','fa-briefcase','Career Information'],['dashboard-education.html','fa-university','Education Pathways'],['dashboard-career-interest.html','fa-compass','Career Interest']],
+  ['06 · TEROKA',['dashboard-teroka.html','fa-globe','Teroka Dashboard'],['dashboard-teroka-content.html','fa-newspaper','Content Management'],['dashboard-teroka-chatbot.html','fa-comments','AI Chatbox Management'],['dashboard-teroka-direction.html','fa-signs-post','Direction Discovery']],
+  ['07 · PROGRAM & EVENTS',['dashboard-programs.html','fa-calendar-plus','Program Management'],['dashboard-participants.html','fa-users','Participant Management'],['dashboard-attendance.html','fa-qrcode','Attendance (QR)'],['dashboard-certificates.html','fa-certificate','Certificate Management'],['dashboard-program-feedback.html','fa-star','Program Feedback']],
+  ['08 · WEBSITE MANAGEMENT',['dashboard-sunting-laman.html','fa-desktop','Website Dashboard'],['dashboard-pages.html','fa-file-alt','Page Management'],['dashboard-page-builder.html','fa-layer-group','Visual Page Builder'],['dashboard-components.html','fa-puzzle-piece','Component Library'],['dashboard-navigation.html','fa-bars','Navigation Manager'],['dashboard-header-footer.html','fa-window-maximize','Header & Footer'],['dashboard-theme.html','fa-palette','Theme & Appearance'],['dashboard-iklan.html?tab=banners','fa-ad','Banner & Advertisement'],['dashboard-popups.html','fa-window-restore','Popup & Announcement'],['dashboard-seo.html','fa-search','SEO Management'],['dashboard-version-history.html','fa-history','Version History']],
+  ['09 · RESOURCE CENTRE',['dashboard-resources.html','fa-book-open','Resource Centre'],['dashboard-articles.html','fa-pen-nib','Article Management'],['dashboard-galeri.html','fa-images','Gallery & Media']],
+  ['10 · FORM & SURVEY',['dashboard-form-builder.html','fa-wpforms','Form Builder'],['dashboard-surveys.html','fa-poll','Survey Management'],['dashboard-responses.html','fa-inbox','Response Management']],
+  ['11 · COMMUNICATION',['dashboard-iklan.html?tab=announcements','fa-bullhorn','Announcement Manager'],['dashboard-comm-notifications.html','fa-paper-plane','Notification Manager'],['dashboard-contact.html','fa-envelope-open-text','Communication History']],
+  ['12 · COLLABORATION',['dashboard-iklan.html?tab=collabs','fa-handshake','External Collaboration'],['dashboard-collab-activities.html','fa-project-diagram','Collaboration Activities']],
+  ['13 · AI WORKSPACE',['dashboard-ai.html','fa-robot','AI Assistant'],['dashboard-ai-report.html','fa-file-medical-alt','AI Report Assistant'],['dashboard-ai-content.html','fa-magic','AI Content Generator'],['dashboard-ai-page.html','fa-wand-magic-sparkles','AI Page Builder'],['dashboard-ai-form.html','fa-list-check','AI Form Assistant'],['dashboard-ai-knowledge.html','fa-brain','AI Knowledge Assistant']],
+  ['14 · REPORTS & ANALYTICS',['dashboard-analytics.html?tab=counselling','fa-chart-pie','Counselling Reports'],['dashboard-analytics.html?tab=students','fa-user-chart','Student Reports'],['dashboard-analytics.html?tab=programs','fa-chart-bar','Program Reports'],['dashboard-analytics.html?tab=website','fa-chart-line','Website Reports'],['dashboard-export.html','fa-file-export','Export & Document']],
+  ['15 · PERSONAL WORKSPACE',['dashboard-profile.html','fa-user-tie','Counsellor Profile'],['dashboard-settings.html','fa-cog','Personal Settings'],['dashboard-workflows.html','fa-bolt','Workflow Automation'],['dashboard-approvals.html','fa-check-circle','Approval Management'],['dashboard-staff-collab.html','fa-users-cog','Staff Collaboration'],['dashboard-diaries.html','fa-book','Knowledge & Notebook']]
+];
+
+const CAT_LABELS={susulan:'Tindakan Susulan',sesi:'Sesi & Temujanji',laporan:'Laporan & Rekod',program:'Program UBK'};
+const PRIO_LABELS={high:{lbl:'Tinggi',cls:'b-high'},medium:{lbl:'Sederhana',cls:'b-medium'},normal:{lbl:'Biasa',cls:'b-normal'}};
+const TODAY_STR=new Date().toISOString().slice(0,10);
+
+const $=id=>document.getElementById(id);
+let currentUser=null,tasks=[],activeFilter='all';
+
+function renderSidebarNav(){
+  $('sbNav').innerHTML=NAV.map(([g,...items])=>`<div class="sb-group">${g}</div>`+items.map(([h,i,t])=>`<a href="${h}" class="sb-item${h==='dashboard-tasks.html'?' active':''}"><i class="fas ${i}"></i>${t}</a>`).join('')).join('');
+}
+
+function authGuard(){
+  const raw=localStorage.getItem(SESSION_KEY)||sessionStorage.getItem(SESSION_KEY);
+  if(!raw){location.href='login.html';return false;}
+  try{
+    const s=JSON.parse(raw);
+    if(s.role!=='kaunselor'){location.href=({guru:'dashboard-guru.html',murid:'dashboard-murid.html'})[s.role]||'login.html';return false;}
+    currentUser=s;return true;
+  }catch{localStorage.removeItem(SESSION_KEY);location.href='login.html';return false;}
+}
+
+function initWidgets(){
+  if(localStorage.getItem('emc_theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');$('themeToggle').innerHTML='<i class="fas fa-sun"></i>';}
+  $('themeToggle').addEventListener('click',()=>{
+    const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);localStorage.setItem('emc_theme',next);
+    $('themeToggle').innerHTML=next==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';
+  });
+  const tick=()=>{
+    const now=new Date(),tz='Asia/Kuala_Lumpur';
+    $('liveClock').textContent=now.toLocaleTimeString('ms-MY',{timeZone:tz,hour12:true});
+    $('liveDate').textContent=now.toLocaleDateString('ms-MY',{timeZone:tz,weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    try{$('liveHijri').textContent=new Intl.DateTimeFormat('en-TN-u-ca-islamic',{timeZone:tz,day:'numeric',month:'short',year:'numeric'}).format(now)+'H';}catch{}
+  };
+  tick();setInterval(tick,1000);
+  $('sbFilter').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#sbNav .sb-item').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'flex':'none');});
+  document.querySelectorAll('#filterPills .pill').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('#filterPills .pill').forEach(x=>x.classList.remove('active'));p.classList.add('active');activeFilter=p.dataset.f;renderTasks();
+  }));
+  $('taskSearch').addEventListener('input',renderTasks);
+  $('qDue').value=TODAY_STR;
+  $('quickAddForm').addEventListener('submit',quickAddTask);
+  $('taskForm').addEventListener('submit',saveTaskModal);
+}
+
+function toggleSidebar(open){$('sidebar').classList.toggle('open',open);$('sbBackdrop').classList.toggle('active',open);}
+
+async function loadTasks(){
+  $('sbProfileName').textContent=currentUser.fullName||'Kaunselor UBK';
+  $('sbAvatar').textContent=(currentUser.fullName||'K').charAt(0).toUpperCase();
+  try{
+    const q=query(collection(db,'tasks'),where('counsellorId','==',currentUser.uid));
+    const snap=await getDocs(q);
+    tasks=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(!tasks.length){
+      const starter=[
+        {title:'Tindakan Susulan Kes #UBK-019 (Pelajar Tingkatan 4)',category:'susulan',priority:'high',dueDate:TODAY_STR,dueTime:'10:30',status:'pending',notes:'Semak perkembangan emosi selepas sesi kaunseling individu minggu lepas.'},
+        {title:'Sediakan Laporan Ringkas Saringan Minda Sihat',category:'laporan',priority:'medium',dueDate:TODAY_STR,dueTime:'15:00',status:'pending',notes:'Rumusan data murid yang memerlukan intervensi kelompok.'},
+        {title:'Sahkan Slot Temujanji Kaunseling Kerjaya Minggu Hadapan',category:'sesi',priority:'normal',dueDate:TODAY_STR,dueTime:'16:30',status:'completed',notes:'Semua permohonan telah disusun dalam jadual bilik sesi.'}
+      ];
+      for(const s of starter){
+        const ref=await addDoc(collection(db,'tasks'),{...s,counsellorId:currentUser.uid,createdAt:serverTimestamp()});
+        tasks.push({id:ref.id,...s});
+      }
+    }
+  }catch{
+    tasks=JSON.parse(localStorage.getItem('emc_tasks')||'[]');
+  }
+  renderTasks();
+}
+
+function updateStatsAndReminders(){
+  const total=tasks.length;
+  const done=tasks.filter(t=>t.status==='completed').length;
+  const pending=total-done;
+  const high=tasks.filter(t=>t.priority==='high'&&t.status!=='completed').length;
+  const pct=total?Math.round((done/total)*100):0;
+
+  $('kpiTotal').textContent=total;
+  $('kpiPending').textContent=pending;
+  $('kpiHigh').textContent=high;
+  $('kpiCompleted').textContent=done;
+  $('completionPct').textContent=`${pct}%`;
+  $('completionText').textContent=`${done} daripada ${total} tugasan selesai`;
+  $('completionBar').style.width=`${pct}%`;
+
+  const upcoming=tasks.filter(t=>t.status!=='completed').sort((a,b)=>(a.dueDate||'9999').localeCompare(b.dueDate||'9999')).slice(0,5);
+  if(!upcoming.length){
+    $('upcomingReminders').innerHTML='<p style="font-size:.75rem;color:var(--soft);text-align:center;padding:1rem 0;">Tiada peringatan tertunggak.</p>';
+  }else{
+    $('upcomingReminders').innerHTML=upcoming.map(t=>`
+      <div class="rem-item" style="border-left-color:${t.priority==='high'?'var(--rose)':'var(--amber)'}">
+        <strong>${escapeHtml(t.title)}</strong>
+        <span><i class="fas fa-clock"></i> ${escapeHtml(t.dueDate||'Tiada tarikh')} ${t.dueTime?`· ${escapeHtml(t.dueTime)}`:''}</span>
+      </div>`).join('');
+  }
+}
+
+function renderTasks(){
+  updateStatsAndReminders();
+  const q=$('taskSearch').value.toLowerCase().trim();
+  const list=tasks.filter(t=>{
+    const isDone=t.status==='completed';
+    const mFilter=activeFilter==='all'
+      ||(activeFilter==='pending'&&!isDone)
+      ||(activeFilter==='completed'&&isDone)
+      ||(activeFilter==='today'&&t.dueDate===TODAY_STR&&!isDone)
+      ||(activeFilter==='high'&&t.priority==='high'&&!isDone);
+    const mQ=!q||`${t.title} ${t.notes||''} ${CAT_LABELS[t.category]||''}`.toLowerCase().includes(q);
+    return mFilter&&mQ;
+  });
+
+  if(!list.length){
+    $('taskList').innerHTML=`<div class="empty-box"><i class="fas fa-clipboard-check" style="font-size:1.8rem;color:var(--teal);margin-bottom:.5rem;"></i><h4>Tiada Tugasan Ditemui</h4><p style="font-size:.78rem;">Tiada tugasan yang sepadan dengan penapis semasa.</p></div>`;
+    return;
+  }
+
+  $('taskList').innerHTML=list.map(t=>{
+    const isDone=t.status==='completed';
+    const pm=PRIO_LABELS[t.priority]||PRIO_LABELS.normal;
+    const isOverdue=!isDone&&t.dueDate&&t.dueDate<TODAY_STR;
+    return `
+      <div class="task-card ${t.priority||'normal'} ${isDone?'completed':''}">
+        <button type="button" class="task-check" onclick="toggleTaskDone('${t.id}')" title="Tanda Selesai"><i class="fas fa-check" style="font-size:.7rem;"></i></button>
+        <div class="task-body">
+          <div class="task-top">
+            <span class="task-title">${escapeHtml(t.title)}</span>
+            <div class="badges">
+              ${isOverdue?'<span class="badge b-overdue">Tertunggak</span>':''}
+              <span class="badge ${pm.cls}">${pm.lbl}</span>
+              <span class="badge b-cat">${CAT_LABELS[t.category]||'Tugasan'}</span>
+            </div>
+          </div>
+          ${t.notes?`<p class="task-desc">${escapeHtml(t.notes)}</p>`:''}
+          <div class="task-foot">
+            <span><i class="fas fa-calendar-day"></i> ${escapeHtml(t.dueDate||'Tiada tarikh')} ${t.dueTime?`· <i class="fas fa-clock"></i> ${escapeHtml(t.dueTime)}`:''}</span>
+            <div class="task-actions">
+              <button type="button" class="btn btn-secondary btn-xs" onclick="editTask('${t.id}')"><i class="fas fa-edit"></i> Edit</button>
+              <button type="button" class="btn btn-danger-soft btn-xs" onclick="deleteTask('${t.id}')"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function quickAddTask(e){
+  e.preventDefault();
+  const title=$('qTitle').value.trim();if(!title)return;
+  const item={title,category:$('qCategory').value,priority:$('qPriority').value,dueDate:$('qDue').value||TODAY_STR,dueTime:'09:00',notes:'',status:'pending',counsellorId:currentUser.uid,createdAt:serverTimestamp()};
+  try{
+    const ref=await addDoc(collection(db,'tasks'),item);
+    tasks.unshift({id:ref.id,...item});
+  }catch{tasks.unshift({id:'loc_'+Date.now(),...item});}
+  localStorage.setItem('emc_tasks',JSON.stringify(tasks));
+  $('qTitle').value='';renderTasks();
+  showToast('Ditambah','Tugasan pantas berjaya direkodkan.','success');
+}
+
+function openTaskModal(data=null){
+  $('taskForm').reset();
+  $('tId').value=data?.id||'';
+  $('taskModalTitle').textContent=data?.id?'Sunting Tugasan & Peringatan':'Tambah Tugasan & Peringatan';
+  $('tDueDate').value=data?.dueDate||TODAY_STR;
+  if(data){
+    $('tTitle').value=data.title||'';$('tCategory').value=data.category||'susulan';
+    $('tPriority').value=data.priority||'normal';$('tDueTime').value=data.dueTime||'09:00';
+    $('tNotes').value=data.notes||'';
+  }
+  $('taskModal').classList.add('active');
+}
+function closeTaskModal(){$('taskModal').classList.remove('active');}
+
+function editTask(id){const t=tasks.find(x=>x.id===id);if(t)openTaskModal(t);}
+
+async function saveTaskModal(e){
+  e.preventDefault();
+  const id=$('tId').value;
+  const payload={title:$('tTitle').value.trim(),category:$('tCategory').value,priority:$('tPriority').value,dueDate:$('tDueDate').value,dueTime:$('tDueTime').value,notes:$('tNotes').value.trim(),counsellorId:currentUser.uid,updatedAt:serverTimestamp()};
+  try{
+    if(id){
+      await updateDoc(doc(db,'tasks',id),payload);
+      const idx=tasks.findIndex(x=>x.id===id);if(idx>=0)tasks[idx]={...tasks[idx],...payload};
+      showToast('Dikemas Kini','Tugasan telah dikemas kini.','success');
+    }else{
+      const ref=await addDoc(collection(db,'tasks'),{...payload,status:'pending',createdAt:serverTimestamp()});
+      tasks.unshift({id:ref.id,...payload,status:'pending'});
+      showToast('Disimpan','Tugasan & peringatan baharu ditambah.','success');
+    }
+    localStorage.setItem('emc_tasks',JSON.stringify(tasks));
+    closeTaskModal();renderTasks();
+  }catch(err){showToast('Ralat',err.message,'error');}
+}
+
+async function toggleTaskDone(id){
+  const t=tasks.find(x=>x.id===id);if(!t)return;
+  t.status=t.status==='completed'?'pending':'completed';
+  localStorage.setItem('emc_tasks',JSON.stringify(tasks));
+  renderTasks();
+  try{await updateDoc(doc(db,'tasks',id),{status:t.status});}catch{}
+}
+
+async function deleteTask(id){
+  if(!confirm('Padam tugasan ini?'))return;
+  tasks=tasks.filter(x=>x.id!==id);
+  localStorage.setItem('emc_tasks',JSON.stringify(tasks));
+  renderTasks();
+  try{await deleteDoc(doc(db,'tasks',id));}catch{}
+  showToast('Dipadam','Tugasan telah dipadamkan.','info');
+}
+
+async function clearCompletedTasks(){
+  const doneList=tasks.filter(t=>t.status==='completed');
+  if(!doneList.length)return showToast('Info','Tiada tugasan selesai untuk dipadam.','info');
+  tasks=tasks.filter(t=>t.status!=='completed');
+  localStorage.setItem('emc_tasks',JSON.stringify(tasks));
+  renderTasks();
+  for(const t of doneList){try{await deleteDoc(doc(db,'tasks',t.id));}catch{}}
+  showToast('Dibersihkan',`${doneList.length} tugasan selesai dipadamkan.`,'info');
+}
+
+async function applyBranding(){
+  try{
+    const [c,l]=await Promise.all([getDoc(doc(db,'siteConfig','main')),getDoc(doc(db,'site_settings','landing_page'))]);
+    const b=l.exists()?l.data():(c.exists()?c.data().branding:null);if(!b)return;
+    if(b.siteName||b.name)$('sbBrandName').textContent=b.siteName||b.name;
+    if(b.logoUrl)$('sbLogo').innerHTML=`<img src="${b.logoUrl}" alt="Logo">`;
+  }catch{}
+}
+
+function logout(){if(confirm('Log keluar dari sesi kaunselor?')){localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY);location.href='login.html';}}
+function escapeHtml(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+function showToast(title,msg,type='success'){
+  const t=document.createElement('div');t.className=`toast ${type}`;
+  t.innerHTML=`<i class="fas fa-tasks" style="margin-top:3px"></i><div><strong>${escapeHtml(title)}</strong><div style="font-size:.73rem;color:var(--soft)">${escapeHtml(msg)}</div></div>`;
+  $('toastContainer').appendChild(t);setTimeout(()=>t.remove(),3400);
+}
+
+Object.assign(window,{toggleSidebar,logout,openTaskModal,closeTaskModal,editTask,toggleTaskDone,deleteTask,clearCompletedTasks});
+window.addEventListener('load',async()=>{if(!authGuard())return;renderSidebarNav();initWidgets();applyBranding();await loadTasks();});
+</script>
+</body>
+</html>
