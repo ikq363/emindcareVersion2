@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<meta name="robots" content="noindex, nofollow">
+<title>Super Admin Control Center · e-MindCare UBK SEMSIRA</title>
+<meta name="description" content="Pusat Kawalan dan Pentadbiran Utama e-MindCare Unit Bimbingan & Kaunseling SMK Syed Sirajuddin.">
+
+<!-- Favicon SVG Terbina + Apple Touch Icon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2314B8A6'/%3E%3Cstop offset='50%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14l14 6v11c0 9.6-6 18.2-14 21-8-2.8-14-11.4-14-21V20l14-6zm0 8a6 6 0 100 12 6 6 0 000-12zm0 15c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230F766E'/%3E%3Ccircle cx='32' cy='28' r='10' fill='%23fff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   1. DESIGN TOKENS
+   ═══════════════════════════════════════════════════ */
+:root {
+  --teal: #14B8A6; --teal-dark: #0F766E;
+  --indigo: #6366F1; --indigo-dark: #4F46E5;
+  --cyan: #22D3EE; --purple: #8B5CF6; --pink: #EC4899;
+  --success: #10B981; --warning: #F59E0B; --danger: #EF4444;
+
+  --bg: #070D19;
+  --bg-elev: #0E1729;
+  --card: #111C31;
+  --card-2: #16233B;
+  --ink: #F1F5F9;
+  --ink-soft: #94A3B8;
+  --ink-muted: #64748B;
+  --line: rgba(148, 163, 184, 0.14);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+html[data-theme="light"] {
+  --bg: #F1F5F9;
+  --bg-elev: #FFFFFF;
+  --card: #FFFFFF;
+  --card-2: #F8FAFC;
+  --ink: #0F172A;
+  --ink-soft: #475569;
+  --ink-muted: #94A3B8;
+  --line: rgba(15, 23, 42, 0.09);
+  --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg); color: var(--ink);
+  min-height: 100vh; line-height: 1.55;
+  overflow-x: hidden; transition: background 0.3s, color 0.3s;
+}
+::selection { background: var(--teal-dark); color: #fff; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ═══════════════════════════════════════════════════
+   2. LOCK SCREEN (UBKSEMSIRA1969)
+   ═══════════════════════════════════════════════════ */
+.lock-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(20, 184, 166, 0.22), transparent 50%),
+    radial-gradient(ellipse at 85% 80%, rgba(99, 102, 241, 0.22), transparent 50%),
+    var(--bg);
+}
+.lock-screen.hidden { display: none; }
+.lock-box {
+  width: 100%; max-width: 440px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 26px; padding: 2.5rem 2rem;
+  box-shadow: var(--shadow); text-align: center;
+  position: relative; overflow: hidden;
+}
+.lock-box::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--teal), var(--indigo), var(--cyan));
+}
+.lock-icon {
+  width: 72px; height: 72px; border-radius: 22px; margin: 0 auto 1.2rem;
+  background: linear-gradient(135deg, var(--danger), #991B1B);
+  color: #fff; font-size: 1.8rem;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 16px 36px rgba(239, 68, 68, 0.38);
+}
+.lock-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.25rem 0.75rem; border-radius: 50px;
+  background: rgba(239, 68, 68, 0.14); color: #FCA5A5;
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.lock-box h1 { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 900; margin-bottom: 0.4rem; }
+.lock-box p { font-size: 0.84rem; color: var(--ink-soft); margin-bottom: 1.4rem; }
+.lock-input-wrap { position: relative; margin-bottom: 0.9rem; }
+.lock-input-wrap input {
+  width: 100%; padding: 0.9rem 2.8rem 0.9rem 1rem;
+  background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px;
+  color: var(--ink); font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem; text-align: center; letter-spacing: 2px; outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.lock-input-wrap input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.16); }
+.lock-eye {
+  position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border-radius: 50%; border: none;
+  background: transparent; color: var(--ink-soft); cursor: pointer;
+}
+.lock-btn {
+  width: 100%; padding: 0.92rem; border-radius: 14px; border: none;
+  background: linear-gradient(120deg, var(--teal-dark), var(--indigo-dark));
+  color: #fff; font-family: inherit; font-size: 0.92rem; font-weight: 700;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.lock-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(79, 70, 229, 0.35); }
+.lock-error {
+  margin-top: 0.85rem; padding: 0.55rem 0.8rem; border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14); color: #FCA5A5;
+  font-size: 0.78rem; font-weight: 600; display: none;
+}
+.lock-error.show { display: block; }
+.lock-back {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-top: 1.2rem; font-size: 0.78rem; color: var(--ink-soft); text-decoration: none;
+}
+.lock-back:hover { color: var(--teal); }
+
+/* ═══════════════════════════════════════════════════
+   3. CONTROL CENTER SHELL (SIDEBAR + MAIN)
+   ═══════════════════════════════════════════════════ */
+#mainApp { display: none; min-height: 100vh; }
+#mainApp.active { display: flex; }
+
+.sidebar {
+  width: 280px; flex-shrink: 0;
+  background: var(--bg-elev); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column;
+  height: 100vh; position: sticky; top: 0; z-index: 50;
+  transition: transform 0.3s ease;
+}
+.sb-brand {
+  padding: 1.15rem 1.15rem 1rem; border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.sb-logo {
+  width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal), var(--indigo));
+  color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
+  overflow: hidden;
+}
+.sb-logo img { width: 100%; height: 100%; object-fit: cover; }
+.sb-brand-text strong { display: block; font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 900; line-height: 1.1; }
+.sb-brand-text span { font-size: 0.66rem; color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; }
+
+.sb-nav { flex: 1; overflow-y: auto; padding: 0.85rem 0.75rem 1.5rem; }
+.sb-nav::-webkit-scrollbar { width: 5px; }
+.sb-nav::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; }
+
+.sb-group {
+  font-size: 0.64rem; font-weight: 800; color: var(--ink-muted);
+  letter-spacing: 1.4px; text-transform: uppercase;
+  padding: 0.9rem 0.65rem 0.35rem;
+}
+.sb-item {
+  width: 100%; border: none; background: transparent; color: var(--ink-soft);
+  padding: 0.56rem 0.72rem; border-radius: 11px;
+  font-family: inherit; font-size: 0.81rem; font-weight: 600;
+  display: flex; align-items: center; gap: 0.65rem;
+  cursor: pointer; text-align: left; transition: all 0.2s; margin-bottom: 2px;
+}
+.sb-item i { width: 18px; text-align: center; font-size: 0.84rem; opacity: 0.85; }
+.sb-item:hover { background: var(--card-2); color: var(--ink); }
+.sb-item.active {
+  background: linear-gradient(120deg, rgba(20, 184, 166, 0.16), rgba(99, 102, 241, 0.16));
+  color: var(--teal); font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--teal);
+}
+.sb-pill {
+  margin-left: auto; font-size: 0.64rem; font-weight: 800;
+  padding: 0.1rem 0.45rem; border-radius: 50px;
+  background: rgba(99, 102, 241, 0.2); color: #A5B4FC;
+}
+.sb-pill.warn { background: rgba(245, 158, 11, 0.2); color: #FCD34D; }
+.sb-pill.danger { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; }
+
+.sb-footer {
+  padding: 0.85rem 1rem; border-top: 1px solid var(--line);
+  display: flex; align-items: center; gap: 0.65rem;
+}
+.sb-admin-dot {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--indigo), var(--purple));
+  color: #fff; font-weight: 800; font-size: 0.82rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.sb-admin-meta { flex: 1; min-width: 0; }
+.sb-admin-meta strong { display: block; font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-admin-meta span { font-size: 0.67rem; color: var(--success); font-weight: 700; }
+
+/* ─── WORKSPACE MAIN ─── */
+.workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(14, 23, 41, 0.85); backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1.4rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; flex-wrap: wrap;
+}
+html[data-theme="light"] .topbar { background: rgba(255, 255, 255, 0.88); }
+
+.tb-left { display: flex; align-items: center; gap: 0.75rem; flex: 1; min-width: 220px; }
+.tb-menu-btn {
+  display: none; width: 38px; height: 38px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.tb-search {
+  position: relative; flex: 1; max-width: 400px;
+}
+.tb-search i { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--ink-muted); font-size: 0.82rem; }
+.tb-search input {
+  width: 100%; padding: 0.55rem 3.5rem 0.55rem 2.3rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+  color: var(--ink); font-family: inherit; font-size: 0.82rem; outline: none;
+}
+.tb-search input:focus { border-color: var(--teal); }
+.tb-kbd {
+  position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%);
+  font-size: 0.65rem; font-family: 'JetBrains Mono', monospace;
+  padding: 0.12rem 0.42rem; border-radius: 6px;
+  background: var(--card-2); border: 1px solid var(--line); color: var(--ink-muted);
+}
+
+.tb-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.tb-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.42rem 0.75rem; border-radius: 50px;
+  background: var(--card); border: 1px solid var(--line);
+  font-size: 0.72rem; font-weight: 600; color: var(--ink-soft);
+}
+.tb-chip.clock { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-weight: 700; }
+.tb-btn {
+  padding: 0.48rem 0.85rem; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink); font-family: inherit;
+  font-size: 0.76rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;
+}
+.tb-btn:hover { border-color: var(--teal); color: var(--teal); }
+.tb-btn.danger { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); color: #FCA5A5; }
+.tb-btn.danger:hover { background: var(--danger); color: #fff; }
+.tb-btn.active-lock { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.content-area { padding: 1.4rem; max-width: 1440px; width: 100%; margin: 0 auto; }
+
+/* ═══════════════════════════════════════════════════
+   4. CARDS, KPI, GRIDS, TABLES & CHARTS
+   ═══════════════════════════════════════════════════ */
+.page-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 1rem; margin-bottom: 1.35rem; flex-wrap: wrap;
+}
+.page-head h2 { font-family: 'Fraunces', serif; font-size: 1.55rem; font-weight: 900; letter-spacing: -0.02em; }
+.page-head p { font-size: 0.84rem; color: var(--ink-soft); }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.3rem; }
+.kpi-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 1.15rem 1.2rem; position: relative; overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.kpi-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--kc1, var(--teal)), var(--kc2, var(--indigo)));
+}
+.kpi-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.65rem; }
+.kpi-icon {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: linear-gradient(135deg, var(--kc1, var(--teal)), var(--kc2, var(--indigo)));
+  color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+}
+.kpi-trend { font-size: 0.68rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 50px; background: rgba(16, 185, 129, 0.14); color: var(--success); }
+.kpi-val { font-family: 'Fraunces', serif; font-size: 1.75rem; font-weight: 900; line-height: 1.1; }
+.kpi-lbl { font-size: 0.74rem; color: var(--ink-soft); font-weight: 600; margin-top: 0.2rem; }
+
+.grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.15rem; margin-bottom: 1.2rem; }
+.grid-even { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; margin-bottom: 1.2rem; }
+
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  padding: 1.25rem; margin-bottom: 1.2rem;
+}
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding-bottom: 0.85rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.panel-title { font-size: 0.95rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
+.panel-title i { color: var(--teal); }
+
+/* Bar Chart */
+.chart-bars { display: flex; align-items: flex-end; gap: 0.6rem; height: 170px; padding-top: 1rem; }
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; height: 100%; justify-content: flex-end; }
+.chart-bar {
+  width: 100%; max-width: 34px; border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, var(--cyan), var(--indigo));
+  transition: height 0.5s ease, opacity 0.2s; min-height: 8px;
+}
+.chart-bar:hover { opacity: 0.85; }
+.chart-lbl { font-size: 0.68rem; color: var(--ink-muted); font-weight: 700; }
+
+/* Status Rows */
+.status-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.65rem 0.8rem; border-radius: 12px; background: var(--card-2);
+  border: 1px solid var(--line); margin-bottom: 0.55rem; font-size: 0.82rem;
+}
+.status-badge {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 0.7rem; font-weight: 800; padding: 0.2rem 0.6rem; border-radius: 50px;
+}
+.status-badge.ok { background: rgba(16, 185, 129, 0.16); color: var(--success); }
+.status-badge.warn { background: rgba(245, 158, 11, 0.16); color: var(--warning); }
+.status-badge.err { background: rgba(239, 68, 68, 0.16); color: var(--danger); }
+
+/* Forms & Buttons */
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
+.form-group { margin-bottom: 0.75rem; }
+.form-label {
+  display: block; font-size: 0.7rem; font-weight: 800; color: var(--ink-soft);
+  text-transform: uppercase; letter-spacing: 0.9px; margin-bottom: 0.35rem;
+}
+.form-input, .form-textarea, .form-select {
+  width: 100%; padding: 0.68rem 0.85rem;
+  background: var(--bg); border: 1.5px solid var(--line); border-radius: 11px;
+  color: var(--ink); font-family: inherit; font-size: 0.85rem; outline: none;
+  transition: border-color 0.2s;
+}
+.form-textarea { min-height: 90px; resize: vertical; }
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--teal); }
+.form-input.upper { text-transform: uppercase; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+
+.btn {
+  padding: 0.62rem 1.05rem; border-radius: 11px; border: none;
+  font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.45rem; transition: all 0.2s;
+}
+.btn-primary { background: linear-gradient(120deg, var(--teal-dark), var(--indigo-dark)); color: #fff; }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(20, 184, 166, 0.28); }
+.btn-secondary { background: var(--card-2); color: var(--ink); border: 1px solid var(--line); }
+.btn-secondary:hover { border-color: var(--teal); }
+.btn-danger { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; border: 1px solid rgba(239, 68, 68, 0.3); }
+.btn-danger:hover { background: var(--danger); color: #fff; }
+.btn-sm { padding: 0.38rem 0.68rem; font-size: 0.72rem; border-radius: 8px; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+thead th {
+  background: var(--card-2); padding: 0.72rem 0.85rem; text-align: left;
+  font-size: 0.68rem; font-weight: 800; color: var(--ink-soft);
+  text-transform: uppercase; letter-spacing: 0.9px; border-bottom: 1px solid var(--line);
+}
+tbody td { padding: 0.72rem 0.85rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: rgba(20, 184, 166, 0.04); }
+
+.badge-role {
+  display: inline-block; padding: 0.18rem 0.55rem; border-radius: 50px;
+  font-size: 0.66rem; font-weight: 800; text-transform: uppercase;
+  background: rgba(99, 102, 241, 0.18); color: #A5B4FC;
+}
+.badge-role.murid { background: rgba(34, 211, 238, 0.16); color: var(--cyan); }
+.badge-role.guru { background: rgba(20, 184, 166, 0.18); color: var(--teal); }
+.badge-role.kaunselor { background: rgba(139, 92, 246, 0.2); color: #C4B5FD; }
+.badge-role.superadmin { background: rgba(239, 68, 68, 0.2); color: #FCA5A5; }
+
+/* Toggle Switch */
+.switch { position: relative; display: inline-block; width: 42px; height: 23px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; inset: 0; background: var(--ink-muted);
+  border-radius: 30px; transition: 0.25s;
+}
+.slider::before {
+  content: ""; position: absolute; height: 17px; width: 17px; left: 3px; bottom: 3px;
+  background: #fff; border-radius: 50%; transition: 0.25s;
+}
+.switch input:checked + .slider { background: var(--teal); }
+.switch input:checked + .slider::before { transform: translateX(19px); }
+
+/* Modal & Toast */
+.modal {
+  position: fixed; inset: 0; z-index: 9998;
+  background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center; padding: 1.2rem;
+}
+.modal.active { display: flex; }
+.modal-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 1.5rem; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
+
+.toast-container { position: fixed; top: 1.1rem; right: 1.1rem; z-index: 10000; display: flex; flex-direction: column; gap: 0.55rem; }
+.toast {
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--success);
+  border-radius: 12px; padding: 0.85rem 1rem; min-width: 270px; max-width: 380px;
+  box-shadow: var(--shadow); display: flex; gap: 0.7rem; align-items: flex-start;
+  font-size: 0.82rem; animation: slideIn 0.28s ease;
+}
+.toast.error { border-left-color: var(--danger); }
+.toast.warning { border-left-color: var(--warning); }
+.toast.info { border-left-color: var(--cyan); }
+@keyframes slideIn { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+
+.view-section { display: none; }
+.view-section.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 980px) {
+  .sidebar { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .tb-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LOCK SCREEN ═══════════════ -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-box">
+    <div class="lock-icon"><i class="fas fa-shield-halved"></i></div>
+    <div class="lock-badge"><i class="fas fa-lock"></i> Super Admin Control Center</div>
+    <h1>Akses Terhad Pentadbir</h1>
+    <p>Masukkan kata laluan pengesahan Super Admin untuk mengakses pusat kawalan utama e-MindCare.</p>
+    <div class="lock-input-wrap">
+      <input type="password" id="accessKey" placeholder="Masukkan kata laluan..." autocomplete="off">
+      <button type="button" class="lock-eye" id="toggleLockPass" aria-label="Papar kata laluan">
+        <i class="fas fa-eye"></i>
+      </button>
+    </div>
+    <button type="button" class="lock-btn" id="unlockBtn">
+      <i class="fas fa-unlock-alt"></i> Buka Pusat Kawalan
+    </button>
+    <div class="lock-error" id="lockError">
+      <i class="fas fa-times-circle"></i> Kata laluan salah! Sila cuba lagi.
+    </div>
+    <a href="index.html" class="lock-back"><i class="fas fa-arrow-left"></i> Kembali ke Laman Utama</a>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN CONTROL CENTER ═══════════════ -->
+<div id="mainApp">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo" id="sbLogo"><i class="fas fa-brain"></i></div>
+      <div class="sb-brand-text">
+        <strong id="sbBrandName">e-MindCare Admin</strong>
+        <span>Super Admin Center</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav" id="sbNav">
+      <div class="sb-group">Overview</div>
+      <button class="sb-item active" data-view="overview"><i class="fas fa-chart-pie"></i> Dashboard</button>
+      <button class="sb-item" data-view="activity"><i class="fas fa-wave-square"></i> System Activity</button>
+      <button class="sb-item" data-view="analytics"><i class="fas fa-chart-line"></i> Analytics</button>
+
+      <div class="sb-group">User &amp; Access</div>
+      <button class="sb-item" data-view="users"><i class="fas fa-users-cog"></i> User Management <span class="sb-pill" id="pillUsers">0</span></button>
+      <button class="sb-item" data-view="roles"><i class="fas fa-user-shield"></i> Roles &amp; Permissions</button>
+      <button class="sb-item" data-view="approvals"><i class="fas fa-check-double"></i> Approval Centre <span class="sb-pill warn" id="pillApprovals">0</span></button>
+
+      <div class="sb-group">Website &amp; Content</div>
+      <button class="sb-item" data-view="website"><i class="fas fa-globe"></i> Website Management</button>
+      <button class="sb-item" data-view="pagebuilder"><i class="fas fa-layer-group"></i> Page Builder</button>
+      <button class="sb-item" data-view="modules"><i class="fas fa-cubes"></i> Module Management</button>
+      <button class="sb-item" data-view="media"><i class="fas fa-photo-video"></i> Media Library</button>
+
+      <div class="sb-group">Ecosystem Management</div>
+      <button class="sb-item" data-view="counselling"><i class="fas fa-heart-pulse"></i> Counselling Admin</button>
+      <button class="sb-item" data-view="ai"><i class="fas fa-robot"></i> AI Management</button>
+      <button class="sb-item" data-view="programs"><i class="fas fa-calendar-check"></i> Program Management</button>
+      <button class="sb-item" data-view="forms"><i class="fas fa-wpforms"></i> Form Management</button>
+      <button class="sb-item" data-view="notifications"><i class="fas fa-bullhorn"></i> Notifications</button>
+      <button class="sb-item" data-view="resources"><i class="fas fa-book-open"></i> Resource Centre</button>
+
+      <div class="sb-group">System &amp; Security</div>
+      <button class="sb-item" data-view="database"><i class="fas fa-database"></i> Database Centre</button>
+      <button class="sb-item" data-view="security"><i class="fas fa-shield-alt"></i> Security Centre</button>
+      <button class="sb-item" data-view="integrations"><i class="fas fa-plug"></i> Integrations</button>
+      <button class="sb-item" data-view="audit"><i class="fas fa-clipboard-list"></i> Audit Logs</button>
+      <button class="sb-item" data-view="developer"><i class="fas fa-terminal"></i> Developer Centre</button>
+      <button class="sb-item" data-view="backup"><i class="fas fa-cloud-arrow-down"></i> Backup &amp; Recovery</button>
+      <button class="sb-item" data-view="health"><i class="fas fa-heartbeat"></i> System Health</button>
+
+      <div class="sb-group">Configuration</div>
+      <button class="sb-item" data-view="settings"><i class="fas fa-sliders-h"></i> System Settings</button>
+      <button class="sb-item" data-view="language"><i class="fas fa-language"></i> Language Settings</button>
+      <button class="sb-item" data-view="appearance"><i class="fas fa-palette"></i> Appearance</button>
+      <button class="sb-item" data-view="maintenance"><i class="fas fa-tools"></i> Maintenance Mode</button>
+    </nav>
+
+    <div class="sb-footer">
+      <div class="sb-admin-dot">SA</div>
+      <div class="sb-admin-meta">
+        <strong>Super Admin Utama</strong>
+        <span>● Akses Penuh Aktif</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- WORKSPACE -->
+  <div class="workspace">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="tb-menu-btn" id="sidebarToggle" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <div class="tb-search">
+          <i class="fas fa-search"></i>
+          <input type="text" id="globalSearchInput" placeholder="Carian pantas pengguna, modul, tetapan...">
+          <span class="tb-kbd">Ctrl+K</span>
+        </div>
+      </div>
+
+      <div class="tb-right">
+        <div class="tb-chip clock"><i class="fas fa-clock"></i> <span id="liveClock">--:--:--</span></div>
+        <div class="tb-chip"><i class="fas fa-calendar"></i> <span id="liveDate">Memuatkan...</span></div>
+        <div class="tb-chip"><i class="fas fa-moon" style="color:var(--success);"></i> <span id="liveHijri">—</span></div>
+        <button class="tb-btn" id="themeToggle" title="Tukar Tema"><i class="fas fa-sun"></i></button>
+        <button class="tb-btn danger" id="btnEmergencyLock" title="Emergency Lockdown"><i class="fas fa-ban"></i> Lockdown</button>
+        <button class="tb-btn" id="btnLockApp"><i class="fas fa-lock"></i> Kunci</button>
+      </div>
+    </header>
+
+    <main class="content-area">
+
+      <!-- ═══ 1. OVERVIEW ═══ -->
+      <section class="view-section active" id="view-overview">
+        <div class="page-head">
+          <div>
+            <h2>Dashboard Utama Super Admin</h2>
+            <p>Gambaran keseluruhan ekosistem e-MindCare · <span class="mono" style="color:var(--teal);">emindcareversion2</span></p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="switchView('users')"><i class="fas fa-user-plus"></i> Daftar Pengguna</button>
+            <button class="btn btn-primary" onclick="switchView('notifications')"><i class="fas fa-bullhorn"></i> Hebahan Global</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card" style="--kc1:#14B8A6;--kc2:#06B6D4;">
+            <div class="kpi-top"><div class="kpi-icon"><i class="fas fa-users"></i></div><span class="kpi-trend">Langsung</span></div>
+            <div class="kpi-val" id="kpiTotalUsers">0</div>
+            <div class="kpi-lbl">Jumlah Keseluruhan Pengguna</div>
+          </div>
+          <div class="kpi-card" style="--kc1:#6366F1;--kc2:#8B5CF6;">
+            <div class="kpi-top"><div class="kpi-icon"><i class="fas fa-user-tie"></i></div><span class="kpi-trend">UBK</span></div>
+            <div class="kpi-val" id="kpiKaunselor">0</div>
+            <div class="kpi-lbl">Kaunselor &amp; Pentadbir</div>
+          </div>
+          <div class="kpi-card" style="--kc1:#10B981;--kc2:#14B8A6;">
+            <div class="kpi-top"><div class="kpi-icon"><i class="fas fa-chalkboard-teacher"></i></div><span class="kpi-trend">Staf</span></div>
+            <div class="kpi-val" id="kpiGuruStaf">0</div>
+            <div class="kpi-lbl">Guru &amp; Staf Sekolah</div>
+          </div>
+          <div class="kpi-card" style="--kc1:#06B6D4;--kc2:#4F46E5;">
+            <div class="kpi-top"><div class="kpi-icon"><i class="fas fa-user-graduate"></i></div><span class="kpi-trend">Aktif</span></div>
+            <div class="kpi-val" id="kpiPelajar">0</div>
+            <div class="kpi-lbl">Pelajar Berdaftar</div>
+          </div>
+          <div class="kpi-card" style="--kc1:#F59E0B;--kc2:#EC4899;">
+            <div class="kpi-top"><div class="kpi-icon"><i class="fas fa-user-check"></i></div><span class="kpi-trend" id="kpiInactiveBadge">0 disekat</span></div>
+            <div class="kpi-val" id="kpiActiveUsers">0</div>
+            <div class="kpi-lbl">Akaun Aktif</div>
+          </div>
+          <div class="kpi-card" style="--kc1:#EC4899;--kc2:#8B5CF6;">
+            <div class="kpi-top"><div class="kpi-icon"><i class="fas fa-comments"></i></div><span class="kpi-trend">Program &amp; Sesi</span></div>
+            <div class="kpi-val" id="kpiContentCount">0</div>
+            <div class="kpi-lbl">Hebahan, Banner &amp; Rakan</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title"><i class="fas fa-chart-bar"></i> Graf Penggunaan Sistem</div>
+              <div style="display:flex;gap:0.35rem;">
+                <button class="btn btn-sm btn-secondary" onclick="renderUsageChart('day')">Hari</button>
+                <button class="btn btn-sm btn-primary" onclick="renderUsageChart('week')">Minggu</button>
+                <button class="btn btn-sm btn-secondary" onclick="renderUsageChart('month')">Bulan</button>
+              </div>
+            </div>
+            <div class="chart-bars" id="usageChart"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title"><i class="fas fa-server"></i> Status Infrastruktur &amp; Keselamatan</div>
+            </div>
+            <div class="status-row"><span><i class="fas fa-fire" style="color:var(--warning);margin-right:0.4rem;"></i> Firebase Firestore (emindcareversion2)</span><span class="status-badge ok" id="stFirestore">● Bersambung</span></div>
+            <div class="status-row"><span><i class="fas fa-key" style="color:var(--teal);margin-right:0.4rem;"></i> Firebase Authentication</span><span class="status-badge ok">● Sedia</span></div>
+            <div class="status-row"><span><i class="fas fa-cloud" style="color:var(--cyan);margin-right:0.4rem;"></i> Cloudinary CDN (tt0ofn22)</span><span class="status-badge ok">● Aktif</span></div>
+            <div class="status-row"><span><i class="fas fa-robot" style="color:var(--indigo);margin-right:0.4rem;"></i> Integrasi AI Assistant</span><span class="status-badge ok" id="stAiStatus">● Terkawal</span></div>
+            <div class="status-row"><span><i class="fas fa-shield-alt" style="color:var(--danger);margin-right:0.4rem;"></i> Mod Lockdown / Maintenance</span><span class="status-badge ok" id="stLockStatus">● Normal</span></div>
+          </div>
+        </div>
+
+        <div class="grid-even">
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title"><i class="fas fa-history"></i> Aktiviti Terkini Pengguna &amp; Audit</div>
+              <button class="btn btn-sm btn-secondary" onclick="switchView('audit')">Lihat Semua</button>
+            </div>
+            <div id="overviewAuditList"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div class="panel-title"><i class="fas fa-bell"></i> Notifikasi &amp; Amaran Sistem</div>
+              <button class="btn btn-sm btn-secondary" onclick="switchView('notifications')">Urus</button>
+            </div>
+            <div id="overviewNotifList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 2. USER MANAGEMENT (8 KATEGORI + INDIVIDU + BULK CSV) ═══ -->
+      <section class="view-section" id="view-users">
+        <div class="page-head">
+          <div>
+            <h2>Pengurusan Semua Pengguna (8 Kategori)</h2>
+            <p>Daftar individu atau berkumpulan (CSV), edit, sekat, sahkan dan eksport senarai pengguna.</p>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button class="btn btn-secondary" onclick="exportUsersCSV()"><i class="fas fa-file-export"></i> Eksport CSV</button>
+            <button class="btn btn-secondary" onclick="openBulkModal()"><i class="fas fa-file-import"></i> Import Berkumpulan</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-user-plus"></i> Cipta / Daftar Akaun Baharu</div>
+          </div>
+          <form id="registerForm" autocomplete="off">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Nama Penuh (IC) *</label>
+                <input type="text" id="regName" class="form-input upper" placeholder="CONTOH: AHMAD BIN ALI" maxlength="80" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nombor Kad Pengenalan (12 Digit) *</label>
+                <input type="text" id="regIC" class="form-input mono" placeholder="090514095123" maxlength="12" inputmode="numeric" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kategori Pengguna (8 Role) *</label>
+                <select id="regRole" class="form-select" required>
+                  <option value="murid">1. Pelajar / Murid</option>
+                  <option value="guru">2. Guru</option>
+                  <option value="kaunselor">3. Kaunselor UBK</option>
+                  <option value="staf">4. Staf Sokongan</option>
+                  <option value="pentadbir">5. Pentadbir Sekolah (Pengetua/PK)</option>
+                  <option value="ibubapa">6. Ibu Bapa / Penjaga</option>
+                  <option value="alumni">7. Alumni / Rakan Pembimbing</option>
+                  <option value="superadmin">8. Super Admin / Admin Khas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kelas / Jawatan</label>
+                <input type="text" id="regClass" class="form-input" placeholder="Cth: 5 CEMERLANG / Kaunselor Utama" maxlength="60">
+              </div>
+              <div class="form-group">
+                <label class="form-label">E-mel (Opsional)</label>
+                <input type="email" id="regEmail" class="form-input" placeholder="nama@semsira.edu.my" maxlength="80">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status Akaun</label>
+                <select id="regStatus" class="form-select">
+                  <option value="active">Aktif &amp; Disahkan</option>
+                  <option value="pending">Menunggu Kelulusan</option>
+                  <option value="blocked">Disekat</option>
+                </select>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.5rem;margin-top:0.5rem;">
+              <button type="submit" class="btn btn-primary" id="btnRegSubmit"><i class="fas fa-save"></i> Daftar Pengguna</button>
+              <button type="reset" class="btn btn-secondary"><i class="fas fa-undo"></i> Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-list"></i> Senarai Pengguna <span class="mono" id="userCount" style="color:var(--ink-soft);font-size:0.78rem;"></span></div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;flex:1;justify-content:flex-end;">
+              <input type="text" id="userSearch" class="form-input" style="max-width:240px;" placeholder="Cari nama, IC, kelas...">
+              <select id="filterRole" class="form-select" style="max-width:160px;">
+                <option value="">Semua Kategori</option>
+                <option value="murid">Murid</option><option value="guru">Guru</option>
+                <option value="kaunselor">Kaunselor</option><option value="staf">Staf</option>
+                <option value="pentadbir">Pentadbir</option><option value="ibubapa">Ibu Bapa</option>
+                <option value="alumni">Alumni</option><option value="superadmin">Super Admin</option>
+              </select>
+              <select id="filterStatus" class="form-select" style="max-width:150px;">
+                <option value="">Semua Status</option>
+                <option value="active">Aktif</option>
+                <option value="pending">Menunggu</option>
+                <option value="blocked">Disekat</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Penuh</th><th>No. IC</th><th>Kategori</th><th>Kelas / Jawatan</th><th>Status</th><th style="text-align:right;">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="userTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 3. ROLES & PERMISSIONS + MULTI-ADMIN ═══ -->
+      <section class="view-section" id="view-roles">
+        <div class="page-head">
+          <div>
+            <h2>Role &amp; Permission Management</h2>
+            <p>Kawal matriks kebenaran tindakan (View, Create, Edit, Delete, Approve, Publish) dan bina role baharu.</p>
+          </div>
+          <button class="btn btn-primary" onclick="saveRolesToFirestore()"><i class="fas fa-save"></i> Simpan Matriks Kebenaran</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-users-crown"></i> Hierarki Multi-Super Admin</div></div>
+          <div class="grid-even" style="margin-bottom:0;">
+            <div class="status-row"><div><strong>Super Admin Utama</strong><br><small style="color:var(--ink-soft);">Pemilik konfigurasi, database &amp; keselamatan sistem</small></div><span class="status-badge ok">Penuh</span></div>
+            <div class="status-row"><div><strong>Super Admin Kedua</strong><br><small style="color:var(--ink-soft);">Pentadbir keseluruhan yang diberi kuasa</small></div><span class="status-badge ok">Diberi Kuasa</span></div>
+            <div class="status-row"><div><strong>Technical Admin</strong><br><small style="color:var(--ink-soft);">Mengurus backend, integrasi, API &amp; log teknikal</small></div><span class="status-badge warn">Teknikal</span></div>
+            <div class="status-row"><div><strong>Content Admin</strong><br><small style="color:var(--ink-soft);">Mengurus website, banner, media &amp; halaman</small></div><span class="status-badge warn">Kandungan</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-table"></i> Matriks Kebenaran Mengikut Modul &amp; Tindakan</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Role / Kategori</th><th>View</th><th>Create</th><th>Edit</th><th>Delete</th><th>Approve</th><th>Publish</th><th>Akses Khas / Sementara</th></tr>
+              </thead>
+              <tbody id="roleMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-plus-circle"></i> Custom Role Builder</div></div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Nama Role Baharu</label><input type="text" id="newRoleName" class="form-input" placeholder="Cth: Penyelaras PPDa"></div>
+            <div class="form-group"><label class="form-label">Skop Akses</label><input type="text" id="newRoleScope" class="form-input" placeholder="Cth: Website + Program sahaja"></div>
+            <div class="form-group"><label class="form-label">Tamat Akses Sementara (Opsional)</label><input type="date" id="newRoleExpiry" class="form-input"></div>
+          </div>
+          <button class="btn btn-primary" onclick="addCustomRole()"><i class="fas fa-plus"></i> Tambah Custom Role</button>
+        </div>
+      </section>
+
+      <!-- ═══ 4. APPROVAL CENTRE ═══ -->
+      <section class="view-section" id="view-approvals">
+        <div class="page-head">
+          <div><h2>Approval &amp; Governance Centre</h2><p>Semak dan luluskan pendaftaran akaun baharu, penerbitan halaman serta tindakan berisiko tinggi.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-hourglass-half"></i> Senarai Menunggu Kelulusan</div></div>
+          <div id="approvalList"></div>
+        </div>
+      </section>
+
+      <!-- ═══ 5. WEBSITE MANAGEMENT ═══ -->
+      <section class="view-section" id="view-website">
+        <div class="page-head">
+          <div><h2>Website Management &amp; Identiti</h2><p>Kemas kini maklumat laman utama, SEO, logo, favicon dan maklumat perhubungan secara langsung di Firestore.</p></div>
+          <button class="btn btn-primary" onclick="saveWebsiteSettings()"><i class="fas fa-save"></i> Simpan ke Firestore</button>
+        </div>
+        <div class="panel">
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Nama Sistem / Portal</label><input type="text" id="wsSiteName" class="form-input" placeholder="e-MindCare"></div>
+            <div class="form-group"><label class="form-label">Tagline Portal</label><input type="text" id="wsTagline" class="form-input" placeholder="Unit Bimbingan & Kaunseling"></div>
+            <div class="form-group"><label class="form-label">URL Logo (Cloudinary)</label><input type="url" id="wsLogoUrl" class="form-input" placeholder="https://res.cloudinary.com/..."></div>
+            <div class="form-group"><label class="form-label">URL Favicon</label><input type="url" id="wsFaviconUrl" class="form-input" placeholder="https://res.cloudinary.com/..."></div>
+            <div class="form-group"><label class="form-label">Hero Badge</label><input type="text" id="wsHeroBadge" class="form-input"></div>
+            <div class="form-group"><label class="form-label">Hero Title (HTML dibenarkan)</label><input type="text" id="wsHeroTitle" class="form-input"></div>
+            <div class="form-group"><label class="form-label">E-mel Rasmi UBK</label><input type="email" id="wsEmail" class="form-input"></div>
+            <div class="form-group"><label class="form-label">WhatsApp Rasmi (601...)</label><input type="text" id="wsWhatsapp" class="form-input"></div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Visi UBK</label><textarea id="wsVisi" class="form-textarea"></textarea></div>
+            <div class="form-group"><label class="form-label">Misi UBK</label><textarea id="wsMisi" class="form-textarea"></textarea></div>
+          </div>
+          <label style="display:flex;align-items:center;gap:0.6rem;font-size:0.83rem;font-weight:600;margin-top:0.5rem;">
+            <input type="checkbox" id="wsAllowCounselorEdit"> Benarkan Kaunselor menyunting pengumuman &amp; galeri tanpa kelulusan awal
+          </label>
+        </div>
+      </section>
+
+      <!-- ═══ 6. MODULE MANAGEMENT & FEATURE FLAGS ═══ -->
+      <section class="view-section" id="view-modules">
+        <div class="page-head">
+          <div><h2>Module Management &amp; Feature Flags</h2><p>Aktifkan atau nyahaktifkan modul ekosistem serta tetapkan akses role atau pengguna awam.</p></div>
+          <button class="btn btn-primary" onclick="saveModulesConfig()"><i class="fas fa-save"></i> Simpan Konfigurasi Modul</button>
+        </div>
+        <div class="panel">
+          <div id="modulesGrid" class="grid-even" style="margin-bottom:0;"></div>
+        </div>
+      </section>
+
+      <!-- ═══ 7. MEDIA LIBRARY (CLOUDINARY) ═══ -->
+      <section class="view-section" id="view-media">
+        <div class="page-head">
+          <div><h2>Storage &amp; Media Library (Cloudinary)</h2><p>Muat naik gambar, video atau dokumen terus ke Cloudinary dan cipta banner laman utama.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-cloud-upload-alt"></i> Muat Naik Media &amp; Banner Baharu</div></div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Pilih Fail (Imej / Video)</label><input type="file" id="mediaFile" class="form-input" accept="image/*,video/*"></div>
+            <div class="form-group"><label class="form-label">Tajuk Banner / Media</label><input type="text" id="mediaTitle" class="form-input" placeholder="Cth: Minggu Kesihatan Mental"></div>
+            <div class="form-group"><label class="form-label">Subtajuk / Keterangan</label><input type="text" id="mediaSub" class="form-input" placeholder="Terbuka kepada semua pelajar"></div>
+            <div class="form-group"><label class="form-label">Badge Label</label><input type="text" id="mediaBadge" class="form-input" placeholder="Program Khas"></div>
+          </div>
+          <button class="btn btn-primary" id="btnUploadMedia" onclick="uploadAndSaveBanner()"><i class="fas fa-upload"></i> Muat Naik ke Cloudinary &amp; Simpan Banner</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-images"></i> Senarai Banner Aktif (Firestore: banners)</div></div>
+          <div id="bannerList"></div>
+        </div>
+      </section>
+
+      <!-- ═══ 8. NOTIFICATIONS & GLOBAL ANNOUNCEMENTS ═══ -->
+      <section class="view-section" id="view-notifications">
+        <div class="page-head">
+          <div><h2>Notification &amp; Announcement Centre</h2><p>Terbitkan pengumuman ticker atau notifikasi global ke seluruh platform e-MindCare.</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-bullhorn"></i> Cipta Pengumuman Global</div></div>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label">Teks Pengumuman *</label><input type="text" id="annText" class="form-input" placeholder="Cth: Sesi kaunseling dibuka sepanjang minggu peperiksaan"></div>
+            <div class="form-group"><label class="form-label">Badge</label><input type="text" id="annBadge" class="form-input" placeholder="Penting / Baharu"></div>
+            <div class="form-group"><label class="form-label">Sasaran Role</label>
+              <select id="annTarget" class="form-select"><option value="all">Semua Pengguna</option><option value="murid">Murid Sahaja</option><option value="guru">Guru Sahaja</option><option value="kaunselor">Kaunselor Sahaja</option></select>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="publishAnnouncement()"><i class="fas fa-paper-plane"></i> Terbitkan Pengumuman</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-list-ul"></i> Senarai Pengumuman</div></div>
+          <div id="annList"></div>
+        </div>
+      </section>
+
+      <!-- ═══ 9. DATABASE, BACKUP & AUDIT LOGS ═══ -->
+      <section class="view-section" id="view-database">
+        <div class="page-head">
+          <div><h2>Database Management Centre</h2><p>Pantau koleksi Firestore `emindcareversion2`, eksport JSON dan semak struktur data.</p></div>
+          <button class="btn btn-primary" onclick="exportFullBackup()"><i class="fas fa-download"></i> Eksport Backup Penuh (JSON)</button>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><div class="panel-title"><i class="fas fa-folder-tree"></i> Pemeriksa Koleksi Firestore</div></div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+            <button class="btn btn-secondary btn-sm" onclick="inspectCollection('users')">users</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectCollection('announcements')">announcements</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectCollection('banners')">banners</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectCollection('collaborations')">collaborations</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectCollection('site_settings')">site_settings</button>
+            <button class="btn btn-secondary btn-sm" onclick="inspectCollection('audit_logs')">audit_logs</button>
+          </div>
+          <pre id="dbPreview" class="mono" style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1rem;font-size:0.75rem;max-height:360px;overflow:auto;">Pilih koleksi di atas untuk memeriksa data...</pre>
+        </div>
+      </section>
+
+      <section class="view-section" id="view-audit">
+        <div class="page-head">
+          <div><h2>Audit Logs &amp; Sejarah Perubahan</h2><p>Rekod lengkap siapa yang melakukan tindakan, bila dan perincian perubahan sistem.</p></div>
+          <button class="btn btn-secondary" onclick="loadAuditLogs()"><i class="fas fa-sync-alt"></i> Muat Semula</button>
+        </div>
+        <div class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Masa</th><th>Tindakan</th><th>Pelaku</th><th>Perincian</th></tr></thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 10. SMART DYNAMIC GOVERNANCE VIEW (Handles Remaining Modules Cleanly) ═══ -->
+      <section class="view-section" id="view-dynamic">
+        <div class="page-head">
+          <div><h2 id="dynTitle">Modul Pentadbiran</h2><p id="dynDesc">Konfigurasi dan kawalan pentadbiran sistem e-MindCare.</p></div>
+          <button class="btn btn-primary" id="dynSaveBtn"><i class="fas fa-save"></i> Simpan Tetapan</button>
+        </div>
+        <div id="dynContent"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- EDIT USER MODAL -->
+<div class="modal" id="editUserModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3><i class="fas fa-user-edit" style="color:var(--teal);margin-right:0.4rem;"></i> Edit Maklumat Pengguna</h3>
+      <button class="btn btn-sm btn-secondary" onclick="closeModal('editUserModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <input type="hidden" id="editUserId">
+    <div class="form-group"><label class="form-label">Nama Penuh</label><input type="text" id="editName" class="form-input upper"></div>
+    <div class="form-group"><label class="form-label">Nombor IC (12 Digit)</label><input type="text" id="editIC" class="form-input mono" maxlength="12"></div>
+    <div class="form-grid">
+      <div class="form-group"><label class="form-label">Kategori</label>
+        <select id="editRole" class="form-select">
+          <option value="murid">Pelajar / Murid</option><option value="guru">Guru</option>
+          <option value="kaunselor">Kaunselor UBK</option><option value="staf">Staf</option>
+          <option value="pentadbir">Pentadbir</option><option value="ibubapa">Ibu Bapa</option>
+          <option value="alumni">Alumni</option><option value="superadmin">Super Admin</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Status</label>
+        <select id="editStatus" class="form-select">
+          <option value="active">Aktif</option><option value="pending">Menunggu Kelulusan</option><option value="blocked">Disekat</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group"><label class="form-label">Kelas / Jawatan</label><input type="text" id="editClass" class="form-input"></div>
+    <div class="form-group"><label class="form-label">E-mel</label><input type="email" id="editEmail" class="form-input"></div>
+    <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;">
+      <button class="btn btn-secondary" onclick="closeModal('editUserModal')">Batal</button>
+      <button class="btn btn-primary" onclick="saveEditedUser()"><i class="fas fa-save"></i> Kemas Kini</button>
+    </div>
+  </div>
+</div>
+
+<!-- BULK CSV IMPORT MODAL -->
+<div class="modal" id="bulkModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3><i class="fas fa-file-import" style="color:var(--teal);margin-right:0.4rem;"></i> Daftar Pengguna Berkumpulan (CSV)</h3>
+      <button class="btn btn-sm btn-secondary" onclick="closeModal('bulkModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <p style="font-size:0.8rem;color:var(--ink-soft);margin-bottom:0.8rem;">
+      Format setiap baris: <code class="mono">NAMA PENUH,NO_IC_12_DIGIT,ROLE,KELAS,EMAIL</code><br>
+      Contoh: <code class="mono">SITI NURHALIZA,090101095522,murid,5 BESTARI,siti@semsira.edu.my</code>
+    </p>
+    <input type="file" id="csvFileInput" accept=".csv,.txt" class="form-input" style="margin-bottom:0.75rem;">
+    <textarea id="bulkCsvText" class="form-textarea mono" style="min-height:150px;font-size:0.76rem;" placeholder="Tampal senarai CSV di sini..."></textarea>
+    <div style="display:flex;gap:0.5rem;justify-content:flex-end;margin-top:1rem;">
+      <button class="btn btn-secondary" onclick="closeModal('bulkModal')">Batal</button>
+      <button class="btn btn-primary" onclick="processBulkImport()"><i class="fas fa-bolt"></i> Import ke Firestore</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     FIREBASE SDK BARU (emindcareversion2) + CLOUDINARY + CONTROLLER
+     ═══════════════════════════════════════════════════ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, updateDoc, addDoc, deleteDoc,
+  collection, getDocs, query, orderBy, limit, serverTimestamp, writeBatch
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ═══════ CONFIG BARU ═══════ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAfXO8zWkBvBQUxTx4tNnuTx0lX7D_dgyE",
+  authDomain: "emindcareversion2.firebaseapp.com",
+  projectId: "emindcareversion2",
+  storageBucket: "emindcareversion2.firebasestorage.app",
+  messagingSenderId: "918688001032",
+  appId: "1:918688001032:web:31f7a12c02127d13edf5bd",
+  measurementId: "G-ZCDQ8Z705C"
+};
+
+const CLOUDINARY = { cloudName: "tt0ofn22", uploadPreset: "emindcarev2", folder: "emindcare" };
+const ACCESS_KEY = 'UBKSEMSIRA1969';
+
+const app = initializeApp(firebaseConfig);
+const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let allUsers = [], allAnnouncements = [], allBanners = [], allCollabs = [], allAudits = [];
+let emergencyLockdown = false;
+
+/* ═══════ LOCK SCREEN ═══════ */
+const accessInput = document.getElementById('accessKey');
+document.getElementById('toggleLockPass').addEventListener('click', () => {
+  const show = accessInput.type === 'password';
+  accessInput.type = show ? 'text' : 'password';
+  document.getElementById('toggleLockPass').innerHTML = show ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+});
+document.getElementById('unlockBtn').addEventListener('click', checkAccess);
+accessInput.addEventListener('keydown', e => { if (e.key === 'Enter') checkAccess(); });
+
+function checkAccess() {
+  if (accessInput.value.trim() === ACCESS_KEY) {
+    sessionStorage.setItem('emc_superadmin_unlocked', '1');
+    unlockApp();
+  } else {
+    document.getElementById('lockError').classList.add('show');
+    accessInput.value = ''; accessInput.focus();
+    setTimeout(() => document.getElementById('lockError').classList.remove('show'), 2500);
+  }
+}
+
+function unlockApp() {
+  document.getElementById('lockScreen').classList.add('hidden');
+  document.getElementById('mainApp').classList.add('active');
+  initDashboard();
+}
+
+document.getElementById('btnLockApp').addEventListener('click', () => {
+  sessionStorage.removeItem('emc_superadmin_unlocked');
+  location.reload();
+});
+
+if (sessionStorage.getItem('emc_superadmin_unlocked') === '1') unlockApp();
+
+/* ═══════ CLOCK, THEME & GLOBAL SEARCH ═══════ */
+function startClock() {
+  const upd = () => {
+    const now = new Date(), tz = 'Asia/Kuala_Lumpur';
+    document.getElementById('liveClock').textContent = now.toLocaleTimeString('ms-MY', { timeZone: tz, hour12: true });
+    document.getElementById('liveDate').textContent = now.toLocaleDateString('ms-MY', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    try {
+      const hp = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { timeZone: tz, day: 'numeric', month: 'short', year: 'numeric' }).format(now);
+      document.getElementById('liveHijri').textContent = hp + 'H';
+    } catch {}
+  };
+  upd(); setInterval(upd, 1000);
+}
+
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('themeToggle').innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+});
+
+document.getElementById('sidebarToggle').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault(); document.getElementById('globalSearchInput').focus();
+  }
+});
+
+document.getElementById('globalSearchInput').addEventListener('input', e => {
+  const q = e.target.value.trim();
+  if (q.length >= 2) {
+    switchView('users');
+    document.getElementById('userSearch').value = q;
+    renderUsers();
+  }
+});
+
+/* ═══════ NAVIGATION ROUTER ═══════ */
+const DEDICATED_VIEWS = new Set(['overview', 'users', 'roles', 'approvals', 'website', 'modules', 'media', 'notifications', 'database', 'audit']);
+
+const DYNAMIC_SPECS = {
+  activity: { title: 'System Activity', desc: 'Pemantauan aktiviti pengguna masa nyata & sesi aktif.', doc: 'security_policy', fields: [
+    { key: 'sessionTimeoutHours', label: 'Tempoh Tamat Sesi (Jam)', type: 'number', def: 24 },
+    { key: 'logAllLogins', label: 'Rekod Semua Percubaan Log Masuk', type: 'checkbox', def: true }
+  ]},
+  analytics: { title: 'Reports & Analytics Centre', desc: 'Ringkasan analitik penggunaan sistem, UBK, AI dan eksport laporan.', doc: 'analytics_config', fields: [
+    { key: 'enableGa4', label: 'Aktifkan Google Analytics (G-ZCDQ8Z705C)', type: 'checkbox', def: true },
+    { key: 'reportFormat', label: 'Format Eksport Lalai', type: 'select', options: ['CSV', 'JSON', 'PDF'], def: 'CSV' }
+  ]},
+  pagebuilder: { title: 'Page Builder & Navigasi', desc: 'Urus halaman awam, menu navigasi, header, footer serta kelulusan penerbitan.', doc: 'pages', fields: [
+    { key: 'publicPages', label: 'Senarai Halaman Aktif (dipisahkan koma)', type: 'text', def: 'index.html, kenali.html, galeri.html, teroka.html, perkhidmatan.html, hubungi.html, login.html' },
+    { key: 'footerNote', label: 'Teks Hak Cipta Footer', type: 'text', def: '© 2026 Unit Bimbingan & Kaunseling SMK Syed Sirajuddin (SEMSIRA)' },
+    { key: 'requirePublishApproval', label: 'Wajibkan Kelulusan Super Admin Sebelum Terbit', type: 'checkbox', def: false }
+  ]},
+  counselling: { title: 'Counselling System Administration', desc: 'Tetapan pentadbiran kaunseling, nombor rujukan, bilik dan polisi kerahsiaan rekod.', doc: 'counselling_config', fields: [
+    { key: 'refFormat', label: 'Format Nombor Rujukan Kes', type: 'text', def: 'UBK/SEMSIRA/{TAHUN}/{NO}' },
+    { key: 'rooms', label: 'Bilik Kaunseling Tersedia', type: 'text', def: 'Bilik Kaunseling Individu 1, Bilik Kelompok, Bilik Terapi Minda' },
+    { key: 'retentionYears', label: 'Polisi Simpanan Rekod (Tahun)', type: 'number', def: 7 },
+    { key: 'strictPrivacy', label: 'Sekat Akses Rekod Sulit Kaunselor (Polisi Institusi)', type: 'checkbox', def: true }
+  ]},
+  ai: { title: 'AI Management Centre', desc: 'Kawalan penyedia AI, had token, modul AI dan polisi keselamatan.', doc: 'ai_config', fields: [
+    { key: 'aiEnabled', label: 'Aktifkan Ekosistem AI e-MindCare', type: 'checkbox', def: true },
+    { key: 'provider', label: 'Penyedia AI Utama (Melalui Backend)', type: 'select', options: ['Google Gemini', 'OpenAI', 'Custom Backend Gateway'], def: 'Google Gemini' },
+    { key: 'dailyTokenLimit', label: 'Had Token Harian Setiap Pengguna', type: 'number', def: 15000 },
+    { key: 'enabledAssistants', label: 'Pembantu AI Aktif', type: 'text', def: 'Student Assistant, Counselling Assistant, Career Guidance, Report Assistant' }
+  ]},
+  programs: { title: 'Program & Events Management', desc: 'Tetapan program UBK, penyertaan pelajar & sijil penyertaan.', doc: 'programs_config', fields: [
+    { key: 'allowStudentSelfRegister', label: 'Benarkan Pelajar Daftar Program Sendiri', type: 'checkbox', def: true },
+    { key: 'autoAttendanceQr', label: 'Jana Kehadiran QR Automatik', type: 'checkbox', def: true }
+  ]},
+  forms: { title: 'Form Builder Management', desc: 'Kawalan borang digital UBK (Tempahan, Soal Selidik DASS, Aduan).', doc: 'forms_config', fields: [
+    { key: 'maxUploadMb', label: 'Had Saiz Lampiran Borang (MB)', type: 'number', def: 10 },
+    { key: 'anonymousFeedback', label: 'Benarkan Borang Maklum Balas Tanpa Nama', type: 'checkbox', def: true }
+  ]},
+  resources: { title: 'Digital Resource Centre', desc: 'Pengurusan e-modul, infografik kesihatan mental & bahan rujukan kerjaya.', doc: 'resources_config', fields: [
+    { key: 'publicResourceAccess', label: 'Benarkan Akses Awam Bahan Teroka', type: 'checkbox', def: true },
+    { key: 'categories', label: 'Kategori Sumber Digital', type: 'text', def: 'Kesihatan Mental, Pengurusan Stres, Hala Tuju Kerjaya, Motivasi Belajar' }
+  ]},
+  security: { title: 'Security & Audit Centre', desc: 'Polisi keselamatan, rate limiting, App Check dan pemantauan sesi aktif.', doc: 'security_policy', fields: [
+    { key: 'rateLimitPerMin', label: 'Had Permintaan API / Minit', type: 'number', def: 60 },
+    { key: 'enableAppCheck', label: 'Kuatkuasa Firebase App Check', type: 'checkbox', def: true },
+    { key: 'blockFailedThreshold', label: 'Amaran Selepas Cubaan Gagal', type: 'number', def: 5 }
+  ]},
+  integrations: { title: 'Integration Management', desc: 'Status integrasi Firebase, Cloudinary, E-mel, WhatsApp & Webhook.', doc: 'integrations', fields: [
+    { key: 'cloudinaryActive', label: 'Cloudinary Media CDN (tt0ofn22)', type: 'checkbox', def: true },
+    { key: 'whatsappOfficial', label: 'Integrasi Pautan WhatsApp UBK', type: 'checkbox', def: true },
+    { key: 'webhookUrl', label: 'Webhook Notifikasi Pentadbir (Opsional)', type: 'text', def: '' }
+  ]},
+  developer: { title: 'Developer & Technical Centre', desc: 'Diagnostik persekitaran, versi aplikasi & log teknikal (rahsia server dilindungi).', doc: 'dev_config', fields: [
+    { key: 'appVersion', label: 'Versi Aplikasi Semasa', type: 'text', def: 'v2.5.0-superadmin' },
+    { key: 'debugMode', label: 'Mod Diagnostik Konsol', type: 'checkbox', def: false }
+  ]},
+  backup: { title: 'Backup & Recovery Centre', desc: 'Jadual backup automatik & eksport pemulihan data sistem.', doc: 'backup_config', fields: [
+    { key: 'autoBackupFreq', label: 'Kekerapan Backup Automatik', type: 'select', options: ['Harian', 'Mingguan', 'Bulanan'], def: 'Mingguan' },
+    { key: 'retentionCopies', label: 'Bilangan Salinan Backup Disimpan', type: 'number', def: 12 }
+  ]},
+  health: { title: 'System Health Monitor', desc: 'Pemantauan masa hidup, prestasi baca/tulis Firestore & storan.', doc: 'health_config', fields: [
+    { key: 'uptimeTarget', label: 'Sasaran Uptime (%)', type: 'text', def: '99.9%' },
+    { key: 'alertEmail', label: 'E-mel Amaran Kerosakan', type: 'email', def: 'ubk@smksyed.com' }
+  ]},
+  settings: { title: 'System Configuration', desc: 'Tetapan global institusi, zon waktu & pendaftaran pengguna.', doc: 'system_config', fields: [
+    { key: 'institution', label: 'Nama Institusi', type: 'text', def: 'SMK Syed Sirajuddin (SEMSIRA), Perlis' },
+    { key: 'timezone', label: 'Zon Waktu Lalai', type: 'text', def: 'Asia/Kuala_Lumpur' },
+    { key: 'dateFormat', label: 'Format Tarikh', type: 'text', def: 'DD/MM/YYYY' }
+  ]},
+  language: { title: 'Language & Localization', desc: 'Bahasa lalai dan sokongan dwibahasa portal.', doc: 'language_config', fields: [
+    { key: 'defaultLang', label: 'Bahasa Lalai Sistem', type: 'select', options: ['Bahasa Melayu (ms)', 'English (en)'], def: 'Bahasa Melayu (ms)' },
+    { key: 'enableBilingual', label: 'Aktifkan Penukar Bahasa (BM / EN)', type: 'checkbox', def: true }
+  ]},
+  appearance: { title: 'Appearance & Theme', desc: 'Warna tema utama, aksen dan paparan mod gelap.', doc: 'appearance_config', fields: [
+    { key: 'primaryColor', label: 'Warna Utama (Teal)', type: 'color', def: '#0F766E' },
+    { key: 'accentColor', label: 'Warna Aksen (Indigo)', type: 'color', def: '#4F46E5' },
+    { key: 'defaultTheme', label: 'Tema Lalai Pengunjung', type: 'select', options: ['light', 'dark'], def: 'light' }
+  ]},
+  maintenance: { title: 'Maintenance Mode', desc: 'Kawal akses laman awam semasa penyelenggaraan sistem dijalankan.', doc: 'maintenance', fields: [
+    { key: 'enabled', label: 'Aktifkan Maintenance Mode Sekarang', type: 'checkbox', def: false },
+    { key: 'message', label: 'Mesej Paparan Penyelenggaraan', type: 'text', def: 'Portal e-MindCare sedang dalam penyelenggaraan berjadual. Sila kembali sebentar lagi.' }
+  ]}
+};
+
+window.switchView = function(view) {
+  document.querySelectorAll('.sb-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  document.getElementById('sidebar').classList.remove('open');
+
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  if (DEDICATED_VIEWS.has(view)) {
+    document.getElementById('view-' + view).classList.add('active');
+    if (view === 'audit') loadAuditLogs();
+  } else {
+    document.getElementById('view-dynamic').classList.add('active');
+    renderDynamicView(view);
+  }
+};
+
+document.querySelectorAll('.sb-item').forEach(btn => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+async function renderDynamicView(view) {
+  const spec = DYNAMIC_SPECS[view];
+  if (!spec) return;
+  document.getElementById('dynTitle').textContent = spec.title;
+  document.getElementById('dynDesc').textContent = spec.desc;
+
+  let existing = {};
+  try {
+    const snap = await getDoc(doc(db, 'site_settings', spec.doc));
+    if (snap.exists()) existing = snap.data();
+  } catch {}
+
+  const container = document.getElementById('dynContent');
+  container.innerHTML = `<div class="panel"><div class="form-grid">${spec.fields.map(f => {
+    const val = existing[f.key] !== undefined ? existing[f.key] : f.def;
+    if (f.type === 'checkbox') {
+      return `<div class="form-group" style="display:flex;align-items:center;justify-content:space-between;background:var(--card-2);padding:0.85rem;border-radius:12px;border:1px solid var(--line);">
+        <span style="font-size:0.82rem;font-weight:600;">${f.label}</span>
+        <label class="switch"><input type="checkbox" data-dyn-key="${f.key}" ${val ? 'checked' : ''}><span class="slider"></span></label>
+      </div>`;
+    }
+    if (f.type === 'select') {
+      return `<div class="form-group"><label class="form-label">${f.label}</label>
+        <select class="form-select" data-dyn-key="${f.key}">${f.options.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`).join('')}</select></div>`;
+    }
+    return `<div class="form-group"><label class="form-label">${f.label}</label>
+      <input type="${f.type}" class="form-input" data-dyn-key="${f.key}" value="${escapeHtml(String(val ?? ''))}"></div>`;
+  }).join('')}</div></div>`;
+
+  document.getElementById('dynSaveBtn').onclick = async () => {
+    const payload = { updatedAt: serverTimestamp() };
+    container.querySelectorAll('[data-dyn-key]').forEach(el => {
+      const k = el.dataset.dynKey;
+      payload[k] = el.type === 'checkbox' ? el.checked : (el.type === 'number' ? Number(el.value) : el.value);
+    });
+    try {
+      await setDoc(doc(db, 'site_settings', spec.doc), payload, { merge: true });
+      await logAudit('UPDATE_CONFIG', `Mengemas kini ${spec.title} (site_settings/${spec.doc})`);
+      toast('Disimpan', `${spec.title} berjaya dikemas kini ke Firestore.`, 'success');
+      if (view === 'appearance' && payload.primaryColor) {
+        await setDoc(doc(db, 'siteConfig', 'main'), { branding: { primaryColor: payload.primaryColor, accentColor: payload.accentColor } }, { merge: true });
+      }
+      if (view === 'maintenance') {
+        document.getElementById('stLockStatus').textContent = payload.enabled ? '● Maintenance Aktif' : '● Normal';
+        document.getElementById('stLockStatus').className = `status-badge ${payload.enabled ? 'warn' : 'ok'}`;
+      }
+    } catch (err) { toast('Ralat', err.message, 'error'); }
+  };
+}
+
+/* ═══════ INITIAL LOAD ═══════ */
+async function initDashboard() {
+  startClock();
+  renderUsageChart('week');
+  await Promise.all([loadUsers(), loadAnnouncements(), loadBanners(), loadWebsiteSettings(), loadRoles(), loadModules(), loadAuditLogs()]);
+}
+
+/* ═══════ USERS CRUD & BULK CSV ═══════ */
+async function loadUsers() {
+  try {
+    const snap = await getDocs(collection(db, 'users'));
+    allUsers = [];
+    snap.forEach(d => allUsers.push({ id: d.id, ...d.data() }));
+    allUsers.sort((a, b) => (a.fullName || '').localeCompare(b.fullName || ''));
+    updateKPIs();
+    renderUsers();
+    renderApprovals();
+  } catch (err) { toast('Ralat Firestore', err.message, 'error'); }
+}
+
+function updateKPIs() {
+  const total = allUsers.length;
+  const kaunselor = allUsers.filter(u => ['kaunselor', 'superadmin', 'pentadbir'].includes((u.role || '').toLowerCase())).length;
+  const guruStaf = allUsers.filter(u => ['guru', 'staf'].includes((u.role || '').toLowerCase())).length;
+  const pelajar = allUsers.filter(u => ['murid', 'pelajar'].includes((u.role || '').toLowerCase())).length;
+  const blocked = allUsers.filter(u => u.status === 'blocked').length;
+  const pending = allUsers.filter(u => u.status === 'pending').length;
+
+  document.getElementById('kpiTotalUsers').textContent = total;
+  document.getElementById('kpiKaunselor').textContent = kaunselor;
+  document.getElementById('kpiGuruStaf').textContent = guruStaf;
+  document.getElementById('kpiPelajar').textContent = pelajar;
+  document.getElementById('kpiActiveUsers').textContent = total - blocked;
+  document.getElementById('kpiInactiveBadge').textContent = `${blocked} disekat`;
+  document.getElementById('kpiContentCount').textContent = allAnnouncements.length + allBanners.length;
+  document.getElementById('pillUsers').textContent = total;
+  document.getElementById('pillApprovals').textContent = pending;
+}
+
+window.renderUsers = function() {
+  const q = document.getElementById('userSearch').value.toLowerCase().trim();
+  const r = document.getElementById('filterRole').value;
+  const s = document.getElementById('filterStatus').value;
+
+  const filtered = allUsers.filter(u => {
+    const matchQ = !q || (u.fullName || '').toLowerCase().includes(q) || (u.icNumber || '').includes(q) || (u.class || '').toLowerCase().includes(q);
+    const matchR = !r || (u.role || 'murid') === r;
+    const st = u.status || 'active';
+    const matchS = !s || st === s;
+    return matchQ && matchR && matchS;
+  });
+
+  document.getElementById('userCount').textContent = `(${filtered.length} / ${allUsers.length})`;
+  const tbody = document.getElementById('userTable');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--ink-muted);padding:2rem;">Tiada pengguna sepadan ditemui.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(u => {
+    const st = u.status || 'active';
+    const stBadge = st === 'blocked' ? `<span class="status-badge err">Disekat</span>` : st === 'pending' ? `<span class="status-badge warn">Menunggu</span>` : `<span class="status-badge ok">Aktif</span>`;
+    return `<tr>
+      <td><strong>${escapeHtml(u.fullName || '-')}</strong>${u.email ? `<br><small style="color:var(--ink-muted);">${escapeHtml(u.email)}</small>` : ''}</td>
+      <td class="mono" style="font-size:0.78rem;">${escapeHtml(u.icNumber || '-')}</td>
+      <td><span class="badge-role ${u.role || 'murid'}">${escapeHtml(u.role || 'murid')}</span></td>
+      <td style="color:var(--ink-soft);">${escapeHtml(u.class || '-')}</td>
+      <td>${stBadge}</td>
+      <td style="text-align:right;white-space:nowrap;">
+        <button class="btn btn-sm btn-secondary" onclick="openEditUser('${u.id}')" title="Edit"><i class="fas fa-pen"></i></button>
+        <button class="btn btn-sm btn-secondary" onclick="toggleBlockUser('${u.id}')" title="${st === 'blocked' ? 'Buka Sekatan' : 'Sekat'}"><i class="fas ${st === 'blocked' ? 'fa-unlock' : 'fa-ban'}"></i></button>
+        <button class="btn btn-sm btn-danger" onclick="deleteUser('${u.id}')" title="Padam"><i class="fas fa-trash"></i></button>
+      </td>
+    </tr>`;
+  }).join('');
+};
+
+['userSearch', 'filterRole', 'filterStatus'].forEach(id => document.getElementById(id).addEventListener('input', renderUsers));
+
+document.getElementById('regName').addEventListener('input', e => { e.target.value = e.target.value.replace(/[^A-Za-z\s'\.\-\/@]/g, '').toUpperCase(); });
+document.getElementById('regIC').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 12); });
+
+document.getElementById('registerForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const fullName = document.getElementById('regName').value.trim().toUpperCase();
+  const icNumber = document.getElementById('regIC').value.trim();
+  const role = document.getElementById('regRole').value;
+  const cls = document.getElementById('regClass').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const status = document.getElementById('regStatus').value;
+
+  if (fullName.length < 3) return toast('Ralat', 'Nama penuh tidak sah.', 'error');
+  if (!/^\d{12}$/.test(icNumber)) return toast('Ralat', 'Nombor IC mesti 12 digit.', 'error');
+  if (allUsers.some(u => u.icNumber === icNumber)) return toast('IC Berulang', `IC ${icNumber} telah wujud.`, 'warning');
+
+  const btn = document.getElementById('btnRegSubmit');
+  btn.disabled = true;
+  try {
+    const newUser = { fullName, icNumber, role, class: cls || null, email: email || null, status, createdAt: serverTimestamp(), createdBy: 'super-admin' };
+    const ref = await addDoc(collection(db, 'users'), newUser);
+    allUsers.push({ id: ref.id, ...newUser });
+    allUsers.sort((a, b) => (a.fullName || '').localeCompare(b.fullName || ''));
+    e.target.reset();
+    updateKPIs(); renderUsers(); renderApprovals();
+    await logAudit('CREATE_USER', `Mendaftar ${fullName} (${role})`);
+    toast('Berjaya', `"${fullName}" didaftarkan sebagai ${role}.`, 'success');
+  } catch (err) { toast('Gagal', err.message, 'error'); }
+  finally { btn.disabled = false; }
+});
+
+window.openEditUser = function(id) {
+  const u = allUsers.find(x => x.id === id); if (!u) return;
+  document.getElementById('editUserId').value = id;
+  document.getElementById('editName').value = u.fullName || '';
+  document.getElementById('editIC').value = u.icNumber || '';
+  document.getElementById('editRole').value = u.role || 'murid';
+  document.getElementById('editStatus').value = u.status || 'active';
+  document.getElementById('editClass').value = u.class || '';
+  document.getElementById('editEmail').value = u.email || '';
+  document.getElementById('editUserModal').classList.add('active');
+};
+
+window.saveEditedUser = async function() {
+  const id = document.getElementById('editUserId').value;
+  const fullName = document.getElementById('editName').value.trim().toUpperCase();
+  const icNumber = document.getElementById('editIC').value.replace(/\D/g, '').slice(0, 12);
+  const role = document.getElementById('editRole').value;
+  const status = document.getElementById('editStatus').value;
+  const cls = document.getElementById('editClass').value.trim() || null;
+  const email = document.getElementById('editEmail').value.trim() || null;
+
+  if (!/^\d{12}$/.test(icNumber)) return toast('Ralat', 'IC mesti 12 digit.', 'error');
+  try {
+    await updateDoc(doc(db, 'users', id), { fullName, icNumber, role, status, class: cls, email, updatedAt: serverTimestamp() });
+    const idx = allUsers.findIndex(x => x.id === id);
+    if (idx > -1) allUsers[idx] = { ...allUsers[idx], fullName, icNumber, role, status, class: cls, email };
+    closeModal('editUserModal');
+    updateKPIs(); renderUsers(); renderApprovals();
+    await logAudit('EDIT_USER', `Mengemas kini pengguna ${fullName} (${role}, ${status})`);
+    toast('Dikemas Kini', 'Maklumat pengguna berjaya disimpan.', 'success');
+  } catch (err) { toast('Gagal', err.message, 'error'); }
+};
+
+window.toggleBlockUser = async function(id) {
+  const u = allUsers.find(x => x.id === id); if (!u) return;
+  const next = (u.status === 'blocked') ? 'active' : 'blocked';
+  try {
+    await updateDoc(doc(db, 'users', id), { status: next });
+    u.status = next;
+    updateKPIs(); renderUsers();
+    await logAudit(next === 'blocked' ? 'BLOCK_USER' : 'UNBLOCK_USER', `${u.fullName} -> ${next}`);
+    toast('Status Dikemas Kini', `${u.fullName} kini berstatus ${next}.`, 'info');
+  } catch (err) { toast('Ralat', err.message, 'error'); }
+};
+
+window.deleteUser = async function(id) {
+  const u = allUsers.find(x => x.id === id); if (!u) return;
+  if (!confirm(`Padam akaun "${u.fullName}" secara kekal?`)) return;
+  try {
+    await deleteDoc(doc(db, 'users', id));
+    allUsers = allUsers.filter(x => x.id !== id);
+    updateKPIs(); renderUsers(); renderApprovals();
+    await logAudit('DELETE_USER', `Memadam pengguna ${u.fullName} (${u.icNumber})`);
+    toast('Dipadam', `Akaun ${u.fullName} telah dipadam.`, 'success');
+  } catch (err) { toast('Gagal', err.message, 'error'); }
+};
+
+window.openBulkModal = () => document.getElementById('bulkModal').classList.add('active');
+document.getElementById('csvFileInput').addEventListener('change', async e => {
+  const file = e.target.files[0]; if (!file) return;
+  document.getElementById('bulkCsvText').value = await file.text();
+});
+
+window.processBulkImport = async function() {
+  const lines = document.getElementById('bulkCsvText').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return toast('Kosong', 'Tiada baris data CSV ditemui.', 'warning');
+
+  const batch = writeBatch(db);
+  let count = 0;
+  for (const line of lines) {
+    const [rawName, rawIc, rawRole, rawClass, rawEmail] = line.split(',').map(s => (s || '').trim());
+    const fullName = rawName.toUpperCase();
+    const icNumber = rawIc.replace(/\D/g, '');
+    if (fullName.length < 3 || !/^\d{12}$/.test(icNumber)) continue;
+    if (allUsers.some(u => u.icNumber === icNumber)) continue;
+
+    const ref = doc(collection(db, 'users'));
+    batch.set(ref, {
+      fullName, icNumber, role: rawRole || 'murid',
+      class: rawClass || null, email: rawEmail || null,
+      status: 'active', createdAt: serverTimestamp(), createdBy: 'bulk-import'
+    });
+    count++;
+  }
+  if (!count) return toast('Tiada Rekod Sah', 'Semua baris tidak sah atau IC sudah wujud.', 'warning');
+  try {
+    await batch.commit();
+    closeModal('bulkModal');
+    await loadUsers();
+    await logAudit('BULK_IMPORT', `Mengimport ${count} pengguna baharu melalui CSV`);
+    toast('Import Selesai', `${count} pengguna berjaya didaftarkan.`, 'success');
+  } catch (err) { toast('Gagal', err.message, 'error'); }
+};
+
+window.exportUsersCSV = function() {
+  const header = 'fullName,icNumber,role,class,email,status\n';
+  const rows = allUsers.map(u => `"${(u.fullName || '').replace(/"/g, '""')}","${u.icNumber || ''}","${u.role || ''}","${u.class || ''}","${u.email || ''}","${u.status || 'active'}"`).join('\n');
+  downloadFile('emindcare-users.csv', header + rows, 'text/csv');
+  toast('Eksport CSV', `${allUsers.length} rekod dimuat turun.`, 'info');
+};
+
+/* ═══════ APPROVALS ═══════ */
+function renderApprovals() {
+  const pending = allUsers.filter(u => u.status === 'pending');
+  const el = document.getElementById('approvalList');
+  if (!pending.length) {
+    el.innerHTML = `<p style="color:var(--ink-soft);font-size:0.85rem;">Tiada akaun yang menunggu kelulusan buat masa ini.</p>`;
+    return;
+  }
+  el.innerHTML = pending.map(u => `
+    <div class="status-row">
+      <div><strong>${escapeHtml(u.fullName)}</strong> <span class="badge-role">${escapeHtml(u.role)}</span><br><small class="mono" style="color:var(--ink-soft);">${u.icNumber}</small></div>
+      <div style="display:flex;gap:0.4rem;">
+        <button class="btn btn-sm btn-primary" onclick="approveUser('${u.id}')"><i class="fas fa-check"></i> Lulus</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteUser('${u.id}')"><i class="fas fa-times"></i> Tolak</button>
+      </div>
+    </div>`).join('');
+}
+
+window.approveUser = async function(id) {
+  const u = allUsers.find(x => x.id === id); if (!u) return;
+  await updateDoc(doc(db, 'users', id), { status: 'active', approvedAt: serverTimestamp() });
+  u.status = 'active';
+  updateKPIs(); renderUsers(); renderApprovals();
+  await logAudit('APPROVE_USER', `Meluluskan akaun ${u.fullName}`);
+  toast('Diluluskan', `${u.fullName} kini aktif.`, 'success');
+};
+
+/* ═══════ ROLES & PERMISSIONS ═══════ */
+let rolesData = [
+  { name: 'Super Admin Utama', perms: [1,1,1,1,1,1], note: 'Pemilik sistem & keselamatan' },
+  { name: 'Super Admin Kedua', perms: [1,1,1,1,1,1], note: 'Pentadbir keseluruhan' },
+  { name: 'Technical Admin', perms: [1,1,1,0,0,0], note: 'Database, API & Integrasi' },
+  { name: 'Content Admin', perms: [1,1,1,0,0,1], note: 'Website, Banner & Media' },
+  { name: 'Kaunselor UBK', perms: [1,1,1,0,1,1], note: 'Operasi kaunseling & artikel' },
+  { name: 'Guru', perms: [1,1,0,0,0,0], note: 'Rujukan murid & laporan' },
+  { name: 'Staf', perms: [1,0,0,0,0,0], note: 'Akses bacaan dalaman' },
+  { name: 'Murid', perms: [1,0,0,0,0,0], note: 'Portal pelajar & temujanji' }
+];
+
+async function loadRoles() {
+  try {
+    const snap = await getDoc(doc(db, 'site_settings', 'roles'));
+    if (snap.exists() && Array.isArray(snap.data().matrix)) rolesData = snap.data().matrix;
+  } catch {}
+  renderRoleMatrix();
+}
+
+function renderRoleMatrix() {
+  const body = document.getElementById('roleMatrixBody');
+  body.innerHTML = rolesData.map((r, ri) => `
+    <tr>
+      <td><strong>${escapeHtml(r.name)}</strong></td>
+      ${r.perms.map((p, pi) => `<td><input type="checkbox" ${p ? 'checked' : ''} onchange="rolesData[${ri}].perms[${pi}]=this.checked?1:0"></td>`).join('')}
+      <td style="font-size:0.75rem;color:var(--ink-soft);">${escapeHtml(r.note || '-')}</td>
+    </tr>`).join('');
+}
+window.rolesData = rolesData;
+
+window.addCustomRole = function() {
+  const name = document.getElementById('newRoleName').value.trim();
+  const scope = document.getElementById('newRoleScope').value.trim();
+  const exp = document.getElementById('newRoleExpiry').value;
+  if (!name) return toast('Ralat', 'Sila masukkan nama role.', 'warning');
+  rolesData.push({ name, perms: [1,0,0,0,0,0], note: `${scope || 'Akses khas'}${exp ? ' · Tamat: ' + exp : ''}` });
+  renderRoleMatrix();
+  document.getElementById('newRoleName').value = '';
+  toast('Role Ditambah', `Klik "Simpan Matriks Kebenaran" untuk menyimpan ke Firestore.`, 'info');
+};
+
+window.saveRolesToFirestore = async function() {
+  await setDoc(doc(db, 'site_settings', 'roles'), { matrix: rolesData, updatedAt: serverTimestamp() }, { merge: true });
+  await logAudit('UPDATE_ROLES', `Mengemas kini matriks kebenaran (${rolesData.length} role)`);
+  toast('Disimpan', 'Matriks Role & Permission disimpan.', 'success');
+};
+
+/* ═══════ WEBSITE SETTINGS ═══════ */
+async function loadWebsiteSettings() {
+  try {
+    const [landingSnap, contactSnap, cfgSnap] = await Promise.all([
+      getDoc(doc(db, 'site_settings', 'landing_page')),
+      getDoc(doc(db, 'site_settings', 'contact')),
+      getDoc(doc(db, 'siteConfig', 'main'))
+    ]);
+    const l = landingSnap.exists() ? landingSnap.data() : {};
+    const c = contactSnap.exists() ? contactSnap.data() : {};
+    const cfg = cfgSnap.exists() ? cfgSnap.data() : {};
+
+    document.getElementById('wsSiteName').value = l.siteName || cfg?.branding?.name || 'e-MindCare';
+    document.getElementById('wsTagline').value = l.siteTagline || cfg?.branding?.tagline || 'Unit Bimbingan & Kaunseling';
+    document.getElementById('wsLogoUrl').value = l.logoUrl || cfg?.branding?.logoUrl || '';
+    document.getElementById('wsFaviconUrl').value = l.faviconUrl || '';
+    document.getElementById('wsHeroBadge').value = l.heroBadge || 'Unit Bimbingan & Kaunseling · SMK Syed Sirajuddin';
+    document.getElementById('wsHeroTitle').value = l.heroTitle || 'Selamat Datang Ke <span class="accent">e-MindCare</span>';
+    document.getElementById('wsVisi').value = l.visi || '';
+    document.getElementById('wsMisi').value = l.misi || '';
+    document.getElementById('wsAllowCounselorEdit').checked = l.allowCounselorEdit !== false;
+    document.getElementById('wsEmail').value = c.contactEmail || 'ubk@smksyed.com';
+    document.getElementById('wsWhatsapp').value = c.contactWhatsapp || '';
+    if (l.logoUrl) document.getElementById('sbLogo').innerHTML = `<img src="${l.logoUrl}" alt="Logo">`;
+  } catch {}
+}
+
+window.saveWebsiteSettings = async function() {
+  const siteName = document.getElementById('wsSiteName').value.trim();
+  const siteTagline = document.getElementById('wsTagline').value.trim();
+  const logoUrl = document.getElementById('wsLogoUrl').value.trim() || null;
+  const faviconUrl = document.getElementById('wsFaviconUrl').value.trim() || null;
+  const heroBadge = document.getElementById('wsHeroBadge').value.trim();
+  const heroTitle = document.getElementById('wsHeroTitle').value.trim();
+  const visi = document.getElementById('wsVisi').value.trim();
+  const misi = document.getElementById('wsMisi').value.trim();
+  const allowCounselorEdit = document.getElementById('wsAllowCounselorEdit').checked;
+  const contactEmail = document.getElementById('wsEmail').value.trim();
+  const contactWhatsapp = document.getElementById('wsWhatsapp').value.trim();
+
+  try {
+    await Promise.all([
+      setDoc(doc(db, 'site_settings', 'landing_page'), { siteName, siteTagline, logoUrl, faviconUrl, heroBadge, heroTitle, visi, misi, allowCounselorEdit, updatedAt: serverTimestamp() }, { merge: true }),
+      setDoc(doc(db, 'site_settings', 'contact'), { contactEmail, contactWhatsapp, updatedAt: serverTimestamp() }, { merge: true }),
+      setDoc(doc(db, 'siteConfig', 'main'), { branding: { name: siteName, tagline: siteTagline, logoUrl, faviconUrl } }, { merge: true })
+    ]);
+    await logAudit('UPDATE_WEBSITE', `Mengemas kini identiti website (${siteName})`);
+    toast('Berjaya', 'Tetapan website & identiti disimpan ke Firestore.', 'success');
+  } catch (err) { toast('Ralat', err.message, 'error'); }
+};
+
+/* ═══════ MODULES & FEATURE FLAGS ═══════ */
+let modulesList = [
+  { id: 'counselling', name: 'Counselling Management', active: true, pub: false },
+  { id: 'wellness', name: 'Student Wellness', active: true, pub: true },
+  { id: 'career', name: 'CareerPath', active: true, pub: true },
+  { id: 'teroka', name: 'Teroka', active: true, pub: true },
+  { id: 'programs', name: 'Program & Events', active: true, pub: true },
+  { id: 'forms', name: 'Form Builder', active: true, pub: false },
+  { id: 'ai', name: 'AI Assistant', active: true, pub: false },
+  { id: 'resources', name: 'Digital Resource Centre', active: true, pub: true },
+  { id: 'analytics', name: 'Analytics', active: true, pub: false },
+  { id: 'comms', name: 'Communication Centre', active: true, pub: false }
+];
+
+async function loadModules() {
+  try {
+    const snap = await getDoc(doc(db, 'site_settings', 'modules'));
+    if (snap.exists() && Array.isArray(snap.data().items)) modulesList = snap.data().items;
+  } catch {}
+  document.getElementById('modulesGrid').innerHTML = modulesList.map((m, i) => `
+    <div class="status-row">
+      <div><strong>${m.name}</strong><br><small style="color:var(--ink-soft);">Awam: ${m.pub ? 'Ya' : 'Dalaman'}</small></div>
+      <label class="switch"><input type="checkbox" ${m.active ? 'checked' : ''} onchange="modulesList[${i}].active=this.checked"><span class="slider"></span></label>
+    </div>`).join('');
+}
+window.modulesList = modulesList;
+
+window.saveModulesConfig = async function() {
+  await setDoc(doc(db, 'site_settings', 'modules'), { items: modulesList, updatedAt: serverTimestamp() }, { merge: true });
+  await logAudit('UPDATE_MODULES', 'Mengemas kini status modul sistem');
+  toast('Disimpan', 'Konfigurasi modul berjaya disimpan.', 'success');
+};
+
+/* ═══════ CLOUDINARY & BANNERS ═══════ */
+async function loadBanners() {
+  try {
+    const snap = await getDocs(collection(db, 'banners'));
+    allBanners = []; snap.forEach(d => allBanners.push({ id: d.id, ...d.data() }));
+    const el = document.getElementById('bannerList');
+    el.innerHTML = allBanners.length ? allBanners.map(b => `
+      <div class="status-row">
+        <div><strong>${escapeHtml(b.text || 'Banner')}</strong><br><small class="mono" style="color:var(--ink-soft);">${escapeHtml(b.mediaUrl || '')}</small></div>
+        <button class="btn btn-sm btn-danger" onclick="deleteDocItem('banners','${b.id}', loadBanners)"><i class="fas fa-trash"></i></button>
+      </div>`).join('') : '<p style="color:var(--ink-soft);font-size:0.84rem;">Belum ada banner.</p>';
+    updateKPIs();
+  } catch {}
+}
+
+window.uploadAndSaveBanner = async function() {
+  const file = document.getElementById('mediaFile').files[0];
+  if (!file) return toast('Pilih Fail', 'Sila pilih fail imej atau video dahulu.', 'warning');
+  const btn = document.getElementById('btnUploadMedia');
+  btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat naik...';
+  try {
+    const type = file.type.startsWith('video/') ? 'video' : 'image';
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('upload_preset', CLOUDINARY.uploadPreset);
+    fd.append('folder', CLOUDINARY.folder);
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY.cloudName}/${type}/upload`, { method: 'POST', body: fd });
+    if (!res.ok) throw new Error('Muat naik Cloudinary gagal');
+    const data = await res.json();
+
+    await addDoc(collection(db, 'banners'), {
+      mediaUrl: data.secure_url, mediaType: type,
+      text: document.getElementById('mediaTitle').value.trim(),
+      subtitle: document.getElementById('mediaSub').value.trim(),
+      badge: document.getElementById('mediaBadge').value.trim() || 'Pilihan',
+      active: true, order: allBanners.length + 1, createdAt: serverTimestamp()
+    });
+    await logAudit('UPLOAD_BANNER', `Memuat naik banner ke Cloudinary: ${data.public_id}`);
+    toast('Berjaya', 'Media dimuat naik & banner disimpan.', 'success');
+    loadBanners();
+  } catch (err) { toast('Gagal', err.message, 'error'); }
+  finally { btn.disabled = false; btn.innerHTML = '<i class="fas fa-upload"></i> Muat Naik ke Cloudinary & Simpan Banner'; }
+};
+
+/* ═══════ ANNOUNCEMENTS ═══════ */
+async function loadAnnouncements() {
+  try {
+    const snap = await getDocs(collection(db, 'announcements'));
+    allAnnouncements = []; snap.forEach(d => allAnnouncements.push({ id: d.id, ...d.data() }));
+    const html = allAnnouncements.length ? allAnnouncements.map(a => `
+      <div class="status-row">
+        <div><strong>${escapeHtml(a.text || '')}</strong> <span class="badge-role">${escapeHtml(a.badge || 'Info')}</span></div>
+        <button class="btn btn-sm btn-danger" onclick="deleteDocItem('announcements','${a.id}', loadAnnouncements)"><i class="fas fa-trash"></i></button>
+      </div>`).join('') : '<p style="color:var(--ink-soft);font-size:0.84rem;">Belum ada pengumuman aktif.</p>';
+    document.getElementById('annList').innerHTML = html;
+    document.getElementById('overviewNotifList').innerHTML = html;
+    updateKPIs();
+  } catch {}
+}
+
+window.publishAnnouncement = async function() {
+  const text = document.getElementById('annText').value.trim();
+  if (!text) return toast('Ralat', 'Sila masukkan teks pengumuman.', 'warning');
+  await addDoc(collection(db, 'announcements'), {
+    text, badge: document.getElementById('annBadge').value.trim() || 'Info',
+    targetRole: document.getElementById('annTarget').value,
+    icon: 'fa-bullhorn', active: true, createdAt: serverTimestamp()
+  });
+  document.getElementById('annText').value = '';
+  await logAudit('PUBLISH_ANNOUNCEMENT', text);
+  toast('Diterbitkan', 'Pengumuman kini dipaparkan di laman utama.', 'success');
+  loadAnnouncements();
+};
+
+window.deleteDocItem = async function(coll, id, reloadFn) {
+  await deleteDoc(doc(db, coll, id));
+  await logAudit('DELETE_ITEM', `${coll}/${id}`);
+  toast('Dipadam', 'Rekod berjaya dipadam.', 'info');
+  reloadFn();
+};
+
+/* ═══════ DATABASE, BACKUP & AUDIT LOGS ═══════ */
+window.inspectCollection = async function(name) {
+  const pre = document.getElementById('dbPreview');
+  pre.textContent = `Memuatkan koleksi "${name}"...`;
+  try {
+    const snap = await getDocs(query(collection(db, name), limit(25)));
+    const docs = []; snap.forEach(d => docs.push({ id: d.id, ...d.data() }));
+    pre.textContent = JSON.stringify({ collection: name, countShown: docs.length, docs }, null, 2);
+  } catch (err) { pre.textContent = 'Ralat: ' + err.message; }
+};
+
+window.exportFullBackup = async function() {
+  const colls = ['users', 'announcements', 'banners', 'collaborations', 'site_settings', 'siteConfig'];
+  const backup = { exportedAt: new Date().toISOString(), projectId: firebaseConfig.projectId, data: {} };
+  for (const c of colls) {
+    try {
+      const snap = await getDocs(collection(db, c));
+      backup.data[c] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    } catch { backup.data[c] = []; }
+  }
+  downloadFile(`emindcare-backup-${new Date().toISOString().slice(0,10)}.json`, JSON.stringify(backup, null, 2), 'application/json');
+  await logAudit('EXPORT_BACKUP', 'Muat turun backup JSON penuh');
+  toast('Backup Selesai', 'Fail backup JSON berjaya dimuat turun.', 'success');
+};
+
+async function logAudit(action, detail) {
+  try {
+    await addDoc(collection(db, 'audit_logs'), {
+      action, detail, actor: 'Super Admin Utama', timestamp: serverTimestamp(), clientTime: new Date().toISOString()
+    });
+    loadAuditLogs();
+  } catch {}
+}
+
+async function loadAuditLogs() {
+  try {
+    const snap = await getDocs(query(collection(db, 'audit_logs'), orderBy('clientTime', 'desc'), limit(25)));
+    allAudits = []; snap.forEach(d => allAudits.push({ id: d.id, ...d.data() }));
+    document.getElementById('auditTableBody').innerHTML = allAudits.length
+      ? allAudits.map(a => `<tr><td class="mono" style="font-size:0.74rem;">${(a.clientTime || '').replace('T', ' ').slice(0, 19)}</td><td><span class="badge-role">${escapeHtml(a.action)}</span></td><td>${escapeHtml(a.actor || 'Admin')}</td><td>${escapeHtml(a.detail || '')}</td></tr>`).join('')
+      : `<tr><td colspan="4" style="text-align:center;color:var(--ink-muted);padding:1.5rem;">Belum ada rekod audit.</td></tr>`;
+
+    document.getElementById('overviewAuditList').innerHTML = allAudits.slice(0, 5).map(a => `
+      <div class="status-row"><div><strong>${escapeHtml(a.action)}</strong><br><small style="color:var(--ink-soft);">${escapeHtml(a.detail || '')}</small></div><span class="mono" style="font-size:0.7rem;color:var(--ink-muted);">${(a.clientTime || '').slice(11, 19)}</span></div>`
+    ).join('') || '<p style="color:var(--ink-soft);font-size:0.84rem;">Belum ada aktiviti direkodkan.</p>';
+  } catch {}
+}
+window.loadAuditLogs = loadAuditLogs;
+
+/* ═══════ EMERGENCY LOCKDOWN & CHART ═══════ */
+document.getElementById('btnEmergencyLock').addEventListener('click', async () => {
+  emergencyLockdown = !emergencyLockdown;
+  await setDoc(doc(db, 'site_settings', 'security_policy'), { emergencyLockdown, updatedAt: serverTimestamp() }, { merge: true });
+  document.getElementById('btnEmergencyLock').classList.toggle('active-lock', emergencyLockdown);
+  document.getElementById('stLockStatus').textContent = emergencyLockdown ? '● LOCKDOWN AKTIF' : '● Normal';
+  document.getElementById('stLockStatus').className = `status-badge ${emergencyLockdown ? 'err' : 'ok'}`;
+  await logAudit('EMERGENCY_LOCKDOWN', `Lockdown ditukar kepada: ${emergencyLockdown}`);
+  toast(emergencyLockdown ? 'Lockdown Diaktifkan' : 'Lockdown Dinyahaktifkan', 'Status keselamatan sistem telah dikemas kini.', emergencyLockdown ? 'error' : 'success');
+});
+
+window.renderUsageChart = function(mode) {
+  const data = mode === 'day' ? [['08j',35],['10j',65],['12j',82],['14j',58],['16j',90],['20j',44]]
+             : mode === 'month' ? [['Jul',52],['Ogs',68],['Sep',74],['Okt',88],['Nov',92],['Dis',85]]
+             : [['Isn',64],['Sel',78],['Rab',92],['Kha',85],['Jum',70],['Sab',40],['Ahd',55]];
+  document.getElementById('usageChart').innerHTML = data.map(([l, v]) => `
+    <div class="chart-col"><div class="chart-bar" style="height:${v}%;" title="${l}: ${v}%"></div><span class="chart-lbl">${l}</span></div>`).join('');
+};
+
+/* ═══════ UTILS ═══════ */
+window.closeModal = id => document.getElementById(id).classList.remove('active');
+function downloadFile(name, content, type) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name; a.click();
+}
+function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+function toast(title, msg, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fas fa-circle-info" style="margin-top:3px;"></i><div><strong>${escapeHtml(title)}</strong><div style="font-size:0.76rem;color:var(--ink-soft);">${escapeHtml(msg)}</div></div>`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3800);
+}
+</script>
+</body>
+</html>
