@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<title>e-MindCare · Unit Bimbingan & Kaunseling SMK Syed Sirajuddin</title>
+<meta name="description" content="Empowering Minds Through Interactive Navigation, Digital Counseling, and Resilience Excellence. Unit Bimbingan & Kaunseling SMK Syed Sirajuddin (SEMSIRA).">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root {
+  --teal: #0F766E; --teal-dark: #134E4A; --teal-light: #14B8A6;
+  --emerald: #10B981; --indigo: #4F46E5; --indigo-dark: #3730A3; --indigo-light: #6366F1;
+  --cyan: #06B6D4; --cyan-soft: #22D3EE; --purple: #8B5CF6; --pink: #EC4899; --amber: #F59E0B;
+  --bg: #F8FAFC; --bg-alt: #F1F5F9; --white: #FFFFFF;
+  --ink: #0F172A; --ink-soft: #64748B; --ink-light: #94A3B8;
+  --line: rgba(15, 23, 42, 0.08); --card-bg: #FFFFFF; --glass-bg: rgba(255, 255, 255, 0.72);
+  --success: #10B981; --warning: #F59E0B; --danger: #EF4444;
+}
+html[data-theme="dark"] {
+  --bg: #0B1120; --bg-alt: #111C2E; --white: #0F172A;
+  --ink: #F1F5F9; --ink-soft: #94A3B8; --ink-light: #64748B;
+  --line: rgba(241, 245, 249, 0.1); --card-bg: #131E33; --glass-bg: rgba(15, 23, 42, 0.75);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.6;
+  overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  transition: background 0.4s, color 0.4s;
+}
+::selection { background: var(--teal); color: #fff; }
+
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--teal-light), var(--cyan-soft), var(--indigo-light)); z-index: 9998; transition: width 0.1s linear; box-shadow: 0 0 12px var(--cyan-soft); }
+.cursor-glow { position: fixed; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(20, 184, 166, 0.15), transparent 70%); pointer-events: none; z-index: 1; transform: translate(-50%, -50%); opacity: 0; mix-blend-mode: screen; }
+html[data-theme="dark"] .cursor-glow { background: radial-gradient(circle, rgba(34, 211, 238, 0.18), transparent 70%); }
+.ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ambient-orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.28; animation: orbDrift 26s ease-in-out infinite; }
+.ambient-orb.o1 { width: 520px; height: 520px; background: radial-gradient(circle, var(--teal-light), transparent 70%); top: -220px; right: -180px; }
+.ambient-orb.o2 { width: 460px; height: 460px; background: radial-gradient(circle, var(--indigo-light), transparent 70%); bottom: -200px; left: -160px; animation-delay: 8s; opacity: 0.22; }
+.ambient-orb.o3 { width: 400px; height: 400px; background: radial-gradient(circle, var(--cyan-soft), transparent 70%); top: 45%; left: 45%; animation-delay: 16s; opacity: 0.14; }
+.ambient-orb.o4 { width: 300px; height: 300px; background: radial-gradient(circle, var(--purple), transparent 70%); top: 20%; left: 10%; animation-delay: 4s; opacity: 0.12; }
+@keyframes orbDrift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(60px, -60px) scale(1.15); } }
+#particleCanvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.5; }
+
+.top-announcement { position: relative; z-index: 100; background: linear-gradient(90deg, #0F172A 0%, var(--teal-dark) 40%, var(--indigo-dark) 100%); color: #fff; height: 42px; display: none; align-items: center; overflow: hidden; border-bottom: 1px solid rgba(34, 211, 238, 0.2); }
+.top-announcement.active { display: flex; }
+.announce-label { flex-shrink: 0; display: flex; align-items: center; gap: 0.45rem; padding: 0 1.1rem 0 1.4rem; height: 100%; background: linear-gradient(135deg, var(--teal-light), var(--cyan-soft)); color: #0F172A; font-size: 0.62rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); padding-right: 1.6rem; position: relative; z-index: 3; }
+.announce-label i { font-size: 0.75rem; animation: bellRing 2.5s ease-in-out infinite; }
+@keyframes bellRing { 0%, 100% { transform: rotate(0); } 15%, 35% { transform: rotate(-14deg); } 25%, 45% { transform: rotate(14deg); } }
+.announce-track { flex: 1; height: 100%; display: flex; align-items: center; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+.announce-marquee { display: flex; gap: 3.5rem; animation: marquee 42s linear infinite; white-space: nowrap; padding-left: 2rem; will-change: transform; }
+.announce-marquee:hover { animation-play-state: paused; }
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.announce-item { display: inline-flex; align-items: center; gap: 0.55rem; font-size: 0.8rem; font-weight: 500; flex-shrink: 0; }
+.announce-item i { color: var(--cyan-soft); font-size: 0.75rem; }
+.announce-item .badge { background: rgba(34, 211, 238, 0.18); border: 1px solid rgba(34, 211, 238, 0.45); color: var(--cyan-soft); padding: 0.1rem 0.5rem; border-radius: 50px; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; }
+.announce-divider { color: var(--cyan-soft); opacity: 0.4; font-size: 0.65rem; }
+
+.info-strip { position: relative; z-index: 50; background: var(--glass-bg); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-bottom: 1px solid var(--line); padding: 0.75rem 1.4rem; }
+.info-strip-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.info-strip-left, .info-strip-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.info-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.8rem; background: var(--card-bg); border: 1px solid var(--line); border-radius: 50px; font-size: 0.72rem; font-weight: 600; color: var(--ink-soft); transition: all 0.3s; white-space: nowrap; }
+.info-chip:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); color: var(--ink); }
+.info-chip i { color: var(--teal); font-size: 0.78rem; }
+.info-chip.time-chip { background: linear-gradient(135deg, var(--teal), var(--indigo)); color: #fff; border: none; font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 0.5px; }
+.info-chip.time-chip i { color: var(--cyan-soft); }
+.info-chip.date-chip { background: linear-gradient(135deg, var(--indigo), var(--purple)); color: #fff; border: none; }
+.info-chip.date-chip i { color: #fff; }
+.info-chip.temp-chip { background: linear-gradient(135deg, var(--amber), #F97316); color: #fff; border: none; }
+.info-chip.temp-chip i { color: #fff; }
+.info-chip.prayer-chip { background: linear-gradient(135deg, var(--emerald), var(--teal)); color: #fff; border: none; }
+.info-chip.prayer-chip i { color: #fff; }
+
+.navbar { position: sticky; top: 0; z-index: 90; padding: 0.9rem 1.4rem 0; transition: padding 0.3s; }
+.navbar-inner { max-width: 1280px; margin: 0 auto; background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.7); border-radius: 60px; padding: 0.55rem 0.55rem 0.55rem 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: 0 8px 40px rgba(15, 23, 42, 0.06); transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+html[data-theme="dark"] .navbar-inner { border-color: rgba(255,255,255,0.08); }
+.navbar.scrolled { padding: 0.5rem 1.4rem 0; }
+.navbar.scrolled .navbar-inner { box-shadow: 0 12px 44px rgba(15, 23, 42, 0.1); }
+html[data-theme="dark"] .navbar.scrolled .navbar-inner { background: rgba(15, 23, 42, 0.92); }
+.nav-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: inherit; flex-shrink: 0; }
+.nav-logo { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--indigo)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.15rem; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.35); overflow: hidden; flex-shrink: 0; transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; }
+.nav-logo img { width: 100%; height: 100%; object-fit: cover; }
+.nav-brand:hover .nav-logo { transform: rotate(-10deg) scale(1.06); }
+.nav-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.nav-brand-text strong { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+.nav-brand-text span { font-size: 0.6rem; color: var(--ink-soft); font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; }
+.nav-kolab { display: flex; align-items: center; gap: 0.4rem; padding: 0 0.8rem; border-left: 1px solid var(--line); border-right: 1px solid var(--line); height: 32px; flex-shrink: 0; }
+.nav-kolab-label { font-size: 0.58rem; font-weight: 800; color: var(--ink-light); letter-spacing: 1.2px; text-transform: uppercase; margin-right: 0.3rem; }
+.nav-kolab-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; transition: all 0.3s; overflow: hidden; }
+.nav-kolab-icon img { max-width: 85%; max-height: 85%; object-fit: contain; filter: grayscale(100%) opacity(0.7); transition: all 0.3s; }
+.nav-kolab-icon:hover { background: var(--white); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
+.nav-kolab-icon:hover img { filter: grayscale(0%) opacity(1); }
+.nav-links { display: flex; gap: 0.15rem; align-items: center; flex: 1; justify-content: center; }
+.nav-link { padding: 0.55rem 0.9rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; transition: all 0.3s; white-space: nowrap; position: relative; }
+.nav-link:hover { color: var(--teal); background: rgba(15, 118, 110, 0.07); }
+.nav-link.active { color: var(--teal); background: rgba(15, 118, 110, 0.1); }
+.nav-cta { display: flex; gap: 0.4rem; align-items: center; flex-shrink: 0; }
+.theme-toggle { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-alt); border: 1px solid var(--line); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: all 0.4s; }
+.theme-toggle:hover { transform: rotate(180deg) scale(1.1); background: var(--teal); color: #fff; }
+.notif-bell { position: relative; width: 38px; height: 38px; border-radius: 50%; background: var(--bg-alt); border: 1px solid var(--line); color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: all 0.3s; }
+.notif-bell:hover { background: var(--teal); color: #fff; }
+.notif-bell .notif-count { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 5px; background: var(--danger); color: #fff; border-radius: 10px; font-size: 0.6rem; font-weight: 800; display: flex; align-items: center; justify-content: center; border: 2px solid var(--bg); animation: notifBounce 2s infinite; }
+@keyframes notifBounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem 1.5rem; border-radius: 50px; font-size: 0.84rem; font-weight: 600; text-decoration: none; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); border: none; cursor: pointer; font-family: inherit; white-space: nowrap; letter-spacing: -0.01em; position: relative; overflow: hidden; }
+.btn-teal { background: linear-gradient(120deg, var(--teal), var(--indigo)); color: #fff; background-size: 200% auto; box-shadow: 0 8px 22px rgba(15, 118, 110, 0.28); }
+.btn-teal:hover { background-position: right center; transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 118, 110, 0.4); }
+.btn-dark { background: var(--ink); color: var(--bg); }
+.btn-dark:hover { background: var(--teal-dark); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28); }
+.btn-outline { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+.btn-outline:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1.5px solid rgba(255,255,255,0.28); backdrop-filter: blur(10px); }
+.btn-ghost:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.5); transform: translateY(-2px); }
+.btn-lg { padding: 1rem 2rem; font-size: 0.95rem; }
+.btn-sm { padding: 0.55rem 1.05rem; font-size: 0.76rem; }
+
+.main { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 1.4rem; }
+.hero { position: relative; padding: 5rem 0 4rem; text-align: center; }
+.hero-tag { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.4rem 1rem 0.4rem 0.5rem; background: var(--card-bg); border: 1px solid var(--line); border-radius: 50px; font-size: 0.7rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 1.8rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); animation: fadeUp 0.7s ease both; }
+.hero-tag .dot { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--teal-light), var(--indigo)); display: flex; align-items: center; justify-content: center; }
+.hero-tag .dot::before { content: ""; width: 6px; height: 6px; background: #fff; border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.hero-title { font-family: 'Fraunces', serif; font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em; margin-bottom: 1.5rem; color: var(--ink); animation: fadeUp 0.7s ease 0.1s both; }
+.hero-title .accent { font-style: italic; background: linear-gradient(120deg, var(--teal), var(--indigo) 60%, var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; position: relative; display: inline-block; }
+.hero-sub { font-size: clamp(0.95rem, 1.4vw, 1.05rem); color: var(--ink-soft); max-width: 640px; margin: 0 auto 2.3rem; line-height: 1.7; animation: fadeUp 0.7s ease 0.2s both; }
+.hero-sub strong { color: var(--ink); font-weight: 600; }
+.hero-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 0.7s ease 0.3s both; }
+
+.quote-card { max-width: 720px; margin: 3rem auto 0; padding: 1.5rem 2rem; background: var(--card-bg); border: 1px solid var(--line); border-radius: 20px; position: relative; box-shadow: 0 12px 40px rgba(15, 23, 42, 0.06); animation: fadeUp 0.7s ease 0.4s both; overflow: hidden; }
+.quote-card::before { content: "\201C"; position: absolute; top: -20px; left: 20px; font-family: 'Fraunces', serif; font-size: 6rem; color: var(--teal); opacity: 0.12; line-height: 1; }
+.quote-card::after { content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--teal), var(--indigo)); }
+.quote-text { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.1rem; color: var(--ink); line-height: 1.6; margin-bottom: 0.8rem; position: relative; z-index: 1; transition: opacity 0.2s; }
+.quote-author { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--ink-soft); font-weight: 600; }
+.quote-author i { color: var(--teal); }
+.quote-refresh { position: absolute; top: 1rem; right: 1rem; width: 32px; height: 32px; border-radius: 50%; background: var(--bg-alt); border: none; color: var(--ink-soft); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; transition: all 0.3s; z-index: 2; }
+.quote-refresh:hover { background: var(--teal); color: #fff; transform: rotate(180deg); }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 3rem auto 0; max-width: 900px; }
+.stat-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem 1rem; text-align: center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; }
+.stat-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--stat-c1, var(--teal)), var(--stat-c2, var(--indigo))); }
+.stat-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1); }
+.stat-icon { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--stat-c1, var(--teal)), var(--stat-c2, var(--indigo))); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; margin: 0 auto 0.7rem; box-shadow: 0 8px 20px -4px var(--stat-c1, rgba(15, 118, 110, 0.4)); }
+.stat-value { font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 900; color: var(--ink); line-height: 1; letter-spacing: -0.03em; margin-bottom: 0.3rem; }
+.stat-label { font-size: 0.7rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 1px; }
+
+.hero-marquee { margin-top: 4rem; padding: 1.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+.hero-marquee-inner { display: flex; gap: 3rem; animation: marquee 32s linear infinite; white-space: nowrap; font-family: 'Fraunces', serif; font-style: italic; font-size: 1.25rem; color: var(--ink-light); font-weight: 700; letter-spacing: -0.02em; align-items: center; }
+.hero-marquee-inner span:nth-child(even) { color: var(--teal); font-size: 0.95rem; font-style: normal; }
+
+.iklan-wrap { position: relative; z-index: 5; max-width: 1280px; margin: 4rem auto 0; padding: 0 1.4rem; display: none; }
+.iklan-wrap.active { display: block; animation: fadeUp 0.8s ease; }
+.iklan-box { position: relative; border-radius: 32px; overflow: hidden; background: linear-gradient(135deg, #0F172A, #134E4A); box-shadow: 0 32px 80px -20px rgba(15, 23, 42, 0.35); isolation: isolate; }
+.iklan-badge { position: absolute; top: 1.2rem; left: 1.2rem; z-index: 5; display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 0.4rem 0.9rem; border-radius: 50px; font-size: 0.66rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.iklan-badge i { color: var(--cyan-soft); font-size: 0.7rem; }
+.iklan-counter { position: absolute; top: 1.2rem; right: 1.2rem; z-index: 5; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.25); color: #fff; padding: 0.4rem 0.9rem; border-radius: 50px; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; }
+.iklan-slideshow { position: relative; width: 100%; min-height: 240px; max-height: 460px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.iklan-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1s ease; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.iklan-slide.active { opacity: 1; pointer-events: auto; z-index: 2; }
+.iklan-slide img, .iklan-slide video { max-width: 100%; max-height: 460px; width: auto; height: auto; object-fit: contain; }
+.iklan-slide iframe { width: 100%; height: 100%; max-height: 460px; border: none; }
+.iklan-slide::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 70%; background: linear-gradient(to top, rgba(15, 23, 42, 0.94) 0%, rgba(15, 23, 42, 0.35) 45%, transparent 100%); pointer-events: none; z-index: 2; }
+.iklan-caption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 2rem 2.2rem; color: #fff; pointer-events: none; }
+.iklan-caption-inner { max-width: 620px; }
+.iklan-caption-tag { display: inline-block; background: linear-gradient(135deg, var(--teal-light), var(--cyan-soft)); color: #0F172A; padding: 0.25rem 0.75rem; border-radius: 50px; font-size: 0.62rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.65rem; }
+.iklan-caption-title { font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.4rem; color: #fff; }
+.iklan-caption-sub { font-size: 0.85rem; color: rgba(255,255,255,0.85); line-height: 1.5; max-width: 560px; }
+.iklan-caption-cta { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1rem; padding: 0.6rem 1.2rem; background: #fff; color: #0F172A; border-radius: 50px; font-size: 0.78rem; font-weight: 700; text-decoration: none; pointer-events: auto; transition: all 0.3s; }
+.iklan-caption-cta:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 28px rgba(255,255,255,0.3); }
+.iklan-dots { position: absolute; bottom: 1.3rem; right: 1.4rem; display: flex; gap: 0.5rem; z-index: 6; padding: 0.5rem 0.65rem; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(14px); border-radius: 50px; border: 1px solid rgba(255,255,255,0.15); }
+.iklan-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.4); border: none; cursor: pointer; transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1); padding: 0; }
+.iklan-dot.active { background: var(--cyan-soft); width: 28px; border-radius: 5px; box-shadow: 0 0 12px var(--cyan-soft); }
+.iklan-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.15); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.25); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; z-index: 6; font-size: 0.85rem; opacity: 0; }
+.iklan-box:hover .iklan-nav { opacity: 1; }
+.iklan-nav:hover { background: #fff; color: #0F172A; transform: translateY(-50%) scale(1.1); }
+.iklan-nav.prev { left: 1.2rem; }
+.iklan-nav.next { right: 1.2rem; }
+.iklan-progress { position: absolute; bottom: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--cyan-soft), var(--teal-light)); z-index: 7; transition: width 0.1s linear; }
+
+.section { margin-top: 6rem; }
+.section-head { text-align: center; margin-bottom: 3rem; }
+.section-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; font-weight: 700; color: var(--teal); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 1rem; }
+.section-eyebrow::before, .section-eyebrow::after { content: ""; width: 24px; height: 1px; background: var(--teal); opacity: 0.4; }
+.section-title { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 900; letter-spacing: -0.03em; color: var(--ink); line-height: 1.1; margin-bottom: 0.9rem; }
+.section-title .accent { font-style: italic; background: linear-gradient(120deg, var(--teal), var(--indigo)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.section-desc { color: var(--ink-soft); max-width: 540px; margin: 0 auto; font-size: 0.96rem; line-height: 1.7; }
+
+.info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.3rem; }
+.info-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; text-decoration: none; color: inherit; position: relative; }
+.info-card:hover { transform: translateY(-6px); box-shadow: 0 24px 56px rgba(15, 23, 42, 0.1); border-color: transparent; }
+.info-card-media { height: 170px; overflow: hidden; position: relative; background: linear-gradient(135deg, var(--teal-dark), var(--indigo-dark)); }
+.info-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+.info-card:hover .info-card-media img { transform: scale(1.06); }
+.info-card-tag { position: absolute; top: 0.9rem; left: 0.9rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); color: var(--ink); padding: 0.28rem 0.75rem; border-radius: 50px; font-size: 0.62rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.info-card-body { padding: 1.5rem 1.6rem 1.8rem; flex: 1; display: flex; flex-direction: column; }
+.info-card-title { font-family: 'Fraunces', serif; font-size: 1.15rem; font-weight: 900; color: var(--ink); letter-spacing: -0.015em; line-height: 1.25; margin-bottom: 0.5rem; }
+.info-card-desc { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 1rem; flex: 1; }
+.info-card-meta { display: flex; align-items: center; justify-content: space-between; padding-top: 1rem; border-top: 1px solid var(--line); }
+.info-card-author { display: flex; align-items: center; gap: 0.6rem; font-size: 0.76rem; color: var(--ink-soft); }
+.info-card-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--teal-light), var(--indigo)); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; overflow: hidden; }
+.info-card-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.info-card-arrow { width: 32px; height: 32px; border-radius: 50%; background: var(--bg-alt); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 0.75rem; transition: all 0.4s; }
+.info-card:hover .info-card-arrow { background: var(--ink); color: var(--bg); transform: rotate(-45deg); }
+
+.empty-counselor { grid-column: 1 / -1; background: var(--card-bg); border: 2px dashed var(--line); border-radius: 24px; padding: 3.5rem 2rem; text-align: center; color: var(--ink-soft); }
+.empty-counselor-icon { width: 90px; height: 90px; border-radius: 50%; background: linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(79, 70, 229, 0.1)); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; font-size: 2.2rem; color: var(--teal); }
+.empty-counselor strong { display: block; font-family: 'Fraunces', serif; color: var(--ink); font-weight: 900; margin-bottom: 0.5rem; font-size: 1.15rem; }
+.empty-counselor p { font-size: 0.88rem; line-height: 1.6; max-width: 420px; margin: 0 auto; }
+
+.visimisi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.3rem; }
+.vm-card { position: relative; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 2rem 1.8rem; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; }
+.vm-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--vm-c1, var(--teal)), var(--vm-c2, var(--indigo))); }
+.vm-card:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(15, 23, 42, 0.1); }
+.vm-icon { width: 56px; height: 56px; border-radius: 18px; background: linear-gradient(135deg, var(--vm-c1, var(--teal)), var(--vm-c2, var(--indigo))); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1.2rem; box-shadow: 0 12px 28px -6px var(--vm-c1, rgba(15, 118, 110, 0.4)); }
+.vm-title { font-family: 'Fraunces', serif; font-size: 1.25rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+.vm-text { font-size: 0.9rem; color: var(--ink-soft); line-height: 1.75; white-space: pre-line; }
+
+.kolab-strip { margin-top: 6rem; text-align: center; display: none; }
+.kolab-strip.active { display: block; }
+.kolab-logos { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2rem 3rem; margin-top: 2.5rem; padding: 2.5rem; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 12px 40px rgba(15, 23, 42, 0.04); }
+.kolab-logo { height: 48px; filter: grayscale(100%) opacity(0.55); transition: all 0.4s; display: flex; align-items: center; }
+.kolab-logo img { max-height: 100%; max-width: 130px; object-fit: contain; }
+.kolab-logo:hover { filter: grayscale(0%) opacity(1); transform: scale(1.08); }
+
+.cta { margin-top: 6rem; position: relative; border-radius: 32px; padding: 5rem 2.5rem; text-align: center; overflow: hidden; background: linear-gradient(135deg, #0F172A 0%, var(--teal-dark) 50%, var(--indigo-dark) 100%); background-size: 200% 200%; animation: gradientMove 14s ease infinite; color: #fff; box-shadow: 0 32px 80px -20px rgba(15, 23, 42, 0.4); }
+@keyframes gradientMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.cta::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 30%, rgba(20, 184, 166, 0.3), transparent 50%), radial-gradient(circle at 80% 70%, rgba(99, 102, 241, 0.3), transparent 50%); pointer-events: none; }
+.cta-content { position: relative; z-index: 2; }
+.cta-tag { display: inline-block; padding: 0.35rem 0.95rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 50px; font-size: 0.66rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1.3rem; color: var(--cyan-soft); }
+.cta-title { font-family: 'Fraunces', serif; font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 1.1rem; }
+.cta-title .italic { font-style: italic; background: linear-gradient(120deg, var(--cyan-soft), #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.cta-desc { color: rgba(255,255,255,0.82); max-width: 520px; margin: 0 auto 2.2rem; font-size: 0.98rem; line-height: 1.7; }
+.cta-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+.cta-actions .btn-dark { background: #fff; color: #0F172A; }
+.cta-actions .btn-dark:hover { background: var(--cyan-soft); box-shadow: 0 12px 32px rgba(34, 211, 238, 0.4); }
+
+.footer { margin-top: 6rem; padding: 3.5rem 1.4rem 2rem; background: linear-gradient(180deg, transparent 0%, var(--bg-alt) 100%); border-top: 1px solid var(--line); }
+.footer-inner { max-width: 1280px; margin: 0 auto; }
+.footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 3rem; }
+.footer-brand { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.1rem; }
+.footer-logo { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--indigo)); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; overflow: hidden; }
+.footer-logo img { width: 100%; height: 100%; object-fit: cover; }
+.footer-brand-text strong { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 900; color: var(--ink); display: block; letter-spacing: -0.02em; }
+.footer-brand-text span { font-size: 0.7rem; color: var(--ink-soft); }
+.footer p { font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; max-width: 380px; }
+.footer h5 { font-size: 0.72rem; font-weight: 800; color: var(--ink); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1rem; }
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 0.6rem; }
+.footer ul a { font-size: 0.85rem; color: var(--ink-soft); text-decoration: none; transition: color 0.3s; display: inline-flex; align-items: center; gap: 0.4rem; }
+.footer ul a:hover { color: var(--teal); }
+.footer-social { display: flex; gap: 0.6rem; margin-top: 1.3rem; }
+.footer-social a { width: 38px; height: 38px; border-radius: 12px; background: var(--card-bg); border: 1px solid var(--line); color: var(--ink-soft); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; transition: all 0.3s; text-decoration: none; }
+.footer-social a:hover { background: linear-gradient(135deg, var(--teal), var(--indigo)); color: #fff; border-color: transparent; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 118, 110, 0.28); }
+.footer-bottom { padding-top: 1.8rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.78rem; color: var(--ink-light); }
+.footer-bottom strong { color: var(--ink); font-weight: 600; }
+
+.quick-dock { position: fixed; right: 1.2rem; bottom: 5.5rem; z-index: 88; display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-end; }
+.dock-btn { width: 50px; height: 50px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.1rem; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2); transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; text-decoration: none; }
+.dock-btn:hover { transform: scale(1.12) translateY(-2px); }
+.dock-btn.wa { background: linear-gradient(135deg, #25D366, #128C7E); }
+.dock-btn.chat { background: linear-gradient(135deg, var(--teal), var(--indigo)); }
+.dock-btn.sos { background: linear-gradient(135deg, #EF4444, #DC2626); animation: sosPulse 2s infinite; }
+.dock-btn.top { background: linear-gradient(135deg, var(--indigo), var(--purple)); opacity: 0; visibility: hidden; transform: translateY(10px); }
+.dock-btn.top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+@keyframes sosPulse { 0%, 100% { box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4); } 50% { box-shadow: 0 8px 32px rgba(239, 68, 68, 0.7), 0 0 0 8px rgba(239, 68, 68, 0.15); } }
+.dock-tooltip { position: absolute; right: 60px; background: var(--ink); color: var(--bg); padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.7rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: all 0.3s; transform: translateX(10px); }
+.dock-btn:hover .dock-tooltip { opacity: 1; transform: translateX(0); }
+.dock-tooltip::after { content: ""; position: absolute; right: -4px; top: 50%; transform: translateY(-50%) rotate(45deg); width: 8px; height: 8px; background: var(--ink); }
+
+.toast-container { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.6rem; pointer-events: none; }
+.toast { background: var(--card-bg); border-radius: 14px; padding: 1rem 1.2rem; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.15); border-left: 4px solid var(--success); display: flex; align-items: center; gap: 0.8rem; min-width: 280px; max-width: 400px; font-size: 0.88rem; animation: toastIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: auto; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+.toast-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.1); color: var(--success); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.toast-content strong { display: block; color: var(--ink); font-size: 0.85rem; }
+.toast-content span { font-size: 0.78rem; color: var(--ink-soft); }
+
+.mobile-toggle { display: none; width: 42px; height: 42px; border-radius: 50%; background: var(--bg-alt); border: none; color: var(--ink); font-size: 1.05rem; cursor: pointer; align-items: center; justify-content: center; }
+.mobile-menu { display: none; position: fixed; inset: 0; z-index: 95; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.3s; }
+.mobile-menu.active { display: flex; opacity: 1; }
+.mobile-menu-content { margin: auto; width: calc(100% - 2rem); max-width: 380px; background: var(--card-bg); border-radius: 24px; padding: 1.8rem; transform: translateY(20px); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 30px 80px rgba(15, 23, 42, 0.3); max-height: 90vh; overflow-y: auto; }
+.mobile-menu.active .mobile-menu-content { transform: translateY(0); }
+.mobile-menu-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.mobile-menu-title { font-family: 'Fraunces', serif; font-size: 1.1rem; font-weight: 900; color: var(--ink); }
+.mobile-menu-close { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-alt); border: none; color: var(--ink); cursor: pointer; font-size: 0.9rem; }
+.mobile-menu-links { display: flex; flex-direction: column; gap: 0.4rem; }
+.mobile-menu-link { padding: 0.9rem 1.1rem; border-radius: 14px; font-size: 0.9rem; font-weight: 600; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.8rem; transition: all 0.3s; }
+.mobile-menu-link i { width: 32px; height: 32px; border-radius: 10px; background: var(--bg-alt); display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 0.85rem; }
+.mobile-menu-link:hover { background: var(--bg-alt); }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.skeleton-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+.skeleton-media { height: 170px; background: linear-gradient(90deg, var(--bg-alt) 25%, var(--line) 50%, var(--bg-alt) 75%); background-size: 200% 100%; animation: skeleton 1.5s ease-in-out infinite; }
+.skeleton-body { padding: 1.5rem 1.6rem 1.8rem; }
+.skeleton-line { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--bg-alt) 25%, var(--line) 50%, var(--bg-alt) 75%); background-size: 200% 100%; animation: skeleton 1.5s ease-in-out infinite; margin-bottom: 0.6rem; }
+.skeleton-line.short { width: 40%; }
+.skeleton-line.medium { width: 70%; }
+.skeleton-line.tall { height: 18px; }
+@keyframes skeleton { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+@media (max-width: 1024px) { .nav-kolab { display: none; } .nav-links { gap: 0; } .nav-link { padding: 0.5rem 0.7rem; font-size: 0.76rem; } }
+@media (max-width: 900px) {
+  .navbar { padding: 0.6rem 0.9rem 0; } .navbar-inner { padding: 0.5rem 0.5rem 0.5rem 0.9rem; border-radius: 24px; }
+  .nav-links { display: none; } .mobile-toggle { display: flex; }
+  .hero { padding: 3.5rem 0 3rem; } .hero-marquee { margin-top: 3rem; }
+  .section { margin-top: 4.5rem; } .main { padding: 0 1.1rem; }
+  .iklan-wrap { margin-top: 3rem; padding: 0 1.1rem; }
+  .iklan-caption { padding: 1.4rem; } .iklan-caption-title { font-size: 1.2rem; } .iklan-caption-sub { font-size: 0.78rem; }
+  .footer { padding: 3rem 1.1rem 1.8rem; } .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } .footer-grid > div:first-child { grid-column: 1 / -1; }
+  .cta { padding: 4rem 1.5rem; border-radius: 26px; }
+  .kolab-logos { gap: 1.5rem 2rem; padding: 2rem 1.2rem; } .kolab-logo { height: 38px; }
+  .info-grid { grid-template-columns: 1fr; } .visimisi-grid { grid-template-columns: 1fr; }
+  .quick-dock { right: 0.8rem; bottom: 4.5rem; } .dock-btn { width: 44px; height: 44px; font-size: 1rem; }
+}
+@media (max-width: 520px) {
+  .nav-brand-text span { display: none; } .nav-brand-text strong { font-size: 1.05rem; }
+  .hero-actions .btn { width: 100%; } .cta-actions .btn { width: 100%; }
+  .footer-grid { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; text-align: center; }
+  .iklan-caption { padding: 1rem; } .iklan-caption-title { font-size: 1rem; } .iklan-caption-sub { font-size: 0.72rem; }
+  .iklan-badge, .iklan-counter { font-size: 0.6rem; padding: 0.3rem 0.7rem; } .iklan-nav { width: 36px; height: 36px; opacity: 1; }
+  .quote-card { padding: 1.2rem 1.4rem; } .quote-text { font-size: 0.95rem; } .stat-value { font-size: 1.5rem; }
+  .info-strip { padding: 0.5rem 0.8rem; } .info-chip { font-size: 0.65rem; padding: 0.35rem 0.65rem; }
+  .theme-toggle, .notif-bell { width: 34px; height: 34px; }
+}
+@media (max-width: 768px) {
+  .info-strip-inner { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .info-strip-inner::-webkit-scrollbar { display: none; }
+  .info-strip-left, .info-strip-right { flex-wrap: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="particleCanvas"></canvas>
+
+<div class="ambient">
+  <div class="ambient-orb o1"></div>
+  <div class="ambient-orb o2"></div>
+  <div class="ambient-orb o3"></div>
+  <div class="ambient-orb o4"></div>
+</div>
+
+<div class="top-announcement" id="announcementBar">
+  <div class="announce-label">
+    <i class="fas fa-bullhorn"></i>
+    <span>Info</span>
+  </div>
+  <div class="announce-track">
+    <div class="announce-marquee" id="announcementMarquee">
+      <span class="announce-item">
+        <i class="fas fa-spinner fa-spin"></i>
+        <span>Memuatkan pengumuman...</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<div class="info-strip" id="infoStrip">
+  <div class="info-strip-inner">
+    <div class="info-strip-left">
+      <div class="info-chip time-chip" id="clockChip">
+        <i class="fas fa-clock"></i>
+        <span id="liveClock">--:--:--</span>
+      </div>
+      <div class="info-chip date-chip" id="dateChip">
+        <i class="fas fa-calendar-day"></i>
+        <span id="liveDate">Memuatkan...</span>
+      </div>
+      <div class="info-chip prayer-chip" id="hijriChip">
+        <i class="fas fa-moon"></i>
+        <span id="liveHijri">—</span>
+      </div>
+    </div>
+    <div class="info-strip-right">
+      <div class="info-chip temp-chip" id="weatherChip">
+        <i class="fas fa-cloud-sun"></i>
+        <span id="liveWeather">Perlis · --°C</span>
+      </div>
+      <div class="info-chip">
+        <i class="fas fa-users"></i>
+        <span id="liveVisitors">0 pelawat</span>
+      </div>
+      <div class="info-chip">
+        <i class="fas fa-hourglass-half"></i>
+        <span id="sessionTime">00:00</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="nav-brand">
+      <div class="nav-logo" id="navLogo"><i class="fas fa-brain"></i></div>
+      <div class="nav-brand-text">
+        <strong id="brandName">e-MindCare</strong>
+        <span id="brandTagline">Unit Bimbingan & Kaunseling</span>
+      </div>
+    </a>
+
+    <div class="nav-kolab" id="navKolab" style="display:none;">
+      <span class="nav-kolab-label">Kolaborasi</span>
+      <div id="navKolabIcons" style="display:flex;gap:0.35rem;"></div>
+    </div>
+
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="kenali.html" class="nav-link">Kenali UBK</a>
+      <a href="galeri.html" class="nav-link">Galeri</a>
+      <a href="teroka.html" class="nav-link">Teroka</a>
+      <a href="perkhidmatan.html" class="nav-link">Perkhidmatan</a>
+      <a href="hubungi.html" class="nav-link">Hubungi</a>
+    </div>
+
+    <div class="nav-cta">
+      <button class="notif-bell" id="notifBell" title="Pengumuman" aria-label="Notifikasi">
+        <i class="fas fa-bell"></i>
+        <span class="notif-count" id="notifCount" style="display:none;">0</span>
+      </button>
+      <button class="theme-toggle" id="themeToggle" title="Tukar Tema" aria-label="Tukar tema">
+        <i class="fas fa-moon"></i>
+      </button>
+      <a href="login.html" class="btn btn-teal btn-sm" id="navCtaBtn">
+        <i class="fas fa-sign-in-alt"></i> Log Masuk
+      </a>
+      <button class="mobile-toggle" onclick="openMobileMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu" onclick="closeMobileMenu(event)">
+  <div class="mobile-menu-content" onclick="event.stopPropagation()">
+    <div class="mobile-menu-header">
+      <div class="mobile-menu-title">Menu</div>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="mobile-menu-links">
+      <a href="index.html" class="mobile-menu-link"><i class="fas fa-home"></i> Home</a>
+      <a href="kenali.html" class="mobile-menu-link"><i class="fas fa-users"></i> Kenali UBK</a>
+      <a href="galeri.html" class="mobile-menu-link"><i class="fas fa-images"></i> Galeri</a>
+      <a href="teroka.html" class="mobile-menu-link"><i class="fas fa-compass"></i> Teroka</a>
+      <a href="perkhidmatan.html" class="mobile-menu-link"><i class="fas fa-hand-holding-heart"></i> Perkhidmatan</a>
+      <a href="hubungi.html" class="mobile-menu-link"><i class="fas fa-envelope"></i> Hubungi Kami</a>
+      <a href="login.html" class="mobile-menu-link"><i class="fas fa-sign-in-alt"></i> Log Masuk</a>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <section class="hero">
+    <div class="hero-tag">
+      <span class="dot"></span>
+      <span id="heroBadge">Unit Bimbingan & Kaunseling · SMK Syed Sirajuddin</span>
+    </div>
+
+    <h1 class="hero-title" id="heroTitle">
+      Selamat Datang Ke <span class="accent">e-MindCare</span>
+    </h1>
+
+    <p class="hero-sub" id="heroSub">
+      <strong>Empowering Minds</strong> Through Interactive Navigation, Digital Counseling, and <strong>Resilience Excellence</strong>
+    </p>
+
+    <div class="hero-actions">
+      <a href="teroka.html" class="btn btn-teal btn-lg" id="heroCtaBtn">
+        <i class="fas fa-compass"></i> Mulai Teroka
+      </a>
+      <a href="kenali.html" class="btn btn-outline btn-lg">
+        <i class="fas fa-users"></i> Kenali UBK
+      </a>
+    </div>
+
+    <div class="quote-card" id="quoteCard">
+      <button class="quote-refresh" id="quoteRefresh" title="Quote baru">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+      <div class="quote-text" id="quoteText">"Memuatkan kata-kata motivasi..."</div>
+      <div class="quote-author">
+        <i class="fas fa-quote-right"></i>
+        <span id="quoteAuthor">e-MindCare</span>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" style="--stat-c1:#0F766E; --stat-c2:#14B8A6;">
+        <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+        <div class="stat-value" data-count="0" id="statKaunselor">0</div>
+        <div class="stat-label">Kaunselor</div>
+      </div>
+      <div class="stat-card" style="--stat-c1:#4F46E5; --stat-c2:#6366F1;">
+        <div class="stat-icon"><i class="fas fa-user-graduate"></i></div>
+        <div class="stat-value" data-count="0" id="statPelajar">0</div>
+        <div class="stat-label">Pelajar</div>
+      </div>
+      <div class="stat-card" style="--stat-c1:#06B6D4; --stat-c2:#22D3EE;">
+        <div class="stat-icon"><i class="fas fa-comments"></i></div>
+        <div class="stat-value" data-count="0" id="statSesi">0</div>
+        <div class="stat-label">Sesi Kaunseling</div>
+      </div>
+      <div class="stat-card" style="--stat-c1:#EC4899; --stat-c2:#8B5CF6;">
+        <div class="stat-icon"><i class="fas fa-heart"></i></div>
+        <div class="stat-value" data-count="0" id="statKepuasan">0%</div>
+        <div class="stat-label">Kepuasan</div>
+      </div>
+    </div>
+
+    <div class="hero-marquee">
+      <div class="hero-marquee-inner">
+        <span>Empowering Minds</span><span>✦</span>
+        <span>Interactive Navigation</span><span>✦</span>
+        <span>Digital Counseling</span><span>✦</span>
+        <span>Resilience Excellence</span><span>✦</span>
+        <span>Empowering Minds</span><span>✦</span>
+        <span>Interactive Navigation</span><span>✦</span>
+        <span>Digital Counseling</span><span>✦</span>
+        <span>Resilience Excellence</span><span>✦</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="iklan-wrap" id="iklanWrap">
+  <div class="iklan-box" id="iklanBox">
+    <div class="iklan-badge">
+      <i class="fas fa-star"></i>
+      <span id="iklanLabelText">Pilihan</span>
+    </div>
+    <div class="iklan-counter" id="iklanCounterText">0 / 0</div>
+    <div class="iklan-slideshow" id="iklanSlideshow"></div>
+    <button class="iklan-nav prev" id="iklanPrev" aria-label="Sebelum"><i class="fas fa-chevron-left"></i></button>
+    <button class="iklan-nav next" id="iklanNext" aria-label="Seterusnya"><i class="fas fa-chevron-right"></i></button>
+    <div class="iklan-dots" id="iklanDots"></div>
+    <div class="iklan-progress" id="iklanProgress"></div>
+  </div>
+</section>
+
+<div class="main">
+  <section class="section" id="visimisi" style="display:none;">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Hala Tuju Kami</div>
+      <h2 class="section-title">Visi & <span class="accent">Misi</span></h2>
+      <p class="section-desc">Komitmen Unit Bimbingan & Kaunseling SMK Syed Sirajuddin</p>
+    </div>
+    <div class="visimisi-grid">
+      <div class="vm-card reveal" style="--vm-c1:#0F766E; --vm-c2:#14B8A6;">
+        <div class="vm-icon"><i class="fas fa-eye"></i></div>
+        <h3 class="vm-title">Visi</h3>
+        <div class="vm-text" id="visiText">—</div>
+      </div>
+      <div class="vm-card reveal" style="--vm-c1:#4F46E5; --vm-c2:#6366F1;">
+        <div class="vm-icon"><i class="fas fa-bullseye"></i></div>
+        <h3 class="vm-title">Misi</h3>
+        <div class="vm-text" id="misiText">—</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kaunselor">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Carta Organisasi</div>
+      <h2 class="section-title" id="kaunselorTitle">Barisan <span class="accent">Kaunselor</span></h2>
+      <p class="section-desc" id="kaunselorDesc">Kenali kaunselor kami yang sentiasa bersedia membantu anda.</p>
+    </div>
+    <div class="info-grid" id="kaunselorGrid">
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line medium"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line medium"></div></div></div>
+      <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-body"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line medium"></div></div></div>
+    </div>
+  </section>
+
+  <section class="kolab-strip" id="kolabSection">
+    <div class="section-head reveal">
+      <div class="section-eyebrow">Kolaborasi</div>
+      <h2 class="section-title" id="kolabTitle">Rakan <span class="accent">Strategik</span></h2>
+    </div>
+    <div class="kolab-logos reveal" id="kolabGrid"></div>
+  </section>
+
+  <section class="cta reveal">
+    <div class="cta-content">
+      <div class="cta-tag" id="ctaTag">Sentiasa Untuk Anda</div>
+      <h2 class="cta-title" id="ctaTitle">
+        Perlukan Seseorang<br><span class="italic">Untuk Bercakap?</span>
+      </h2>
+      <p class="cta-desc" id="ctaSub">
+        Kami di sini untuk anda. Hubungi kaunselor kami atau mulakan perjalanan kesejahteraan minda anda hari ini.
+      </p>
+      <div class="cta-actions">
+        <a href="teroka.html" class="btn btn-dark btn-lg">
+          <i class="fas fa-compass"></i> Mulai Teroka
+        </a>
+        <a href="hubungi.html" class="btn btn-ghost btn-lg">
+          <i class="fas fa-comments"></i> Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <div class="footer-logo" id="footerLogo"><i class="fas fa-brain"></i></div>
+          <div class="footer-brand-text">
+            <strong id="footerBrandName">e-MindCare</strong>
+            <span id="footerBrandTagline">Unit Bimbingan & Kaunseling SMK Syed Sirajuddin</span>
+          </div>
+        </div>
+        <p id="footerDesc">Platform digital Unit Bimbingan & Kaunseling SMK Syed Sirajuddin — Empowering Minds Through Interactive Navigation, Digital Counseling, and Resilience Excellence.</p>
+        <div class="footer-social" id="footerSocial">
+          <a href="#" aria-label="Facebook" data-social="facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram" data-social="instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube" data-social="youtube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok" data-social="tiktok"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Navigasi</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="kenali.html">Kenali UBK</a></li>
+          <li><a href="galeri.html">Galeri</a></li>
+          <li><a href="teroka.html">Teroka</a></li>
+          <li><a href="perkhidmatan.html">Perkhidmatan</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Bantuan</h5>
+        <ul>
+          <li><a href="hubungi.html">Hubungi Kami</a></li>
+          <li><a href="login.html">Log Masuk</a></li>
+          <li><a href="#">Soalan Lazim</a></li>
+          <li><a href="#">Polisi Privasi</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Hubungi</h5>
+        <ul id="footerContact">
+          <li><a href="mailto:ubk@smksyed.com"><i class="fas fa-envelope"></i> ubk@smksyed.com</a></li>
+          <li><a href="#"><i class="fas fa-phone"></i> +60 4-XXX XXXX</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i> SMK Syed Sirajuddin, Perlis</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span id="footerCopyright">© 2026 <strong>Unit Bimbingan & Kaunseling SMK Syed Sirajuddin (SEMSIRA)</strong></span>
+      <span>Made with <i class="fas fa-heart" style="color:#EC4899;"></i> untuk pelajar</span>
+    </div>
+  </div>
+</footer>
+
+<div class="quick-dock" id="quickDock">
+  <a href="https://wa.me/60123456789" target="_blank" rel="noopener" class="dock-btn wa" title="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="dock-tooltip">WhatsApp</span>
+  </a>
+  <a href="hubungi.html" class="dock-btn chat" title="Hubungi Kaunselor">
+    <i class="fas fa-comments"></i>
+    <span class="dock-tooltip">Chat</span>
+  </a>
+  <a href="tel:999" class="dock-btn sos" title="Bantuan Kecemasan">
+    <i class="fas fa-phone-volume"></i>
+    <span class="dock-tooltip">SOS</span>
+  </a>
+  <button class="dock-btn top" id="backToTop" title="Balik ke atas">
+    <i class="fas fa-arrow-up"></i>
+    <span class="dock-tooltip">Balik ke atas</span>
+  </button>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SEMUA FIREBASE SDK + CLOUDINARY + LOGIC DALAM HTML INI
+     ═══════════════════════════════════════════════════════════════ -->
+<script type="module">
+
+/* ═══════ 1. FIREBASE SDK IMPORTS (CDN v10.12.2) ═══════ */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  collection,
+  getDocs,
+  query,
+  where,
+  orderBy,
+  limit,
+  addDoc,
+  deleteDoc,
+  serverTimestamp,
+  onSnapshot,
+  writeBatch
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ═══════ 2. FIREBASE CONFIG ═══════ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAfXO8zWkBvBQUxTx4tNnuTx0lX7D_dgyE",
+  authDomain: "emindcareversion2.firebaseapp.com",
+  projectId: "emindcareversion2",
+  storageBucket: "emindcareversion2.firebasestorage.app",
+  messagingSenderId: "918688001032",
+  appId: "1:918688001032:web:31f7a12c02127d13edf5bd",
+  measurementId: "G-ZCDQ8Z705C"
+};
+
+/* ═══════ 3. CLOUDINARY CONFIG ═══════ */
+const CLOUDINARY_CONFIG = {
+  cloudName: "tt0ofn22",
+  uploadPreset: "emindcarev2",
+  folder: "emindcare",
+  imageUrl: (publicId, opts = "") =>
+    `https://res.cloudinary.com/tt0ofn22/image/upload/${opts}${publicId}`,
+  videoUrl: (publicId, opts = "") =>
+    `https://res.cloudinary.com/tt0ofn22/video/upload/${opts}${publicId}`
+};
+
+/* ═══════ 4. INITIALIZE FIREBASE ═══════ */
+const app = initializeApp(firebaseConfig);
+const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ═══════ 5. CLOUDINARY UPLOAD HELPER ═══════ */
+async function uploadToCloudinary(file, options = {}) {
+  const {
+    resourceType = "auto",
+    folder = CLOUDINARY_CONFIG.folder,
+    tags = [],
+    publicId = null
+  } = options;
+
+  let type = resourceType;
+  if (type === "auto") {
+    if (file.type.startsWith("video/")) type = "video";
+    else if (file.type.startsWith("image/")) type = "image";
+    else type = "raw";
+  }
+
+  const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/${type}/upload`;
+
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("upload_preset", CLOUDINARY_CONFIG.uploadPreset);
+  if (folder) formData.append("folder", folder);
+  if (tags.length) formData.append("tags", tags.join(","));
+  if (publicId) formData.append("public_id", publicId);
+
+  const res = await fetch(url, { method: "POST", body: formData });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message || "Upload Cloudinary gagal");
+  }
+  const data = await res.json();
+  return {
+    url: data.secure_url,
+    publicId: data.public_id,
+    format: data.format,
+    resourceType: data.resource_type,
+    width: data.width,
+    height: data.height,
+    duration: data.duration,
+    bytes: data.bytes,
+    createdAt: data.created_at
+  };
+}
+
+/* ═══════ 6. FIRESTORE HELPERS ═══════ */
+async function getSiteConfig() {
+  try {
+    const snap = await getDoc(doc(db, "siteConfig", "main"));
+    return snap.exists() ? snap.data() : null;
+  } catch (e) {
+    console.warn("[siteConfig] error:", e.message);
+    return null;
+  }
+}
+
+async function getCollection(name, orderField = "order") {
+  try {
+    const snap = await getDocs(collection(db, name));
+    const items = [];
+    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    items.sort((a, b) => (a[orderField] ?? 999) - (b[orderField] ?? 999));
+    return items;
+  } catch (e) {
+    console.warn(`[${name}] error:`, e.message);
+    return [];
+  }
+}
+
+async function getCollectionWhere(name, field, value, orderField = "order") {
+  try {
+    const q = query(collection(db, name), where(field, "==", value));
+    const snap = await getDocs(q);
+    const items = [];
+    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    items.sort((a, b) => (a[orderField] ?? 999) - (b[orderField] ?? 999));
+    return items;
+  } catch (e) {
+    console.warn(`[${name}] error:`, e.message);
+    return [];
+  }
+}
+
+async function getActiveAnnouncements() {
+  try {
+    const q = query(collection(db, "announcements"), where("active", "==", true));
+    const snap = await getDocs(q);
+    const items = [];
+    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    items.sort((a, b) => {
+      const at = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+      const bt = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+      return bt - at;
+    });
+    return items;
+  } catch (e) {
+    console.warn("[announcements] error:", e.message);
+    return [];
+  }
+}
+
+function watchSiteConfig(callback) {
+  return onSnapshot(doc(db, "siteConfig", "main"), snap => {
+    callback(snap.exists() ? snap.data() : null);
+  });
+}
+
+/* ═══════ 7. EXPORT TO WINDOW ═══════ */
+window.EMindCare = {
+  app, auth, db, analytics,
+  CLOUDINARY_CONFIG,
+  uploadToCloudinary,
+  getSiteConfig,
+  getCollection,
+  getCollectionWhere,
+  getActiveAnnouncements,
+  watchSiteConfig,
+  fs: {
+    doc, getDoc, setDoc, updateDoc,
+    collection, getDocs, query, where, orderBy, limit,
+    addDoc, deleteDoc, serverTimestamp, onSnapshot, writeBatch
+  },
+  auth_fns: { onAuthStateChanged, signOut }
+};
+window.writeBatch = writeBatch;
+
+console.log(
+  "%c e-MindCare ",
+  "background:linear-gradient(135deg,#0F766E,#4F46E5);color:#fff;font-weight:900;padding:6px 14px;border-radius:6px;font-size:13px;"
+);
+console.log("🧠 Firebase SDK + Cloudinary ready (all-in-one index.html)");
+
+/* ═══════ 8. FALLBACK DATA ═══════ */
+const FALLBACK = {
+  branding: {
+    name: "e-MindCare",
+    tagline: "Unit Bimbingan & Kaunseling",
+    logoIcon: "fas fa-brain"
+  },
+  announcements: [
+    { text: "Selamat datang ke portal e-MindCare UBK SEMSIRA", icon: "fa-bullhorn", badge: "Baharu" },
+    { text: "Bilik Kaunseling dibuka setiap hari 8.00 pagi - 4.30 petang", icon: "fa-clock" },
+    { text: "Jangan malu untuk bercerita — kami sedia mendengar", icon: "fa-heart" }
+  ]
+};
+
+const QUOTES = [
+  { text: "Anda tidak perlu sempurna untuk bermula, tetapi anda perlu bermula untuk menjadi sempurna.", author: "e-MindCare" },
+  { text: "Setiap badai pasti berlalu. Yang penting adalah bagaimana anda menari di tengah hujan.", author: "Pepatah" },
+  { text: "Minda yang sihat bermula dengan hati yang tenang dan jiwa yang tabah.", author: "Unit Bimbingan & Kaunseling" },
+  { text: "Jangan takut untuk meminta bantuan. Keberanian sebenar adalah mengakui kelemahan diri.", author: "Kaunselor UBK" },
+  { text: "Perjalanan seribu batu bermula dengan satu langkah kecil yang berani.", author: "Lao Tzu" },
+  { text: "Anda lebih kuat daripada yang anda sangkakan, lebih berani daripada yang anda percaya.", author: "A.A. Milne" },
+  { text: "Kegagalan hari ini adalah asas kejayaan esok. Teruskan melangkah.", author: "e-MindCare" },
+  { text: "Tiada masalah yang terlalu besar jika kita berbicara dan berkongsi bersama.", author: "UBK SEMSIRA" },
+  { text: "Rehatkan minda, tenangkan jiwa. Anda berhak untuk berasa baik.", author: "Kaunselor UBK" },
+  { text: "Bercakap tentang perasaan bukan tanda kelemahan, ia tanda keberanian.", author: "e-MindCare" }
+];
+
+/* ═══════ 9. INIT ON LOAD ═══════ */
+window.addEventListener('load', () => {
+  initTimeWidgets();
+  initQuote();
+  initTheme();
+  initParticles();
+  initCursorGlow();
+  initScrollProgress();
+  initBackToTop();
+  initSessionTimer();
+  initLanding();
+  animateStats();
+});
+
+/* ═══════ 10. TIME WIDGETS ═══════ */
+function initTimeWidgets() {
+  updateTimeWidgets();
+  setInterval(updateTimeWidgets, 1000);
+  fetchWeather();
+  setInterval(fetchWeather, 30 * 60 * 1000);
+  updateVisitors();
+  setInterval(updateVisitors, 60 * 1000);
+}
+
+function updateTimeWidgets() {
+  const now = new Date();
+  const tz = 'Asia/Kuala_Lumpur';
+
+  const timeStr = now.toLocaleTimeString('ms-MY', {
+    timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+  });
+  document.getElementById('liveClock').textContent = timeStr;
+
+  const days = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+  const months = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+  const parts = now.toLocaleDateString('en-GB', { timeZone: tz, day: 'numeric', month: 'numeric', year: 'numeric' }).split('/');
+  const dayName = days[now.getDay()];
+  const dateStr = `${dayName}, ${parseInt(parts[0])} ${months[parseInt(parts[1]) - 1]} ${parts[2]}`;
+  document.getElementById('liveDate').textContent = dateStr;
+
+  try {
+    const hijriParts = new Intl.DateTimeFormat('en-TN-u-ca-islamic', {
+      timeZone: tz, day: 'numeric', month: 'long', year: 'numeric'
+    }).formatToParts(now);
+    const d = hijriParts.find(p => p.type === 'day')?.value;
+    const m = hijriParts.find(p => p.type === 'month')?.value;
+    const y = hijriParts.find(p => p.type === 'year')?.value;
+    if (d && m && y) {
+      document.getElementById('liveHijri').textContent = `${parseInt(d)} ${m} ${y}H`;
+    }
+  } catch (e) {
+    document.getElementById('liveHijri').textContent = 'Hijrah';
+  }
+}
+
+async function fetchWeather() {
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=6.4414&longitude=100.1986&current=temperature_2m,weather_code&timezone=Asia%2FKuala_Lumpur';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('weather');
+    const data = await res.json();
+    const temp = Math.round(data.current.temperature_2m);
+    const code = data.current.weather_code;
+    const icon = weatherIcon(code);
+    document.getElementById('liveWeather').innerHTML = `Perlis · ${temp}°C`;
+    const chip = document.getElementById('weatherChip');
+    chip.querySelector('i').className = `fas ${icon}`;
+  } catch (e) {
+    document.getElementById('liveWeather').textContent = 'Perlis · 28°C';
+  }
+}
+
+function weatherIcon(code) {
+  if (code === 0) return 'fa-sun';
+  if (code <= 2) return 'fa-cloud-sun';
+  if (code <= 3) return 'fa-cloud';
+  if (code <= 48) return 'fa-smog';
+  if (code <= 67) return 'fa-cloud-rain';
+  if (code <= 77) return 'fa-snowflake';
+  if (code <= 82) return 'fa-cloud-showers-heavy';
+  if (code <= 86) return 'fa-cloud-snow';
+  return 'fa-bolt';
+}
+
+function updateVisitors() {
+  let base = parseInt(localStorage.getItem('emc_visitors') || '0', 10);
+  if (!base) base = 1240 + Math.floor(Math.random() * 200);
+  localStorage.setItem('emc_visitors', base + 1);
+  animateNumber('liveVisitors', base, v => `${v.toLocaleString('ms-MY')} pelawat`);
+}
+
+/* ═══════ 11. QUOTE ═══════ */
+function initQuote() {
+  const dayIdx = new Date().getDate() % QUOTES.length;
+  showQuote(QUOTES[dayIdx]);
+  document.getElementById('quoteRefresh').addEventListener('click', () => {
+    const i = Math.floor(Math.random() * QUOTES.length);
+    showQuote(QUOTES[i]);
+  });
+}
+
+function showQuote(q) {
+  const t = document.getElementById('quoteText');
+  const a = document.getElementById('quoteAuthor');
+  t.style.opacity = '0';
+  setTimeout(() => {
+    t.textContent = `"${q.text}"`;
+    a.textContent = q.author;
+    t.style.opacity = '1';
+  }, 200);
+}
+
+/* ═══════ 12. THEME ═══════ */
+function initTheme() {
+  const saved = localStorage.getItem('emc_theme');
+  const btn = document.getElementById('themeToggle');
+  if (saved === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    btn.innerHTML = '<i class="fas fa-sun"></i>';
+  }
+  btn.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('emc_theme', next);
+    btn.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+  });
+}
+
+/* ═══════ 13. PARTICLES ═══════ */
+function initParticles() {
+  const canvas = document.getElementById('particleCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const particles = [];
+  const COUNT = window.innerWidth < 768 ? 25 : 50;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for (let i = 0; i < COUNT; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2 + 0.5,
+      alpha: Math.random() * 0.5 + 0.2
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = dark ? `rgba(34, 211, 238, ${p.alpha})` : `rgba(15, 118, 110, ${p.alpha})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+}
+
+/* ═══════ 14. CURSOR GLOW ═══════ */
+function initCursorGlow() {
+  const glow = document.getElementById('cursorGlow');
+  if (!glow || window.innerWidth < 768) return;
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    glow.style.opacity = '1';
+  });
+  document.addEventListener('mouseleave', () => glow.style.opacity = '0');
+  function tick() {
+    cx += (mx - cx) * 0.12;
+    cy += (my - cy) * 0.12;
+    glow.style.left = cx + 'px';
+    glow.style.top = cy + 'px';
+    requestAnimationFrame(tick);
+  }
+  tick();
+}
+
+/* ═══════ 15. SCROLL PROGRESS ═══════ */
+function initScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  const upd = () => {
+    const sc = window.scrollY;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? (sc / max) * 100 : 0) + '%';
+  };
+  window.addEventListener('scroll', upd, { passive: true });
+  upd();
+}
+
+/* ═══════ 16. BACK TO TOP ═══════ */
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive: true });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+
+/* ═══════ 17. SESSION TIMER ═══════ */
+function initSessionTimer() {
+  const start = Date.now();
+  setInterval(() => {
+    const s = Math.floor((Date.now() - start) / 1000);
+    const mm = String(Math.floor(s / 60)).padStart(2, '0');
+    const ss = String(s % 60).padStart(2, '0');
+    document.getElementById('sessionTime').textContent = `${mm}:${ss}`;
+  }, 1000);
+}
+
+/* ═══════ 18. ANIMATE STATS ═══════ */
+function animateStats() {
+  const targets = { statKaunselor: 3, statPelajar: 850, statSesi: 1240, statKepuasan: 96 };
+  Object.keys(targets).forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const target = targets[id];
+    const suffix = id === 'statKepuasan' ? '%' : '';
+    animateNumber(id, target, v => Math.round(v).toLocaleString('ms-MY') + suffix);
+  });
+}
+
+function animateNumber(id, target, fmt) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const dur = 1800;
+  const start = performance.now();
+  (function tick(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = fmt(target * eased);
+    if (p < 1) requestAnimationFrame(tick);
+    else el.textContent = fmt(target);
+  })(start);
+}
+
+/* ═══════ 19. MOBILE MENU ═══════ */
+window.openMobileMenu = () => {
+  document.getElementById('mobileMenu').classList.add('active');
+  document.body.style.overflow = 'hidden';
+};
+window.closeMobileMenu = (e) => {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('mobileMenu').classList.remove('active');
+  document.body.style.overflow = '';
+};
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar')?.classList.toggle('scrolled', window.scrollY > 30);
+}, { passive: true });
+
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a) return;
+  const t = document.querySelector(a.getAttribute('href'));
+  if (!t) return;
+  e.preventDefault();
+  const top = t.getBoundingClientRect().top + window.scrollY - 100;
+  window.scrollTo({ top, behavior: 'smooth' });
+});
+
+/* ═══════ 20. REVEAL ═══════ */
+function setupReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal:not(.observed)').forEach(el => {
+    el.classList.add('observed'); obs.observe(el);
+  });
+}
+
+/* ═══════ 21. TOAST ═══════ */
+window.showToast = function(title, message, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  const icons = { success: 'fa-check', error: 'fa-times', info: 'fa-info', warning: 'fa-exclamation' };
+  const t = document.createElement('div');
+  t.className = 'toast ' + type;
+  t.innerHTML = `
+    <div class="toast-icon"><i class="fas ${icons[type]}"></i></div>
+    <div class="toast-content"><strong>${title}</strong><span>${message}</span></div>
+  `;
+  c.appendChild(t);
+  setTimeout(() => {
+    t.style.animation = 'toastIn 0.4s reverse';
+    setTimeout(() => t.remove(), 400);
+  }, 3500);
+};
+
+/* ═══════ 22. MAIN LANDING INIT ═══════ */
+async function initLanding() {
+  const [siteConfig, landingData, contactData, kaunselorUsers, kolab, banners] = await Promise.all([
+    getSiteConfig().catch(() => null),
+    getDocSafe('site_settings', 'landing_page'),
+    getDocSafe('site_settings', 'contact'),
+    getUsersByRole('kaunselor'),
+    getCollection('collaborations'),
+    getCollection('banners')
+  ]);
+
+  applyBranding(siteConfig, landingData);
+  applyContact(contactData, siteConfig);
+  renderKaunselor(kaunselorUsers);
+  renderKolaborasi(kolab);
+  await loadAnnouncementsAndBanners(banners);
+  setupReveal();
+
+  const notifCount = document.getElementById('notifCount');
+  if (notifCount && banners?.length) {
+    notifCount.textContent = banners.length;
+    notifCount.style.display = 'flex';
+  }
+
+  onAuthStateChanged(auth, async user => {
+    const btn = document.getElementById('navCtaBtn');
+    if (!user) return;
+    try {
+      const uDoc = await getDoc(doc(db, 'users', user.uid));
+      const role = uDoc.exists() ? uDoc.data().role : 'murid';
+      const url = role === 'kaunselor' ? 'dashboard-kaunselor.html' : 
+                  role === 'guru' ? 'dashboard-guru.html' : 'dashboard-murid.html';
+      if (btn) {
+        btn.href = url;
+        btn.innerHTML = `<i class="fas fa-tachometer-alt"></i> Dashboard`;
+      }
+    } catch (e) { console.warn(e); }
+  });
+}
+
+/* ═══════ 23. HELPERS ═══════ */
+async function getDocSafe(coll, docId) {
+  try {
+    const snap = await getDoc(doc(db, coll, docId));
+    return snap.exists() ? snap.data() : null;
+  } catch (e) {
+    console.warn(`[${coll}/${docId}]`, e.message);
+    return null;
+  }
+}
+
+async function getUsersByRole(role) {
+  try {
+    const q = query(collection(db, 'users'), where('role', '==', role));
+    const snap = await getDocs(q);
+    const items = [];
+    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    items.sort((a, b) => {
+      const aTitle = (a.title || '').toLowerCase();
+      const bTitle = (b.title || '').toLowerCase();
+      const priority = t => t.includes('utama') ? 1 : t.includes('penolong') ? 2 : 3;
+      return priority(aTitle) - priority(bTitle);
+    });
+    return items;
+  } catch (e) {
+    console.warn('[users]', e.message);
+    return [];
+  }
+}
+
+/* ═══════ 24. APPLY BRANDING ═══════ */
+function applyBranding(siteConfig, landing) {
+  const b = {
+    name: landing?.siteName || siteConfig?.branding?.name || FALLBACK.branding.name,
+    tagline: landing?.siteTagline || siteConfig?.branding?.tagline || FALLBACK.branding.tagline,
+    logoUrl: landing?.logoUrl || siteConfig?.branding?.logoUrl || null,
+    logoIcon: siteConfig?.branding?.logoIcon || 'fas fa-brain',
+    primaryColor: siteConfig?.branding?.primaryColor || '#0F766E',
+    accentColor: siteConfig?.branding?.accentColor || '#4F46E5'
+  };
+
+  document.getElementById('brandName').textContent = b.name;
+  document.getElementById('brandTagline').textContent = b.tagline;
+  document.getElementById('footerBrandName').textContent = b.name;
+  document.getElementById('footerBrandTagline').textContent = b.tagline;
+  document.title = b.name + ' · ' + b.tagline;
+
+  const logoHTML = b.logoUrl ? `<img src="${b.logoUrl}" alt="${b.name}">` : `<i class="${b.logoIcon}"></i>`;
+  document.getElementById('navLogo').innerHTML = logoHTML;
+  document.getElementById('footerLogo').innerHTML = logoHTML;
+
+  if (b.primaryColor) document.documentElement.style.setProperty('--teal', b.primaryColor);
+  if (b.accentColor) document.documentElement.style.setProperty('--indigo', b.accentColor);
+
+  const h = landing || {};
+  if (h.heroBadge) document.getElementById('heroBadge').textContent = h.heroBadge;
+  if (h.heroTitle) document.getElementById('heroTitle').innerHTML = h.heroTitle;
+  if (h.heroSubtitle) document.getElementById('heroSub').innerHTML = h.heroSubtitle;
+
+  if (h.heroCtaText || h.heroCtaUrl) {
+    const btn = document.getElementById('heroCtaBtn');
+    const btnText = h.heroCtaText || 'Mulai Teroka';
+    const btnUrl = h.heroCtaUrl || 'teroka.html';
+    btn.innerHTML = `<i class="fas fa-compass"></i> ${btnText}`;
+    btn.href = btnUrl;
+  }
+
+  if (landing?.faviconUrl) {
+    let link = document.querySelector("link[rel~='icon']");
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'icon';
+      document.head.appendChild(link);
+    }
+    link.href = landing.faviconUrl;
+  }
+
+  if (landing?.visi || landing?.misi) {
+    document.getElementById('visimisi').style.display = 'block';
+    document.getElementById('visiText').textContent = landing.visi || '—';
+    document.getElementById('misiText').textContent = landing.misi || '—';
+  }
+
+  if (landing?.ctaTitle) document.getElementById('ctaTitle').innerHTML = landing.ctaTitle;
+  if (landing?.ctaSub) document.getElementById('ctaSub').textContent = landing.ctaSub;
+
+  if (landing?.iklanLabel) {
+    document.getElementById('iklanLabelText').textContent = landing.iklanLabel;
+  }
+}
+
+/* ═══════ 25. APPLY CONTACT ═══════ */
+function applyContact(contact, siteConfig) {
+  const contacts = [];
+
+  if (contact?.contactPhone) contacts.push({ icon: 'fas fa-phone', text: contact.contactPhone, url: `tel:${contact.contactPhone.replace(/\s/g, '')}` });
+  if (contact?.contactWhatsapp) contacts.push({ icon: 'fab fa-whatsapp', text: contact.contactWhatsapp, url: `https://wa.me/${contact.contactWhatsapp}` });
+  if (contact?.contactEmail) contacts.push({ icon: 'fas fa-envelope', text: contact.contactEmail, url: `mailto:${contact.contactEmail}` });
+  if (contact?.contactAddress) contacts.push({ icon: 'fas fa-map-marker-alt', text: contact.contactAddress, url: '#' });
+
+  if (!contacts.length && siteConfig?.footer?.contacts) contacts.push(...siteConfig.footer.contacts);
+
+  if (!contacts.length) {
+    contacts.push(
+      { icon: 'fas fa-envelope', text: 'ubk@smksyed.com', url: 'mailto:ubk@smksyed.com' },
+      { icon: 'fas fa-phone', text: '+60 4-XXX XXXX', url: '#' },
+      { icon: 'fas fa-map-marker-alt', text: 'SMK Syed Sirajuddin, Perlis', url: '#' }
+    );
+  }
+
+  document.getElementById('footerContact').innerHTML = contacts.map(c =>
+    `<li><a href="${c.url || '#'}"><i class="${c.icon}"></i> ${escapeHtml(c.text)}</a></li>`
+  ).join('');
+
+  const socialMap = {
+    facebook: contact?.socialFacebook,
+    instagram: contact?.socialInstagram,
+    youtube: contact?.socialYoutube,
+    tiktok: contact?.socialTiktok
+  };
+  document.querySelectorAll('[data-social]').forEach(el => {
+    const platform = el.dataset.social;
+    const url = socialMap[platform];
+    if (url) el.href = url;
+  });
+}
+
+/* ═══════ 26. RENDER KAUNSELOR ═══════ */
+function renderKaunselor(users) {
+  const grid = document.getElementById('kaunselorGrid');
+
+  if (!users.length) {
+    grid.innerHTML = `
+      <div class="empty-counselor">
+        <div class="empty-counselor-icon"><i class="fas fa-user-tie"></i></div>
+        <strong>Belum Ada Kaunselor Berdaftar</strong>
+        <p>Kaunselor yang berdaftar dalam sistem akan dipaparkan di sini.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = users.map(u => {
+    const name = u.fullName || 'Kaunselor';
+    const title = u.title || 'Kaunselor UBK';
+    const bio = u.bio || 'Bersedia membantu anda dengan penuh prihatin.';
+    const avatarUrl = u.profileImage || u.avatarUrl || null;
+    const initial = name.charAt(0).toUpperCase();
+
+    const mediaHTML = avatarUrl
+      ? `<img src="${avatarUrl}" alt="${escapeHtml(name)}" loading="lazy">`
+      : `<div style="width:100%;height:100%;background:linear-gradient(135deg, var(--teal), var(--indigo));display:flex;align-items:center;justify-content:center;color:#fff;font-size:3.5rem;font-family:'Fraunces',serif;font-weight:900;">${initial}</div>`;
+
+    return `
+      <a href="kenali.html" class="info-card reveal">
+        <div class="info-card-media">
+          ${mediaHTML}
+          <div class="info-card-tag">${escapeHtml(title)}</div>
+        </div>
+        <div class="info-card-body">
+          <h3 class="info-card-title">${escapeHtml(name)}</h3>
+          <p class="info-card-desc">${escapeHtml(bio)}</p>
+          <div class="info-card-meta">
+            <div class="info-card-author">
+              <div class="info-card-avatar">${avatarUrl ? `<img src="${avatarUrl}" alt="">` : initial}</div>
+              <span>${escapeHtml(title)}</span>
+            </div>
+            <div class="info-card-arrow"><i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </a>
+    `;
+  }).join('');
+}
+
+/* ═══════ 27. RENDER KOLABORASI ═══════ */
+function renderKolaborasi(items) {
+  if (!items.length) return;
+
+  const sec = document.getElementById('kolabSection');
+  const grid = document.getElementById('kolabGrid');
+  sec.classList.add('active');
+  grid.innerHTML = items.map(k => `
+    <a href="${k.linkUrl || '#'}" class="kolab-logo" target="${k.linkUrl ? '_blank' : '_self'}" rel="noopener" title="${escapeHtml(k.name || '')}">
+      <img src="${k.logoUrl}" alt="${escapeHtml(k.name || 'Rakan')}" loading="lazy">
+    </a>`).join('');
+
+  const navKolab = document.getElementById('navKolab');
+  const navIcons = document.getElementById('navKolabIcons');
+  const topItems = items.slice(0, 4);
+  if (topItems.length) {
+    navKolab.style.display = 'flex';
+    navIcons.innerHTML = topItems.map(k => `
+      <a href="${k.linkUrl || '#'}" class="nav-kolab-icon" title="${escapeHtml(k.name || '')}" target="${k.linkUrl ? '_blank' : '_self'}" rel="noopener">
+        <img src="${k.logoUrl}" alt="${escapeHtml(k.name || '')}">
+      </a>`).join('');
+  }
+}
+
+/* ═══════ 28. ANNOUNCEMENTS + IKLAN ═══════ */
+async function loadAnnouncementsAndBanners(banners) {
+  let items = await getActiveAnnouncements();
+  if (!items.length) items = FALLBACK.announcements;
+
+  const textItems = items.filter(i => !i.mediaUrl || !i.mediaType);
+  const mediaItems = items.filter(i => i.mediaUrl && i.mediaType);
+  const bannerItems = (banners || []).filter(b => b.active !== false);
+
+  const allMedia = [
+    ...bannerItems.map(b => ({
+      mediaUrl: b.mediaUrl, mediaType: b.mediaType,
+      text: b.text, subtitle: b.subtitle,
+      badge: b.badge, linkUrl: b.linkUrl
+    })),
+    ...mediaItems
+  ];
+
+  renderAnnouncementBar(textItems);
+  renderIklanSlider(allMedia);
+}
+
+function renderAnnouncementBar(items) {
+  const bar = document.getElementById('announcementBar');
+  const marquee = document.getElementById('announcementMarquee');
+  if (!items.length) return;
+
+  const html = items.map(d => {
+    const badge = d.badge ? `<span class="badge">${escapeHtml(d.badge)}</span>` : '';
+    return `<span class="announce-item">
+      <i class="fas ${d.icon || 'fa-bullhorn'}"></i>
+      ${badge}<span>${escapeHtml(d.text || '')}</span>
+    </span>`;
+  }).join('<span class="announce-divider">✦</span>');
+
+  const sep = '<span class="announce-divider">✦</span>';
+  marquee.innerHTML = html + sep + html + sep;
+  marquee.style.animationDuration = Math.max(30, marquee.scrollWidth / 50) + 's';
+  bar.classList.add('active');
+}
+
+let slides = [], currentIdx = 0, timer = null, raf = null, progStart = 0;
+const DURATION = 6000;
+
+function renderIklanSlider(items) {
+  const wrap = document.getElementById('iklanWrap');
+  const ss = document.getElementById('iklanSlideshow');
+  const dots = document.getElementById('iklanDots');
+  if (!items.length) return;
+
+  wrap.classList.add('active');
+  slides = items;
+  ss.innerHTML = '';
+
+  items.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'iklan-slide' + (i === 0 ? ' active' : '');
+
+    let media;
+    if (s.mediaType === 'video') {
+      if (s.mediaUrl.includes('youtube.com') || s.mediaUrl.includes('youtu.be')) {
+        media = document.createElement('iframe');
+        const vidId = extractYoutubeId(s.mediaUrl);
+        media.src = `https://www.youtube.com/embed/${vidId}?autoplay=1&mute=1&loop=1&playlist=${vidId}`;
+        media.allow = 'autoplay; encrypted-media';
+        media.allowFullscreen = true;
+      } else {
+        media = document.createElement('video');
+        Object.assign(media, { src: s.mediaUrl, muted: true, loop: true, playsInline: true, preload: 'metadata' });
+        if (i === 0) media.autoplay = true;
+        media.addEventListener('loadedmetadata', () => i === 0 && adjustSliderHeight(media.videoWidth, media.videoHeight));
+      }
+    } else {
+      media = document.createElement('img');
+      media.src = s.mediaUrl;
+      media.alt = s.text || '';
+      media.loading = i === 0 ? 'eager' : 'lazy';
+      media.addEventListener('load', () => i === 0 && adjustSliderHeight(media.naturalWidth, media.naturalHeight));
+    }
+    el.appendChild(media);
+
+    if (s.text || s.subtitle || s.badge || s.linkUrl) {
+      const cap = document.createElement('div');
+      cap.className = 'iklan-caption';
+      cap.innerHTML = `
+        <div class="iklan-caption-inner">
+          ${s.badge ? `<div class="iklan-caption-tag">${escapeHtml(s.badge)}</div>` : ''}
+          ${s.text ? `<h3 class="iklan-caption-title">${escapeHtml(s.text)}</h3>` : ''}
+          ${s.subtitle ? `<p class="iklan-caption-sub">${escapeHtml(s.subtitle)}</p>` : ''}
+          ${s.linkUrl ? `<a href="${s.linkUrl}" target="_blank" rel="noopener" class="iklan-caption-cta">Ketahui Lanjut <i class="fas fa-arrow-right"></i></a>` : ''}
+        </div>`;
+      el.appendChild(cap);
+    }
+    ss.appendChild(el);
+  });
+
+  document.getElementById('iklanCounterText').textContent = `1 / ${items.length}`;
+
+  dots.innerHTML = '';
+  if (items.length > 1) {
+    items.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'iklan-dot' + (i === 0 ? ' active' : '');
+      d.addEventListener('click', () => { goSlide(i); restartTimer(); });
+      dots.appendChild(d);
+    });
+    dots.style.display = 'flex';
+  } else {
+    dots.style.display = 'none';
+  }
+
+  const showNav = items.length > 1;
+  document.getElementById('iklanPrev').style.display = showNav ? '' : 'none';
+  document.getElementById('iklanNext').style.display = showNav ? '' : 'none';
+
+  currentIdx = 0;
+  if (showNav) startTimer();
+}
+
+function extractYoutubeId(url) {
+  const m = url.match(/(?:youtu\.be\/|v=|\/embed\/)([^&\n?#]+)/);
+  return m ? m[1] : '';
+}
+
+function adjustSliderHeight(nw, nh) {
+  const ss = document.getElementById('iklanSlideshow');
+  if (!ss || !nw || !nh) return;
+  const ratio = nh / nw;
+  const cw = ss.offsetWidth || window.innerWidth - 60;
+  let h = cw * ratio;
+  const maxH = window.innerWidth <= 900 ? 380 : 460;
+  const minH = window.innerWidth <= 900 ? 200 : 240;
+  ss.style.height = Math.max(minH, Math.min(maxH, h)) + 'px';
+}
+
+function goSlide(i) {
+  const els = document.querySelectorAll('.iklan-slide');
+  const dots = document.querySelectorAll('.iklan-dot');
+  if (!els.length) return;
+  if (i < 0) i = els.length - 1;
+  if (i >= els.length) i = 0;
+
+  els.forEach((el, x) => {
+    el.classList.toggle('active', x === i);
+    const v = el.querySelector('video');
+    if (v) { x === i ? v.play().catch(() => {}) : (v.pause(), v.currentTime = 0); }
+  });
+  dots.forEach((d, x) => d.classList.toggle('active', x === i));
+  document.getElementById('iklanCounterText').textContent = `${i + 1} / ${els.length}`;
+  currentIdx = i;
+  resetProgress();
+}
+
+const nextSlide = () => goSlide(currentIdx + 1);
+const prevSlide = () => goSlide(currentIdx - 1);
+
+function startTimer() {
+  stopTimer();
+  timer = setInterval(nextSlide, DURATION);
+  resetProgress();
+}
+function stopTimer() {
+  if (timer) clearInterval(timer);
+  if (raf) cancelAnimationFrame(raf);
+  timer = null; raf = null;
+}
+function restartTimer() { if (slides.length > 1) startTimer(); }
+
+function resetProgress() {
+  const p = document.getElementById('iklanProgress');
+  if (!p) return;
+  if (raf) cancelAnimationFrame(raf);
+  progStart = performance.now();
+  p.style.width = '0%';
+  (function tick(now) {
+    const e = now - progStart;
+    const pct = Math.min((e / DURATION) * 100, 100);
+    p.style.width = pct + '%';
+    if (pct < 100) raf = requestAnimationFrame(tick);
+  })(progStart);
+}
+
+document.getElementById('iklanPrev')?.addEventListener('click', () => { prevSlide(); restartTimer(); });
+document.getElementById('iklanNext')?.addEventListener('click', () => { nextSlide(); restartTimer(); });
+document.getElementById('iklanBox')?.addEventListener('mouseenter', stopTimer);
+document.getElementById('iklanBox')?.addEventListener('mouseleave', () => slides.length > 1 && startTimer());
+
+window.addEventListener('resize', () => {
+  const first = document.querySelector('.iklan-slide.active');
+  if (!first) return;
+  const m = first.querySelector('img, video');
+  if (!m) return;
+  if (m.tagName === 'IMG') adjustSliderHeight(m.naturalWidth, m.naturalHeight);
+  else if (m.tagName === 'VIDEO') adjustSliderHeight(m.videoWidth, m.videoHeight);
+});
+
+/* ═══════ 29. UTILS ═══════ */
+function escapeHtml(str) {
+  if (!str) return '';
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+console.log("✅ All-in-one index.html ready — Firebase + Cloudinary + UI");
+
+</script>
+
+</body>
+</html>
