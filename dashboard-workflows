@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<title>Workflow Automation · Dashboard · e-MindCare</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 18c-6.6 0-12 5-12 11.2 0 3.8 2 7.2 5 9.2v5.6c0 1.2 1 2.2 2.2 2.2h9.6c1.2 0 2.2-1 2.2-2.2v-5.6c3-2 5-5.4 5-9.2C44 23 38.6 18 32 18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{--teal:#0F766E;--teal-light:#14B8A6;--indigo:#4F46E5;--indigo-light:#6366F1;--cyan:#06B6D4;--purple:#8B5CF6;--pink:#EC4899;--emerald:#10B981;--amber:#F59E0B;--rose:#EF4444;--bg:#F4F7FB;--card:#FFF;--card-2:#F8FAFC;--sb:#0F172A;--ink:#0F172A;--soft:#64748B;--light:#94A3B8;--line:rgba(15,23,42,.08);--shadow:0 12px 34px rgba(15,23,42,.06);--sw:274px}
+html[data-theme="dark"]{--bg:#0B1120;--card:#131E33;--card-2:#182640;--sb:#080E1B;--ink:#F1F5F9;--soft:#94A3B8;--light:#64748B;--line:rgba(241,245,249,.1);--shadow:0 18px 46px rgba(0,0,0,.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.55;overflow-x:hidden;transition:background .3s,color .3s}
+.mono{font-family:'JetBrains Mono',monospace}
+.app{display:flex;min-height:100vh}
+.sidebar{width:var(--sw);flex-shrink:0;background:var(--sb);color:#E2E8F0;display:flex;flex-direction:column;height:100vh;position:fixed;left:0;top:0;z-index:80;border-right:1px solid rgba(255,255,255,.06);transition:transform .3s}
+.sb-brand{padding:1rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:.75rem}
+.sb-logo{width:40px;height:40px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--teal-light),var(--indigo));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;overflow:hidden}
+.sb-logo img{width:100%;height:100%;object-fit:cover}
+.sb-brand-text strong{display:block;font-family:'Fraunces',serif;font-size:1rem;font-weight:900;color:#fff;line-height:1.1}
+.sb-brand-text span{font-size:.63rem;color:#5EEAD4;font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.sb-search-box{padding:.6rem .75rem .25rem}
+.sb-search-box input{width:100%;padding:.46rem .72rem;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-size:.75rem;outline:none;font-family:inherit}
+.sb-search-box input:focus{border-color:var(--teal-light)}
+.sb-nav{flex:1;overflow-y:auto;padding:.35rem .65rem 1.4rem}
+.sb-nav::-webkit-scrollbar{width:5px}
+.sb-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:10px}
+.sb-group{font-size:.61rem;font-weight:800;color:#64748B;letter-spacing:1.2px;text-transform:uppercase;padding:.8rem .6rem .28rem}
+.sb-item{width:100%;text-decoration:none;color:#94A3B8;padding:.46rem .68rem;border-radius:10px;font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:.58rem;transition:.2s;margin-bottom:2px}
+.sb-item i{width:16px;text-align:center;font-size:.8rem}
+.sb-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.sb-item.active{background:linear-gradient(120deg,rgba(20,184,166,.24),rgba(99,102,241,.22));color:#5EEAD4;font-weight:700;box-shadow:inset 3px 0 0 var(--teal-light)}
+.sb-footer{padding:.75rem .9rem;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:.6rem}
+.sb-profile-link{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0;text-decoration:none}
+.sb-avatar{width:34px;height:34px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,var(--teal-light),var(--indigo));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sb-avatar img{width:100%;height:100%;object-fit:cover}
+.sb-profile-meta{flex:1;min-width:0}
+.sb-profile-meta strong{display:block;font-size:.76rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-profile-meta span{font-size:.64rem;color:#5EEAD4;font-weight:600}
+.sb-logout{width:31px;height:31px;border-radius:9px;border:1px solid rgba(239,68,68,.3);background:rgba(239,68,68,.12);color:#FCA5A5;cursor:pointer}
+.sb-logout:hover{background:var(--rose);color:#fff}
+.main{flex:1;margin-left:var(--sw);min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(244,247,251,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--line);padding:.75rem 1.35rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+html[data-theme="dark"] .topbar{background:rgba(11,17,32,.88)}
+.tb-left{display:flex;align-items:center;gap:.75rem}
+.tb-toggle{display:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tb-title h1{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:900;line-height:1.15}
+.tb-title p{font-size:.72rem;color:var(--soft)}
+.tb-right{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.tb-chip{display:inline-flex;align-items:center;gap:.38rem;padding:.35rem .7rem;border-radius:50px;background:var(--card);border:1px solid var(--line);font-size:.71rem;font-weight:600;color:var(--soft)}
+.tb-chip.clock{font-family:'JetBrains Mono',monospace;color:var(--teal);font-weight:700}
+.tb-icon-btn{width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:.2s}
+.tb-icon-btn:hover{border-color:var(--teal);color:var(--teal)}
+.content{padding:1.3rem;max-width:1240px;width:100%;margin:0 auto}
+.hero-banner{border-radius:20px;background:linear-gradient(135deg,#0F766E 0%,#1E3A8A 55%,#4F46E5 100%);color:#fff;padding:1.35rem 1.6rem;margin-bottom:1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-banner::after{content:"";position:absolute;right:-35px;top:-35px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.15),transparent 70%);pointer-events:none}
+.hero-banner h2{font-family:'Fraunces',serif;font-size:1.32rem;font-weight:900;margin-bottom:.2rem}
+.hero-banner p{font-size:.79rem;color:rgba(255,255,255,.86);max-width:610px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.2rem}
+.kpi-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.85rem}
+.kpi-ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1rem;color:#fff;flex-shrink:0}
+.kpi-meta strong{display:block;font-family:'Fraunces',serif;font-size:1.35rem;font-weight:900;line-height:1.1}
+.kpi-meta span{font-size:.72rem;color:var(--soft);font-weight:600}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.1rem}
+.filter-pills{display:flex;gap:.4rem;flex-wrap:wrap}
+.pill{padding:.46rem .88rem;border-radius:50px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:.75rem;font-weight:700;cursor:pointer;transition:.2s}
+.pill:hover{border-color:var(--teal);color:var(--teal)}
+.pill.active{background:linear-gradient(120deg,var(--teal),var(--indigo));color:#fff;border-color:transparent}
+.search-input{padding:.5rem .85rem;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.78rem;min-width:230px;outline:none}
+.search-input:focus{border-color:var(--teal)}
+.layout-main{display:grid;grid-template-columns:1.5fr .85fr;gap:1.2rem;align-items:start}
+.wf-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.25rem;box-shadow:var(--shadow);margin-bottom:.95rem;position:relative;overflow:hidden;transition:.2s}
+.wf-card:hover{transform:translateY(-2px)}
+.wf-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--emerald)}
+.wf-card.paused::before{background:var(--light)}
+.wf-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;margin-bottom:.75rem}
+.wf-title-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.wf-title-row h3{font-family:'Fraunces',serif;font-size:1rem;font-weight:900}
+.badge{padding:.18rem .58rem;border-radius:50px;font-size:.63rem;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.badge-active{background:rgba(16,185,129,.14);color:var(--emerald)}
+.badge-paused{background:rgba(148,163,184,.18);color:var(--soft)}
+.badge-cat{background:rgba(79,70,229,.12);color:var(--indigo-light)}
+.wf-desc{font-size:.77rem;color:var(--soft);margin-top:.2rem}
+.wf-flow{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding:.7rem .85rem;border-radius:12px;background:var(--card-2);border:1px solid var(--line);margin-bottom:.8rem;font-size:.74rem}
+.flow-node{display:inline-flex;align-items:center;gap:.38rem;padding:.28rem .62rem;border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.flow-node.trig i{color:var(--amber)}.flow-node.cond i{color:var(--cyan)}.flow-node.act i{color:var(--teal)}
+.flow-arrow{color:var(--light);font-size:.7rem}
+.wf-bottom{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;font-size:.72rem;color:var(--soft)}
+.wf-actions{display:flex;gap:.38rem;flex-wrap:wrap}
+.toggle-switch{position:relative;width:40px;height:22px;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-track{position:absolute;inset:0;border-radius:30px;background:var(--light);cursor:pointer;transition:.25s}
+.toggle-track::before{content:"";position:absolute;width:16px;height:16px;left:3px;bottom:3px;border-radius:50%;background:#fff;transition:.25s}
+.toggle-switch input:checked+.toggle-track{background:var(--emerald)}
+.toggle-switch input:checked+.toggle-track::before{transform:translateX(18px)}
+.side-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.2rem;box-shadow:var(--shadow);margin-bottom:1.1rem}
+.panel-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:.7rem;margin-bottom:.85rem;border-bottom:1px solid var(--line)}
+.panel-head h3{font-family:'Fraunces',serif;font-size:.98rem;font-weight:900;display:flex;align-items:center;gap:.45rem}
+.tpl-item{padding:.75rem .85rem;border-radius:12px;background:var(--card-2);border:1px solid var(--line);margin-bottom:.55rem;display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.tpl-item strong{display:block;font-size:.79rem}.tpl-item span{font-size:.69rem;color:var(--soft)}
+.log-item{padding:.65rem .78rem;border-radius:11px;background:var(--card-2);border-left:3px solid var(--emerald);margin-bottom:.5rem;font-size:.74rem}
+.log-item strong{display:block;font-size:.76rem}.log-item span{color:var(--soft);font-size:.68rem}
+.btn{padding:.56rem .98rem;border-radius:11px;border:none;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.38rem;transition:.2s;text-decoration:none}
+.btn-xs{padding:.34rem .62rem;font-size:.7rem;border-radius:8px}
+.btn-primary{background:linear-gradient(120deg,var(--teal),var(--indigo));color:#fff}
+.btn-white{background:#fff;color:#0F172A}
+.btn-secondary{background:var(--card-2);color:var(--ink);border:1px solid var(--line)}
+.btn-secondary:hover{border-color:var(--teal);color:var(--teal)}
+.btn-danger-soft{background:rgba(239,68,68,.12);color:var(--rose);border:1px solid rgba(239,68,68,.24)}
+.btn-danger-soft:hover{background:var(--rose);color:#fff}
+.modal{position:fixed;inset:0;z-index:9998;background:rgba(15,23,42,.65);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1.1rem}
+.modal.active{display:flex}
+.modal-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.45rem;width:100%;max-width:560px;box-shadow:var(--shadow);max-height:90vh;overflow-y:auto}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:.75rem;margin-bottom:1rem;border-bottom:1px solid var(--line)}
+.modal-head h3{font-family:'Fraunces',serif;font-size:1.08rem;font-weight:900}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.form-group.full{grid-column:1/-1}
+.form-label{display:block;font-size:.67rem;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.7px;margin-bottom:.28rem}
+.input-field,.select-field,.textarea-field{width:100%;padding:.62rem .8rem;background:var(--card-2);border:1.5px solid var(--line);border-radius:10px;color:var(--ink);font-family:inherit;font-size:.82rem;outline:none}
+.input-field:focus,.select-field:focus,.textarea-field:focus{border-color:var(--teal)}
+.textarea-field{min-height:74px;resize:vertical}
+.modal-actions{display:flex;justify-content:flex-end;gap:.55rem;margin-top:1.1rem}
+.toast-container{position:fixed;top:1rem;right:1rem;z-index:9999;display:flex;flex-direction:column;gap:.5rem}
+.toast{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--emerald);border-radius:12px;padding:.78rem .95rem;min-width:250px;max-width:360px;box-shadow:var(--shadow);font-size:.79rem;display:flex;gap:.6rem}
+.toast.error{border-left-color:var(--rose)}.toast.info{border-left-color:var(--cyan)}
+.sb-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:75}.sb-backdrop.active{display:block}
+.empty-box{background:var(--card);border:1px dashed var(--line);border-radius:18px;padding:2.2rem 1.2rem;text-align:center;color:var(--soft)}
+@media(max-width:1060px){.layout-main{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:980px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.tb-toggle{display:inline-flex;align-items:center;justify-content:center}}
+@media(max-width:600px){.kpi-grid,.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="sb-backdrop" id="sbBackdrop" onclick="toggleSidebar(false)"></div>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo" id="sbLogo"><i class="fas fa-brain"></i></div>
+      <div class="sb-brand-text"><strong id="sbBrandName">e-MindCare</strong><span>Counsellor Workspace</span></div>
+    </div>
+    <div class="sb-search-box"><input type="text" id="sbFilter" placeholder="Cari halaman / modul..."></div>
+    <nav class="sb-nav" id="sbNav"></nav>
+    <div class="sb-footer">
+      <a href="dashboard-profile.html" class="sb-profile-link">
+        <div class="sb-avatar" id="sbAvatar">K</div>
+        <div class="sb-profile-meta"><strong id="sbProfileName">Kaunselor UBK</strong><span>● Kaunselor Berdaftar</span></div>
+      </a>
+      <button class="sb-logout" onclick="logout()" title="Log Keluar"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="tb-toggle" onclick="toggleSidebar(true)" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        <div class="tb-title"><h1>Workflow Automation</h1><p>Automasi notifikasi, peringatan sesi, pendaftaran program &amp; tugasan UBK</p></div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-chip clock"><i class="fas fa-clock"></i> <span id="liveClock">--:--:--</span></div>
+        <div class="tb-chip"><i class="fas fa-calendar"></i> <span id="liveDate">—</span></div>
+        <div class="tb-chip"><i class="fas fa-moon" style="color:var(--emerald);"></i> <span id="liveHijri">—</span></div>
+        <button class="tb-icon-btn" id="themeToggle" title="Tukar Tema"><i class="fas fa-moon"></i></button>
+        <a href="dashboard-kaunselor.html" class="tb-icon-btn" title="Overview"><i class="fas fa-arrow-left"></i></a>
+        <a href="index.html" class="tb-icon-btn" title="Portal Awam"><i class="fas fa-external-link-alt"></i></a>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="hero-banner">
+        <div>
+          <h2>Enjin Automasi Kerja Kaunselor UBK</h2>
+          <p>Tetapkan <strong>Trigger</strong>, <strong>Syarat</strong> dan <strong>Tindakan</strong> automatik supaya peringatan temujanji, kes berisiko, pendaftaran program dan tugasan berjalan lancar tanpa kerja berulang.</p>
+        </div>
+        <button type="button" class="btn btn-white" onclick="openWorkflowModal()"><i class="fas fa-plus"></i> Cipta Workflow Baharu</button>
+      </section>
+
+      <section class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-ico" style="background:linear-gradient(135deg,#0F766E,#14B8A6);"><i class="fas fa-bolt"></i></div><div class="kpi-meta"><strong id="kpiTotal">0</strong><span>Jumlah Workflow</span></div></div>
+        <div class="kpi-card"><div class="kpi-ico" style="background:linear-gradient(135deg,#10B981,#059669);"><i class="fas fa-play-circle"></i></div><div class="kpi-meta"><strong id="kpiActive">0</strong><span>Workflow Aktif</span></div></div>
+        <div class="kpi-card"><div class="kpi-ico" style="background:linear-gradient(135deg,#4F46E5,#6366F1);"><i class="fas fa-check-double"></i></div><div class="kpi-meta"><strong id="kpiRuns">0</strong><span>Jumlah Pelaksanaan</span></div></div>
+        <div class="kpi-card"><div class="kpi-ico" style="background:linear-gradient(135deg,#F59E0B,#EF4444);"><i class="fas fa-clock"></i></div><div class="kpi-meta"><strong id="kpiSaved">0 min</strong><span>Anggaran Masa Dijimat</span></div></div>
+      </section>
+
+      <div class="toolbar">
+        <div class="filter-pills" id="filterPills">
+          <button type="button" class="pill active" data-cat="all">Semua</button>
+          <button type="button" class="pill" data-cat="notifikasi">Automasi Notifikasi</button>
+          <button type="button" class="pill" data-cat="peringatan">Automasi Peringatan</button>
+          <button type="button" class="pill" data-cat="pendaftaran">Automasi Pendaftaran</button>
+          <button type="button" class="pill" data-cat="tugasan">Automasi Tugasan</button>
+        </div>
+        <input type="text" id="wfSearch" class="search-input" placeholder="Cari nama workflow atau trigger...">
+      </div>
+
+      <div class="layout-main">
+        <div id="workflowList"></div>
+
+        <div>
+          <div class="side-panel">
+            <div class="panel-head"><h3><i class="fas fa-magic" style="color:var(--indigo);"></i> Templat Pantas UBK</h3></div>
+            <div id="templateList"></div>
+          </div>
+
+          <div class="side-panel">
+            <div class="panel-head">
+              <h3><i class="fas fa-history" style="color:var(--teal);"></i> Sejarah Pelaksanaan</h3>
+              <button type="button" class="btn btn-secondary btn-xs" id="clearLogsBtn">Kosongkan</button>
+            </div>
+            <div id="executionLogs"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL CIPTA / EDIT WORKFLOW -->
+<div class="modal" id="wfModal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="wfModalTitle">Cipta Workflow Baharu</h3>
+      <button type="button" class="btn btn-secondary btn-xs" onclick="closeWfModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <form id="wfForm">
+      <input type="hidden" id="wfId">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label" for="wfName">Nama Workflow *</label>
+          <input type="text" id="wfName" class="input-field" placeholder="Cth: Peringatan Sesi Kaunseling 24 Jam Sebelum" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="wfCategory">Kategori Automasi</label>
+          <select id="wfCategory" class="select-field">
+            <option value="notifikasi">Automasi Notifikasi</option>
+            <option value="peringatan">Automasi Peringatan</option>
+            <option value="pendaftaran">Automasi Pendaftaran</option>
+            <option value="tugasan">Automasi Tugasan</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="wfStatus">Status Permulaan</label>
+          <select id="wfStatus" class="select-field">
+            <option value="active">Aktif Serta-Merta</option>
+            <option value="paused">Dijeda (Draft)</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="wfTrigger">1. Tetapkan Trigger (Pencetus) *</label>
+          <select id="wfTrigger" class="select-field">
+            <option value="appointment_new">Permohonan Temujanji Baharu Diterima</option>
+            <option value="appointment_24h">24 Jam Sebelum Jadual Sesi Bermula</option>
+            <option value="mood_high_risk">Saringan Mood Check-In Berisiko Tinggi</option>
+            <option value="program_register">Pendaftaran Peserta Program Baharu</option>
+            <option value="followup_due">Tarikh Tindakan Susulan Tiba</option>
+            <option value="case_inactive_7d">Kes Aktif Tiada Kemaskini Melebihi 7 Hari</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="wfCondition">2. Tetapkan Syarat (Condition)</label>
+          <select id="wfCondition" class="select-field">
+            <option value="all_records">Semua Rekod (Tiada Penapis Khas)</option>
+            <option value="priority_high">Hanya Tahap Keutamaan Tinggi / Krisis</option>
+            <option value="form_4_5">Hanya Pelajar Tingkatan 4 &amp; 5 (SPM)</option>
+            <option value="slot_available">Jika Kapasiti / Slot Masih Tersedia</option>
+            <option value="office_hours">Hanya Dalam Waktu Pejabat (8:00 PG – 5:00 PTG)</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="wfAction">3. Tetapkan Tindakan (Action) *</label>
+          <select id="wfAction" class="select-field">
+            <option value="send_notif_app">Hantar Notifikasi E-mel &amp; Dashboard Kaunselor</option>
+            <option value="send_whatsapp_reminder">Hantar Peringatan Automatik WhatsApp / E-mel Pelajar</option>
+            <option value="auto_approve_register">Sahkan Pendaftaran &amp; Jana Pas QR Peserta</option>
+            <option value="create_task_ubk">Cipta Tugasan Susulan dalam My Tasks &amp; Reminders</option>
+            <option value="escalate_crisis">Tandakan Kes Kritikal &amp; Maklumkan Ketua UBK</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="wfDesc">Catatan / Mesej Templat Tindakan</label>
+          <textarea id="wfDesc" class="textarea-field" placeholder="Keterangan ringkas atau templat mesej yang dihantar apabila workflow dilaksanakan..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" onclick="closeWfModal()">Batal</button>
+        <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Simpan Workflow</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, updateDoc, deleteDoc, query, where, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyAfXO8zWkBvBQUxTx4tNnuTx0lX7D_dgyE",authDomain:"emindcareversion2.firebaseapp.com",projectId:"emindcareversion2",storageBucket:"emindcareversion2.firebasestorage.app",messagingSenderId:"918688001032",appId:"1:918688001032:web:31f7a12c02127d13edf5bd",measurementId:"G-ZCDQ8Z705C"};
+const SESSION_KEY='emindcare_session';
+const app=initializeApp(firebaseConfig),analytics=typeof window!=="undefined"?getAnalytics(app):null,db=getFirestore(app);
+
+const NAV=[
+  ['01 · MAIN',['dashboard-kaunselor.html','fa-home','Dashboard'],['dashboard-notifications.html','fa-bell','Notifications Centre'],['dashboard-tasks.html','fa-tasks','My Tasks & Reminders']],
+  ['02 · STUDENT MANAGEMENT',['dashboard-users.html','fa-user-graduate','Student Management'],['dashboard-student-profile.html','fa-id-badge','Student Profile'],['dashboard-parents.html','fa-user-friends','Parent & Guardian']],
+  ['03 · COUNSELLING',['dashboard-cases.html','fa-folder-open','Counselling Case Mgmt'],['dashboard-appointments.html','fa-calendar-check','Appointment Mgmt'],['dashboard-sessions.html','fa-notes-medical','Session Records'],['dashboard-followups.html','fa-redo','Follow-Up Management'],['dashboard-calendar.html','fa-calendar-alt','Counselling Calendar'],['dashboard-rooms.html','fa-door-open','Room Management']],
+  ['04 · STUDENT WELLNESS',['dashboard-wellness.html','fa-heart','Student Wellness'],['dashboard-mood.html','fa-smile','Mood Check-In'],['dashboard-inventories.html','fa-clipboard-check','Psychometric & Ujian'],['dashboard-mindfulness.html','fa-spa','Mindfulness & Self-Help']],
+  ['05 · CAREERPATH',['dashboard-careerpath.html','fa-chart-area','CareerPath Dashboard'],['dashboard-careers.html','fa-briefcase','Career Information'],['dashboard-education.html','fa-university','Education Pathways'],['dashboard-career-interest.html','fa-compass','Career Interest']],
+  ['06 · TEROKA',['dashboard-teroka.html','fa-globe','Teroka Dashboard'],['dashboard-teroka-content.html','fa-newspaper','Content Management'],['dashboard-teroka-chatbot.html','fa-comments','AI Chatbox Management'],['dashboard-teroka-direction.html','fa-signs-post','Direction Discovery']],
+  ['07 · PROGRAM & EVENTS',['dashboard-programs.html','fa-calendar-plus','Program Management'],['dashboard-participants.html','fa-users','Participant Management'],['dashboard-attendance.html','fa-qrcode','Attendance (QR)'],['dashboard-certificates.html','fa-certificate','Certificate Management'],['dashboard-program-feedback.html','fa-star','Program Feedback']],
+  ['08 · WEBSITE MANAGEMENT',['dashboard-sunting-laman.html','fa-desktop','Website Dashboard'],['dashboard-pages.html','fa-file-alt','Page Management'],['dashboard-page-builder.html','fa-layer-group','Visual Page Builder'],['dashboard-components.html','fa-puzzle-piece','Component Library'],['dashboard-navigation.html','fa-bars','Navigation Manager'],['dashboard-header-footer.html','fa-window-maximize','Header & Footer'],['dashboard-theme.html','fa-palette','Theme & Appearance'],['dashboard-iklan.html?tab=banners','fa-ad','Banner & Advertisement'],['dashboard-popups.html','fa-window-restore','Popup & Announcement'],['dashboard-seo.html','fa-search','SEO Management'],['dashboard-version-history.html','fa-history','Version History']],
+  ['09 · RESOURCE CENTRE',['dashboard-resources.html','fa-book-open','Resource Centre'],['dashboard-articles.html','fa-pen-nib','Article Management'],['dashboard-galeri.html','fa-images','Gallery & Media']],
+  ['10 · FORM & SURVEY',['dashboard-form-builder.html','fa-wpforms','Form Builder'],['dashboard-surveys.html','fa-poll','Survey Management'],['dashboard-responses.html','fa-inbox','Response Management']],
+  ['11 · COMMUNICATION',['dashboard-iklan.html?tab=announcements','fa-bullhorn','Announcement Manager'],['dashboard-comm-notifications.html','fa-paper-plane','Notification Manager'],['dashboard-contact.html','fa-envelope-open-text','Communication History']],
+  ['12 · COLLABORATION',['dashboard-iklan.html?tab=collabs','fa-handshake','External Collaboration'],['dashboard-collab-activities.html','fa-project-diagram','Collaboration Activities']],
+  ['13 · AI WORKSPACE',['dashboard-ai.html','fa-robot','AI Assistant'],['dashboard-ai-report.html','fa-file-medical-alt','AI Report Assistant'],['dashboard-ai-content.html','fa-magic','AI Content Generator'],['dashboard-ai-page.html','fa-wand-magic-sparkles','AI Page Builder'],['dashboard-ai-form.html','fa-list-check','AI Form Assistant'],['dashboard-ai-knowledge.html','fa-brain','AI Knowledge Assistant']],
+  ['14 · REPORTS & ANALYTICS',['dashboard-analytics.html?tab=counselling','fa-chart-pie','Counselling Reports'],['dashboard-analytics.html?tab=students','fa-user-chart','Student Reports'],['dashboard-analytics.html?tab=programs','fa-chart-bar','Program Reports'],['dashboard-analytics.html?tab=website','fa-chart-line','Website Reports'],['dashboard-export.html','fa-file-export','Export & Document']],
+  ['15 · PERSONAL WORKSPACE',['dashboard-profile.html','fa-user-tie','Counsellor Profile'],['dashboard-settings.html','fa-cog','Personal Settings'],['dashboard-workflows.html','fa-bolt','Workflow Automation'],['dashboard-approvals.html','fa-check-circle','Approval Management'],['dashboard-staff-collab.html','fa-users-cog','Staff Collaboration'],['dashboard-diaries.html','fa-book','Knowledge & Notebook']]
+];
+
+const LABELS={
+  trigger:{appointment_new:'Permohonan Temujanji Baharu',appointment_24h:'24 Jam Sebelum Sesi',mood_high_risk:'Mood Check-In Berisiko',program_register:'Pendaftaran Peserta Program',followup_due:'Tarikh Susulan Tiba',case_inactive_7d:'Kes Tidak Aktif > 7 Hari'},
+  condition:{all_records:'Semua Rekod',priority_high:'Keutamaan Tinggi / Krisis',form_4_5:'Tingkatan 4 & 5',slot_available:'Slot Masih Tersedia',office_hours:'Waktu Pejabat Sahaja'},
+  action:{send_notif_app:'Notifikasi E-mel & Dashboard',send_whatsapp_reminder:'Peringatan WhatsApp / E-mel',auto_approve_register:'Sahkan & Jana QR Peserta',create_task_ubk:'Cipta Tugasan Susulan UBK',escalate_crisis:'Eskalasi Kes Kritikal'},
+  category:{notifikasi:'Notifikasi',peringatan:'Peringatan',pendaftaran:'Pendaftaran',tugasan:'Tugasan'}
+};
+
+const TEMPLATES=[
+  {name:'Makluman Temujanji Baharu',category:'notifikasi',trigger:'appointment_new',condition:'all_records',action:'send_notif_app',desc:'Hantar notifikasi segera kepada kaunselor setiap kali pelajar menempah slot kaunseling.'},
+  {name:'Peringatan Sesi 24 Jam Awal',category:'peringatan',trigger:'appointment_24h',condition:'office_hours',action:'send_whatsapp_reminder',desc:'Peringatan automatik kepada pelajar sehari sebelum sesi berlangsung.'},
+  {name:'Pengesahan Automatik Peserta & QR',category:'pendaftaran',trigger:'program_register',condition:'slot_available',action:'auto_approve_register',desc:'Sahkan pendaftaran program secara automatik selagi kuota peserta belum penuh.'},
+  {name:'Tugasan Susulan Mood Berisiko',category:'tugasan',trigger:'mood_high_risk',condition:'priority_high',action:'create_task_ubk',desc:'Bina tugasan tindakan susulan segera apabila saringan emosi pelajar berada pada tahap merah.'}
+];
+
+const $=id=>document.getElementById(id);
+let currentUser=null,workflows=[],logs=[],activeFilter='all';
+
+function renderSidebarNav(){
+  $('sbNav').innerHTML=NAV.map(([g,...items])=>`<div class="sb-group">${g}</div>`+items.map(([h,i,t])=>`<a href="${h}" class="sb-item${h==='dashboard-workflows.html'?' active':''}"><i class="fas ${i}"></i>${t}</a>`).join('')).join('');
+}
+
+function authGuard(){
+  const raw=localStorage.getItem(SESSION_KEY)||sessionStorage.getItem(SESSION_KEY);
+  if(!raw){location.href='login.html';return false;}
+  try{
+    const s=JSON.parse(raw);
+    if(s.role!=='kaunselor'){location.href=({guru:'dashboard-guru.html',murid:'dashboard-murid.html'})[s.role]||'login.html';return false;}
+    currentUser=s;return true;
+  }catch{localStorage.removeItem(SESSION_KEY);location.href='login.html';return false;}
+}
+
+function initWidgets(){
+  if(localStorage.getItem('emc_theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');$('themeToggle').innerHTML='<i class="fas fa-sun"></i>';}
+  $('themeToggle').addEventListener('click',()=>{
+    const next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);localStorage.setItem('emc_theme',next);
+    $('themeToggle').innerHTML=next==='dark'?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';
+  });
+  const tick=()=>{
+    const now=new Date(),tz='Asia/Kuala_Lumpur';
+    $('liveClock').textContent=now.toLocaleTimeString('ms-MY',{timeZone:tz,hour12:true});
+    $('liveDate').textContent=now.toLocaleDateString('ms-MY',{timeZone:tz,weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    try{$('liveHijri').textContent=new Intl.DateTimeFormat('en-TN-u-ca-islamic',{timeZone:tz,day:'numeric',month:'short',year:'numeric'}).format(now)+'H';}catch{}
+  };
+  tick();setInterval(tick,1000);
+  $('sbFilter').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#sbNav .sb-item').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'flex':'none');});
+  document.querySelectorAll('#filterPills .pill').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('#filterPills .pill').forEach(x=>x.classList.remove('active'));p.classList.add('active');activeFilter=p.dataset.cat;renderWorkflows();
+  }));
+  $('wfSearch').addEventListener('input',renderWorkflows);
+  $('wfForm').addEventListener('submit',saveWorkflow);
+  $('clearLogsBtn').addEventListener('click',()=>{logs=[];localStorage.removeItem('emc_wf_logs');renderLogs();showToast('Info','Sejarah pelaksanaan tempatan dikosongkan.','info');});
+}
+
+function toggleSidebar(open){$('sidebar').classList.toggle('open',open);$('sbBackdrop').classList.toggle('active',open);}
+
+async function loadData(){
+  $('sbProfileName').textContent=currentUser.fullName||'Kaunselor UBK';
+  $('sbAvatar').textContent=(currentUser.fullName||'K').charAt(0).toUpperCase();
+  try{
+    const q=query(collection(db,'workflows'),where('counsellorId','==',currentUser.uid));
+    const snap=await getDocs(q);
+    workflows=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(workflows.length===0){
+      // Seed 2 starter workflows automatically for first-time experience
+      for(const tpl of TEMPLATES.slice(0,2)){
+        const docRef=await addDoc(collection(db,'workflows'),{...tpl,counsellorId:currentUser.uid,status:'active',runCount:0,lastRun:null,createdAt:serverTimestamp()});
+        workflows.push({id:docRef.id,...tpl,status:'active',runCount:0,lastRun:null});
+      }
+    }
+  }catch(err){
+    workflows=JSON.parse(localStorage.getItem('emc_workflows')||'[]');
+  }
+  logs=JSON.parse(localStorage.getItem('emc_wf_logs')||'[]');
+  renderTemplates();renderWorkflows();renderLogs();
+}
+
+function updateKPIs(){
+  const active=workflows.filter(w=>w.status==='active').length;
+  const runs=workflows.reduce((acc,w)=>acc+(Number(w.runCount)||0),0);
+  $('kpiTotal').textContent=workflows.length;
+  $('kpiActive').textContent=active;
+  $('kpiRuns').textContent=runs;
+  $('kpiSaved').textContent=`${runs*4} min`;
+}
+
+function renderWorkflows(){
+  updateKPIs();
+  const q=$('wfSearch').value.toLowerCase().trim();
+  const list=workflows.filter(w=>{
+    const matchCat=activeFilter==='all'||w.category===activeFilter;
+    const text=`${w.name} ${LABELS.trigger[w.trigger]||''} ${LABELS.action[w.action]||''}`.toLowerCase();
+    return matchCat&&(!q||text.includes(q));
+  });
+  if(!list.length){
+    $('workflowList').innerHTML=`<div class="empty-box"><i class="fas fa-bolt" style="font-size:1.8rem;color:var(--teal);margin-bottom:.5rem;"></i><h4>Tiada Workflow Ditemui</h4><p style="font-size:.78rem;margin:.3rem 0 .9rem;">Klik butang "Cipta Workflow Baharu" atau pilih templat pantas di sebelah kanan.</p><button class="btn btn-primary" onclick="openWorkflowModal()"><i class="fas fa-plus"></i> Cipta Workflow</button></div>`;
+    return;
+  }
+  $('workflowList').innerHTML=list.map(w=>{
+    const isAct=w.status==='active';
+    return `
+      <div class="wf-card ${isAct?'':'paused'}">
+        <div class="wf-top">
+          <div>
+            <div class="wf-title-row">
+              <h3>${escapeHtml(w.name)}</h3>
+              <span class="badge ${isAct?'badge-active':'badge-paused'}">${isAct?'Aktif':'Dijeda'}</span>
+              <span class="badge badge-cat">${LABELS.category[w.category]||w.category}</span>
+            </div>
+            <p class="wf-desc">${escapeHtml(w.desc||'Tiada keterangan tambahan.')}</p>
+          </div>
+          <label class="toggle-switch" title="Hidup / Matikan Workflow">
+            <input type="checkbox" ${isAct?'checked':''} onchange="toggleWfStatus('${w.id}',this.checked)">
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="wf-flow">
+          <span class="flow-node trig"><i class="fas fa-bolt"></i> ${LABELS.trigger[w.trigger]||w.trigger}</span>
+          <i class="fas fa-arrow-right flow-arrow"></i>
+          <span class="flow-node cond"><i class="fas fa-filter"></i> ${LABELS.condition[w.condition]||w.condition}</span>
+          <i class="fas fa-arrow-right flow-arrow"></i>
+          <span class="flow-node act"><i class="fas fa-check-circle"></i> ${LABELS.action[w.action]||w.action}</span>
+        </div>
+        <div class="wf-bottom">
+          <span><i class="fas fa-play"></i> Dilaksana: <strong>${w.runCount||0}x</strong> · Terakhir: ${w.lastRun?escapeHtml(w.lastRun):'Belum pernah'}</span>
+          <div class="wf-actions">
+            <button type="button" class="btn btn-secondary btn-xs" onclick="runTestWf('${w.id}')"><i class="fas fa-play"></i> Uji Jalan</button>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="editWf('${w.id}')"><i class="fas fa-edit"></i> Edit</button>
+            <button type="button" class="btn btn-danger-soft btn-xs" onclick="deleteWf('${w.id}')"><i class="fas fa-trash"></i></button>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderTemplates(){
+  $('templateList').innerHTML=TEMPLATES.map((t,i)=>`
+    <div class="tpl-item">
+      <div><strong>${escapeHtml(t.name)}</strong><span>${LABELS.trigger[t.trigger]} → ${LABELS.action[t.action]}</span></div>
+      <button type="button" class="btn btn-secondary btn-xs" onclick="useTemplate(${i})"><i class="fas fa-plus"></i> Guna</button>
+    </div>`).join('');
+}
+
+function renderLogs(){
+  if(!logs.length){$('executionLogs').innerHTML='<p style="font-size:.75rem;color:var(--soft);text-align:center;padding:1rem 0;">Belum ada rekod pelaksanaan.</p>';return;}
+  $('executionLogs').innerHTML=logs.slice(0,8).map(l=>`
+    <div class="log-item">
+      <strong><i class="fas fa-check-circle" style="color:var(--emerald);"></i> ${escapeHtml(l.name)}</strong>
+      <span>${escapeHtml(l.detail)} · ${escapeHtml(l.time)}</span>
+    </div>`).join('');
+}
+
+function openWorkflowModal(data=null){
+  $('wfForm').reset();
+  $('wfId').value=data?.id||'';
+  $('wfModalTitle').textContent=data?.id?'Sunting Workflow':'Cipta Workflow Baharu';
+  if(data){
+    $('wfName').value=data.name||'';$('wfCategory').value=data.category||'notifikasi';
+    $('wfStatus').value=data.status||'active';$('wfTrigger').value=data.trigger||'appointment_new';
+    $('wfCondition').value=data.condition||'all_records';$('wfAction').value=data.action||'send_notif_app';
+    $('wfDesc').value=data.desc||'';
+  }
+  $('wfModal').classList.add('active');
+}
+function closeWfModal(){$('wfModal').classList.remove('active');}
+
+function useTemplate(idx){
+  const t=TEMPLATES[idx];
+  openWorkflowModal({...t,status:'active'});
+}
+
+function editWf(id){
+  const w=workflows.find(x=>x.id===id);
+  if(w)openWorkflowModal(w);
+}
+
+async function saveWorkflow(e){
+  e.preventDefault();
+  const id=$('wfId').value;
+  const payload={
+    name:$('wfName').value.trim(),
+    category:$('wfCategory').value,
+    status:$('wfStatus').value,
+    trigger:$('wfTrigger').value,
+    condition:$('wfCondition').value,
+    action:$('wfAction').value,
+    desc:$('wfDesc').value.trim(),
+    counsellorId:currentUser.uid,
+    updatedAt:serverTimestamp()
+  };
+  try{
+    if(id){
+      await updateDoc(doc(db,'workflows',id),payload);
+      const idx=workflows.findIndex(w=>w.id===id);
+      if(idx>=0)workflows[idx]={...workflows[idx],...payload};
+      showToast('Dikemas Kini','Perubahan workflow telah disimpan.','success');
+    }else{
+      const ref=await addDoc(collection(db,'workflows'),{...payload,runCount:0,lastRun:null,createdAt:serverTimestamp()});
+      workflows.unshift({id:ref.id,...payload,runCount:0,lastRun:null});
+      showToast('Berjaya!','Workflow automasi baharu telah dicipta.','success');
+    }
+    localStorage.setItem('emc_workflows',JSON.stringify(workflows));
+    closeWfModal();renderWorkflows();
+  }catch(err){showToast('Ralat',err.message,'error');}
+}
+
+async function toggleWfStatus(id,checked){
+  const status=checked?'active':'paused';
+  const w=workflows.find(x=>x.id===id);if(!w)return;
+  w.status=status;renderWorkflows();
+  try{
+    await updateDoc(doc(db,'workflows',id),{status,updatedAt:serverTimestamp()});
+    showToast('Status Dikemas Kini',`Workflow "${w.name}" kini ${checked?'aktif':'dijeda'}.`,'info');
+  }catch(err){showToast('Ralat',err.message,'error');}
+}
+
+async function runTestWf(id){
+  const w=workflows.find(x=>x.id===id);if(!w)return;
+  const nowStr=new Date().toLocaleTimeString('ms-MY',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  w.runCount=(Number(w.runCount)||0)+1;
+  w.lastRun=nowStr;
+  logs.unshift({name:w.name,detail:LABELS.action[w.action]||'Tindakan berjaya',time:nowStr});
+  localStorage.setItem('emc_wf_logs',JSON.stringify(logs.slice(0,25)));
+  renderWorkflows();renderLogs();
+  try{
+    await updateDoc(doc(db,'workflows',id),{runCount:w.runCount,lastRun:nowStr});
+    if(w.action==='create_task_ubk'){
+      await addDoc(collection(db,'tasks'),{title:`[Auto] ${w.name}`,priority:'high',status:'pending',counsellorId:currentUser.uid,createdAt:serverTimestamp()});
+    }
+    showToast('Simulasi Berjaya',`Tindakan "${LABELS.action[w.action]}" telah dilaksanakan.`,'success');
+  }catch(err){showToast('Simulasi Selesai',err.message,'info');}
+}
+
+async function deleteWf(id){
+  const w=workflows.find(x=>x.id===id);if(!w)return;
+  if(!confirm(`Padam workflow "${w.name}"?`))return;
+  try{
+    await deleteDoc(doc(db,'workflows',id));
+    workflows=workflows.filter(x=>x.id!==id);
+    localStorage.setItem('emc_workflows',JSON.stringify(workflows));
+    renderWorkflows();showToast('Dipadam','Workflow telah dipadamkan.','info');
+  }catch(err){showToast('Ralat',err.message,'error');}
+}
+
+async function applyBranding(){
+  try{
+    const [c,l]=await Promise.all([getDoc(doc(db,'siteConfig','main')),getDoc(doc(db,'site_settings','landing_page'))]);
+    const b=l.exists()?l.data():(c.exists()?c.data().branding:null);if(!b)return;
+    if(b.siteName||b.name)$('sbBrandName').textContent=b.siteName||b.name;
+    if(b.logoUrl)$('sbLogo').innerHTML=`<img src="${b.logoUrl}" alt="Logo">`;
+  }catch{}
+}
+
+function logout(){if(confirm('Log keluar dari sesi kaunselor?')){localStorage.removeItem(SESSION_KEY);sessionStorage.removeItem(SESSION_KEY);location.href='login.html';}}
+function escapeHtml(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+function showToast(title,msg,type='success'){
+  const t=document.createElement('div');t.className=`toast ${type}`;
+  t.innerHTML=`<i class="fas fa-bolt" style="margin-top:3px"></i><div><strong>${escapeHtml(title)}</strong><div style="font-size:.73rem;color:var(--soft)">${escapeHtml(msg)}</div></div>`;
+  $('toastContainer').appendChild(t);setTimeout(()=>t.remove(),3400);
+}
+
+Object.assign(window,{toggleSidebar,logout,openWorkflowModal,closeWfModal,useTemplate,editWf,toggleWfStatus,runTestWf,deleteWf});
+window.addEventListener('load',async()=>{if(!authGuard())return;renderSidebarNav();initWidgets();applyBranding();await loadData();});
+</script>
+</body>
+</html>
