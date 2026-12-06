@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Log Masuk · e-MindCare UBK SEMSIRA</title>
+<meta name="description" content="Log masuk portal digital e-MindCare Unit Bimbingan & Kaunseling SMK Syed Sirajuddin (SEMSIRA).">
+<meta property="og:title" content="Log Masuk · e-MindCare UBK SEMSIRA">
+<meta property="og:description" content="Portal rasmi Unit Bimbingan & Kaunseling SMK Syed Sirajuddin.">
+<meta property="og:type" content="website">
+
+<!-- Default Favicon (SVG Data URI) + Apple Touch Icon -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 16c-7.5 0-13.5 5.6-13.5 12.7 0 4.3 2.2 8.1 5.6 10.4v6.4c0 1.4 1.1 2.5 2.5 2.5h10.8c1.4 0 2.5-1.1 2.5-2.5v-6.4c3.4-2.3 5.6-6.1 5.6-10.4C45.5 21.6 39.5 16 32 16zm-4 28v-4h8v4h-8zm9.6-9.1l-1.6 1v2.1h-8v-2.1l-1.6-1c-2.5-1.6-3.9-4.1-3.9-6.9 0-4.8 4.2-8.7 9.5-8.7s9.5 3.9 9.5 8.7c0 2.8-1.4 5.3-3.9 6.9z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='28' r='10' fill='%23fff'/%3E%3Crect x='25' y='40' width='14' height='8' rx='4' fill='%23fff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   1. DESIGN TOKENS & THEME
+   ═══════════════════════════════════════════════════ */
+:root {
+  --teal: #0F766E;
+  --teal-dark: #134E4A;
+  --teal-light: #14B8A6;
+  --emerald: #10B981;
+  --indigo: #4F46E5;
+  --indigo-light: #6366F1;
+  --cyan: #06B6D4;
+  --cyan-soft: #22D3EE;
+  --purple: #8B5CF6;
+  --amber: #F59E0B;
+  --pink: #EC4899;
+
+  --bg: #F8FAFC;
+  --bg-alt: #F1F5F9;
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --card-solid: #FFFFFF;
+  --input-bg: rgba(255, 255, 255, 0.85);
+  --ink: #0F172A;
+  --ink-soft: #64748B;
+  --ink-light: #94A3B8;
+  --line: rgba(15, 23, 42, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.85);
+  --shadow-lg: 0 32px 80px -20px rgba(15, 23, 42, 0.16);
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-elastic: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-theme="dark"] {
+  --bg: #0B1120;
+  --bg-alt: #111C2E;
+  --card-bg: rgba(19, 30, 51, 0.8);
+  --card-solid: #131E33;
+  --input-bg: rgba(15, 23, 42, 0.82);
+  --ink: #F1F5F9;
+  --ink-soft: #94A3B8;
+  --ink-light: #64748B;
+  --line: rgba(241, 245, 249, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --shadow-lg: 0 32px 80px -20px rgba(0, 0, 0, 0.55);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: background 0.4s, color 0.4s;
+}
+
+::selection { background: var(--teal); color: #fff; }
+
+/* ═══════════════════════════════════════════════════
+   2. ANIMATED BACKGROUND, PARTICLES & CURSOR GLOW
+   ═══════════════════════════════════════════════════ */
+.bg-gradient {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(20, 184, 166, 0.25), transparent 55%),
+    radial-gradient(ellipse at 85% 20%, rgba(99, 102, 241, 0.25), transparent 55%),
+    radial-gradient(ellipse at 25% 90%, rgba(34, 211, 238, 0.2), transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(139, 92, 246, 0.18), transparent 55%);
+  animation: bgFlow 24s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes bgFlow {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ambient-orb { position: absolute; border-radius: 50%; filter: blur(110px); opacity: 0.3; animation: orbDrift 24s ease-in-out infinite; }
+.ambient-orb.o1 { width: 520px; height: 520px; background: radial-gradient(circle, var(--teal-light), transparent 70%); top: -220px; right: -160px; }
+.ambient-orb.o2 { width: 460px; height: 460px; background: radial-gradient(circle, var(--indigo-light), transparent 70%); bottom: -180px; left: -160px; animation-delay: 8s; opacity: 0.24; }
+.ambient-orb.o3 { width: 340px; height: 340px; background: radial-gradient(circle, var(--cyan-soft), transparent 70%); top: 45%; left: 45%; animation-delay: 14s; opacity: 0.16; }
+@keyframes orbDrift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(50px, -50px) scale(1.12); } }
+
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 118, 110, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 110, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at center, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at center, #000 25%, transparent 80%);
+}
+
+#particleCanvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.55; }
+.cursor-glow {
+  position: fixed; width: 380px; height: 380px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.14), transparent 70%);
+  pointer-events: none; z-index: 1; transform: translate(-50%, -50%);
+  opacity: 0; mix-blend-mode: screen;
+}
+html[data-theme="dark"] .cursor-glow { background: radial-gradient(circle, rgba(34, 211, 238, 0.16), transparent 70%); }
+
+/* ═══════════════════════════════════════════════════
+   3. TOP LIVE INFO STRIP & NAVBAR
+   ═══════════════════════════════════════════════════ */
+.info-strip {
+  position: relative; z-index: 30;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 1.4rem;
+}
+.info-strip-inner {
+  max-width: 1240px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; flex-wrap: wrap;
+}
+.info-strip-left, .info-strip-right {
+  display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;
+}
+.info-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  background: var(--card-solid);
+  border: 1px solid var(--line);
+  border-radius: 50px;
+  font-size: 0.72rem; font-weight: 600; color: var(--ink-soft);
+  white-space: nowrap; transition: transform 0.25s, box-shadow 0.25s;
+}
+.info-chip:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
+.info-chip.time-chip { background: linear-gradient(135deg, var(--teal), var(--indigo)); color: #fff; border: none; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.info-chip.time-chip i { color: var(--cyan-soft); }
+.info-chip.date-chip { background: linear-gradient(135deg, var(--indigo), var(--purple)); color: #fff; border: none; }
+.info-chip.prayer-chip { background: linear-gradient(135deg, var(--emerald), var(--teal)); color: #fff; border: none; }
+.info-chip.temp-chip { background: linear-gradient(135deg, var(--amber), #F97316); color: #fff; border: none; }
+
+.top-nav {
+  position: relative; z-index: 25;
+  max-width: 1240px; width: 100%; margin: 1.1rem auto 0;
+  padding: 0 1.4rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.back-link {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.58rem 1.15rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  font-size: 0.82rem; font-weight: 600; color: var(--ink);
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  transition: all 0.35s var(--ease-out);
+}
+.back-link i { color: var(--teal); transition: transform 0.3s var(--ease-elastic); }
+.back-link:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); }
+.back-link:hover i { transform: translateX(-4px); }
+
+.top-actions { display: flex; align-items: center; gap: 0.55rem; }
+.top-status {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  font-size: 0.74rem; font-weight: 600; color: var(--ink-soft);
+}
+.top-status .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+  animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.6; } }
+
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.92rem;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  transition: all 0.35s var(--ease-out);
+}
+.icon-btn:hover { background: var(--teal); color: #fff; transform: translateY(-2px); }
+
+/* ═══════════════════════════════════════════════════
+   4. MAIN SPLIT WORKSPACE
+   ═══════════════════════════════════════════════════ */
+.main-wrap {
+  position: relative; z-index: 5;
+  flex: 1;
+  width: 100%; max-width: 1180px; margin: 0 auto;
+  padding: 1.8rem 1.4rem 2.2rem;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+/* ─── LEFT SHOWCASE PANEL ─── */
+.showcase-panel {
+  display: flex; flex-direction: column; gap: 1.5rem;
+  animation: fadeSlideIn 0.8s var(--ease-out) both;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.brand-pill-row { display: flex; align-items: center; gap: 1rem; }
+.brand-logo {
+  width: 72px; height: 72px; border-radius: 22px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal), var(--indigo));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.85rem; position: relative; overflow: hidden;
+  box-shadow: 0 18px 42px -8px rgba(15, 118, 110, 0.45);
+  animation: logoFloat 5s ease-in-out infinite;
+}
+@keyframes logoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.brand-logo::before {
+  content: ""; position: absolute; inset: -50%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.32) 40deg, transparent 80deg);
+  animation: shineSweep 4.5s linear infinite;
+}
+@keyframes shineSweep { to { transform: rotate(360deg); } }
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
+.brand-logo i { position: relative; z-index: 1; }
+
+.brand-meta { display: flex; flex-direction: column; }
+.brand-greeting {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 1.3px;
+  text-transform: uppercase; color: var(--teal);
+  margin-bottom: 0.25rem;
+}
+.brand-name {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; color: var(--ink);
+}
+.brand-name .accent {
+  font-style: italic;
+  background: linear-gradient(120deg, var(--teal), var(--indigo) 60%, var(--cyan));
+  background-size: 200% auto;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: gradientShift 5s ease-in-out infinite;
+}
+@keyframes gradientShift { 0%, 100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+.brand-tagline { font-size: 0.86rem; color: var(--ink-soft); font-weight: 500; margin-top: 0.25rem; }
+
+.showcase-lead {
+  font-size: 0.98rem; color: var(--ink-soft); line-height: 1.75; max-width: 500px;
+}
+.showcase-lead strong { color: var(--ink); font-weight: 600; }
+
+/* Quote Card */
+.quote-card {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 1.35rem 1.55rem 1.35rem 1.75rem;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+.quote-card::after {
+  content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--teal), var(--indigo));
+}
+.quote-text {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 1rem; color: var(--ink); line-height: 1.6;
+  margin-bottom: 0.65rem; padding-right: 2rem; transition: opacity 0.25s;
+}
+.quote-author { display: flex; align-items: center; gap: 0.45rem; font-size: 0.76rem; font-weight: 600; color: var(--ink-soft); }
+.quote-author i { color: var(--teal); }
+.quote-refresh {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--bg-alt); border: 1px solid var(--line);
+  color: var(--ink-soft); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 0.72rem;
+  transition: all 0.35s;
+}
+.quote-refresh:hover { background: var(--teal); color: #fff; transform: rotate(180deg); }
+
+/* Feature Highlights */
+.feature-pills {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;
+}
+.feature-pill {
+  background: var(--card-bg);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 0.95rem 0.9rem;
+  display: flex; flex-direction: column; gap: 0.4rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.feature-pill:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
+.feature-pill-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.14), rgba(79, 70, 229, 0.14));
+  color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+}
+.feature-pill strong { font-size: 0.78rem; color: var(--ink); font-weight: 700; }
+.feature-pill span { font-size: 0.7rem; color: var(--ink-soft); line-height: 1.4; }
+
+/* ═══════════════════════════════════════════════════
+   5. LOGIN CARD (RIGHT PANEL)
+   ═══════════════════════════════════════════════════ */
+.login-shell {
+  width: 100%; max-width: 470px; justify-self: end;
+  animation: fadeSlideIn 0.85s var(--ease-out) 0.1s both;
+}
+
+.login-card {
+  position: relative;
+  background: var(--card-bg);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 2.35rem 2.1rem;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.login-card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--teal-light), var(--indigo), var(--cyan-soft), var(--teal-light));
+  background-size: 300% 100%;
+  animation: borderFlow 6s linear infinite;
+}
+@keyframes borderFlow { 0% { background-position: 0% center; } 100% { background-position: 300% center; } }
+
+.login-card.shake { animation: cardShake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes cardShake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(4px); }
+  30%, 50%, 70% { transform: translateX(-7px); }
+  40%, 60% { transform: translateX(7px); }
+}
+
+.login-header { margin-bottom: 1.6rem; }
+.login-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.28rem 0.75rem; border-radius: 50px;
+  background: rgba(15, 118, 110, 0.1); color: var(--teal);
+  font-size: 0.68rem; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+  margin-bottom: 0.7rem;
+}
+.login-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.55rem; font-weight: 900; color: var(--ink);
+  letter-spacing: -0.02em; margin-bottom: 0.35rem;
+}
+.login-sub { font-size: 0.84rem; color: var(--ink-soft); line-height: 1.55; }
+
+/* Active Session Resume Banner */
+.session-banner {
+  display: none;
+  background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(79, 70, 229, 0.12));
+  border: 1px solid rgba(15, 118, 110, 0.28);
+  border-radius: 18px;
+  padding: 1rem 1.05rem;
+  margin-bottom: 1.4rem;
+  animation: fadeSlideIn 0.4s var(--ease-out);
+}
+.session-banner.active { display: block; }
+.session-banner-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.8rem; }
+.session-avatar {
+  width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal), var(--indigo));
+  color: #fff; font-weight: 800; font-size: 1rem;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.session-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.session-info { min-width: 0; flex: 1; }
+.session-info strong { display: block; font-size: 0.84rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.session-info span { font-size: 0.72rem; color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+.session-actions { display: flex; gap: 0.5rem; }
+.session-btn-go {
+  flex: 1; padding: 0.58rem 0.9rem; border-radius: 12px; border: none;
+  background: linear-gradient(135deg, var(--teal), var(--indigo)); color: #fff;
+  font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.session-btn-go:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(15, 118, 110, 0.35); }
+.session-btn-clear {
+  padding: 0.58rem 0.85rem; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--card-solid); color: var(--ink-soft);
+  font-family: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  transition: all 0.25s;
+}
+.session-btn-clear:hover { color: var(--danger); border-color: rgba(239, 68, 68, 0.4); }
+
+/* Form Fields */
+.form-group { margin-bottom: 1.15rem; position: relative; }
+.form-label-row {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem;
+}
+.form-label {
+  font-size: 0.7rem; font-weight: 800; color: var(--ink);
+  letter-spacing: 1.2px; text-transform: uppercase;
+}
+.form-label .req { color: var(--danger); margin-left: 2px; }
+.form-hint-inline { font-size: 0.68rem; color: var(--ink-light); font-weight: 600; }
+
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-icon {
+  position: absolute; left: 1.1rem; color: var(--ink-light); font-size: 0.94rem;
+  transition: all 0.3s var(--ease-out); pointer-events: none; z-index: 2;
+}
+.input-wrap:focus-within .input-icon { color: var(--teal); transform: scale(1.08); }
+
+.input-field {
+  width: 100%;
+  padding: 0.95rem 2.8rem 0.95rem 2.9rem;
+  background: var(--input-bg);
+  border: 1.5px solid var(--line);
+  border-radius: 15px;
+  font-family: inherit; font-size: 0.94rem; font-weight: 500; color: var(--ink);
+  outline: none; transition: all 0.3s var(--ease-out);
+  -webkit-appearance: none; appearance: none;
+}
+.input-field::placeholder { color: var(--ink-light); font-size: 0.78rem; letter-spacing: 0.6px; }
+.input-field:hover { border-color: rgba(15, 118, 110, 0.35); }
+.input-field:focus {
+  border-color: var(--teal);
+  background: var(--card-solid);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+}
+
+.input-field.name-field {
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', 'Inter', monospace;
+  font-weight: 600; letter-spacing: 0.8px; font-size: 0.9rem;
+}
+.input-field.ic-field {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 3px; font-weight: 700; font-size: 1rem;
+  padding-right: 6.4rem;
+}
+.input-field.ic-field::placeholder { letter-spacing: 1px; font-size: 0.76rem; }
+
+.input-actions-right {
+  position: absolute; right: 0.75rem;
+  display: flex; align-items: center; gap: 0.35rem; z-index: 2;
+}
+.clear-btn, .eye-btn {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: none; background: transparent; color: var(--ink-light);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; transition: all 0.25s;
+}
+.clear-btn { display: none; }
+.clear-btn.show { display: flex; }
+.clear-btn:hover, .eye-btn:hover { background: var(--bg-alt); color: var(--ink); }
+
+.ic-counter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem; font-weight: 700;
+  color: var(--ink-light);
+  padding: 0.25rem 0.55rem; border-radius: 50px;
+  background: var(--bg-alt); pointer-events: none;
+  transition: all 0.3s;
+}
+.ic-counter.complete { color: var(--success); background: rgba(16, 185, 129, 0.14); }
+.ic-counter.incomplete { color: var(--warning); background: rgba(245, 158, 11, 0.14); }
+
+.input-field.error { border-color: var(--danger); background: rgba(239, 68, 68, 0.04); }
+.input-field.error:focus { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.12); }
+.input-wrap:has(.input-field.error) .input-icon { color: var(--danger); }
+
+.field-error {
+  display: none; font-size: 0.74rem; color: var(--danger);
+  margin-top: 0.45rem; align-items: center; gap: 0.35rem; font-weight: 600;
+}
+.field-error.show { display: flex; }
+
+.caps-warning {
+  display: none; align-items: center; gap: 0.4rem;
+  margin-top: 0.45rem; font-size: 0.72rem; font-weight: 600; color: var(--warning);
+}
+.caps-warning.show { display: flex; }
+
+/* Options Row */
+.form-options {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.75rem; margin: 0.3rem 0 1.1rem; flex-wrap: wrap;
+}
+.remember-label {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+  user-select: none;
+}
+.remember-label input {
+  width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; border-radius: 4px;
+}
+.help-trigger {
+  background: none; border: none; padding: 0;
+  font-family: inherit; font-size: 0.78rem; font-weight: 700;
+  color: var(--teal); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  transition: opacity 0.2s;
+}
+.help-trigger:hover { opacity: 0.8; text-decoration: underline; }
+
+/* Submit Button */
+.submit-btn {
+  width: 100%; padding: 1.02rem 1.5rem;
+  border: none; border-radius: 16px;
+  background: linear-gradient(120deg, var(--teal), var(--indigo));
+  background-size: 200% auto;
+  color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 700;
+  letter-spacing: 0.3px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  box-shadow: 0 14px 32px -8px rgba(15, 118, 110, 0.45);
+  position: relative; overflow: hidden;
+  transition: all 0.35s var(--ease-out);
+}
+.submit-btn:hover:not(:disabled) {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 20px 42px -8px rgba(15, 118, 110, 0.55);
+}
+.submit-btn:active:not(:disabled) { transform: scale(0.99); }
+.submit-btn:disabled { cursor: not-allowed; opacity: 0.88; }
+.submit-btn .ripple {
+  position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.45);
+  transform: scale(0); animation: rippleAnim 0.6s linear; pointer-events: none;
+}
+@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+.submit-btn .btn-text, .submit-btn .btn-loading { display: flex; align-items: center; gap: 0.55rem; position: relative; z-index: 1; }
+.submit-btn .btn-loading { display: none; }
+.submit-btn.loading .btn-text { display: none; }
+.submit-btn.loading .btn-loading { display: flex; }
+
+.spinner {
+  width: 17px; height: 17px;
+  border: 2.5px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff; border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-footer-note {
+  margin-top: 1.4rem; padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  text-align: center; font-size: 0.76rem; color: var(--ink-soft); line-height: 1.65;
+}
+.form-footer-note strong { color: var(--ink); font-weight: 700; }
+
+/* ═══════════════════════════════════════════════════
+   6. AUTH OVERLAY, HELP MODAL & TOAST
+   ═══════════════════════════════════════════════════ */
+.auth-overlay, .help-modal {
+  position: fixed; inset: 0;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  z-index: 9998;
+  display: none; align-items: center; justify-content: center;
+  padding: 1.4rem;
+}
+.auth-overlay.active, .help-modal.active { display: flex; }
+
+.auth-overlay-card, .help-modal-card {
+  background: var(--card-solid);
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  padding: 2.2rem 1.9rem;
+  width: 100%; max-width: 400px;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.35);
+  position: relative; overflow: hidden;
+  animation: popIn 0.4s var(--ease-elastic);
+}
+.auth-overlay-card { text-align: center; max-width: 360px; }
+@keyframes popIn { from { opacity: 0; transform: scale(0.92) translateY(16px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+.auth-spinner-ring { width: 58px; height: 58px; margin: 0 auto 1.2rem; position: relative; }
+.auth-spinner-ring::before, .auth-spinner-ring::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid transparent; }
+.auth-spinner-ring::before { border-top-color: var(--teal); border-right-color: var(--teal); animation: spin 1s linear infinite; }
+.auth-spinner-ring::after { inset: 8px; border-bottom-color: var(--indigo); border-left-color: var(--indigo); animation: spin 1.4s linear infinite reverse; }
+.auth-overlay-title { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 900; color: var(--ink); margin-bottom: 0.35rem; }
+.auth-overlay-sub { font-size: 0.83rem; color: var(--ink-soft); }
+
+.auth-success {
+  width: 70px; height: 70px; margin: 0 auto 1.2rem; border-radius: 50%;
+  background: linear-gradient(135deg, var(--success), var(--teal-light));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.85rem;
+  box-shadow: 0 16px 38px rgba(16, 185, 129, 0.4);
+  animation: popIn 0.55s var(--ease-elastic);
+}
+
+/* Help Modal */
+.help-modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
+.help-modal-header h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; font-weight: 900; color: var(--ink); }
+.help-close {
+  width: 34px; height: 34px; border-radius: 50%; border: none;
+  background: var(--bg-alt); color: var(--ink); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.help-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+.help-item {
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  padding: 0.8rem; border-radius: 14px; background: var(--bg-alt);
+}
+.help-item i { color: var(--teal); margin-top: 0.2rem; }
+.help-item strong { display: block; font-size: 0.82rem; color: var(--ink); }
+.help-item p { font-size: 0.76rem; color: var(--ink-soft); line-height: 1.5; }
+.help-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.help-btn {
+  padding: 0.72rem 0.9rem; border-radius: 12px; font-size: 0.78rem; font-weight: 700;
+  text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+}
+.help-btn.wa { background: #10B981; color: #fff; }
+.help-btn.contact { background: var(--bg-alt); color: var(--ink); border: 1px solid var(--line); }
+
+/* Toast */
+.toast-container {
+  position: fixed; top: 1.2rem; right: 1.2rem; z-index: 9999;
+  display: flex; flex-direction: column; gap: 0.65rem;
+  pointer-events: none; max-width: calc(100vw - 2.4rem);
+}
+.toast {
+  background: var(--card-solid); border-radius: 16px; padding: 0.95rem 1.15rem;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+  border-left: 4px solid var(--success);
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  min-width: 280px; max-width: 390px;
+  animation: toastIn 0.45s var(--ease-elastic);
+  pointer-events: auto; position: relative; overflow: hidden;
+}
+.toast.error { border-left-color: var(--danger); }
+.toast.info { border-left-color: var(--cyan); }
+.toast.warning { border-left-color: var(--warning); }
+@keyframes toastIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+.toast.removing { animation: toastOut 0.35s ease forwards; }
+@keyframes toastOut { to { opacity: 0; transform: translateX(110px); } }
+.toast-icon {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(16, 185, 129, 0.14); color: var(--success);
+  display: flex; align-items: center; justify-content: center; font-size: 0.85rem;
+}
+.toast.error .toast-icon { background: rgba(239, 68, 68, 0.14); color: var(--danger); }
+.toast.info .toast-icon { background: rgba(6, 182, 212, 0.14); color: var(--cyan); }
+.toast.warning .toast-icon { background: rgba(245, 158, 11, 0.14); color: var(--warning); }
+.toast-content strong { display: block; font-size: 0.84rem; color: var(--ink); font-weight: 700; }
+.toast-content span { display: block; font-size: 0.76rem; color: var(--ink-soft); line-height: 1.45; }
+
+/* ═══════════════════════════════════════════════════
+   7. FOOTER & RESPONSIVE
+   ═══════════════════════════════════════════════════ */
+.login-footer {
+  position: relative; z-index: 5;
+  text-align: center; padding: 1rem 1.4rem 1.8rem;
+  font-size: 0.74rem; color: var(--ink-light);
+}
+.login-footer strong { color: var(--ink-soft); }
+.login-footer .heart { color: var(--pink); }
+
+@media (max-width: 960px) {
+  .main-wrap { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.2rem 1.1rem 1.8rem; max-width: 520px; }
+  .login-shell { justify-self: stretch; max-width: none; }
+  .feature-pills { display: none; }
+  .showcase-lead { display: none; }
+  .brand-pill-row { justify-content: center; text-align: left; }
+}
+@media (max-width: 768px) {
+  .info-strip-inner { overflow-x: auto; flex-wrap: nowrap; justify-content: flex-start; scrollbar-width: none; }
+  .info-strip-inner::-webkit-scrollbar { display: none; }
+  .info-strip-left, .info-strip-right { flex-wrap: nowrap; }
+}
+@media (max-width: 520px) {
+  .top-nav { padding: 0 1rem; margin-top: 0.85rem; }
+  .top-status span:not(.dot) { display: none; }
+  .login-card { padding: 1.85rem 1.35rem; border-radius: 24px; }
+  .brand-logo { width: 60px; height: 60px; font-size: 1.55rem; border-radius: 18px; }
+  .input-field.ic-field { letter-spacing: 2px; padding-right: 5.8rem; }
+  .toast-container { top: 0.8rem; right: 0.8rem; left: 0.8rem; max-width: none; }
+  .toast { min-width: auto; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<div class="bg-gradient"></div>
+<div class="bg-grid"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="particleCanvas"></canvas>
+
+<div class="ambient">
+  <div class="ambient-orb o1"></div>
+  <div class="ambient-orb o2"></div>
+  <div class="ambient-orb o3"></div>
+</div>
+
+<!-- LIVE INFO STRIP -->
+<div class="info-strip" id="infoStrip">
+  <div class="info-strip-inner">
+    <div class="info-strip-left">
+      <div class="info-chip time-chip">
+        <i class="fas fa-clock"></i>
+        <span id="liveClock">--:--:--</span>
+      </div>
+      <div class="info-chip date-chip">
+        <i class="fas fa-calendar-day"></i>
+        <span id="liveDate">Memuatkan...</span>
+      </div>
+      <div class="info-chip prayer-chip">
+        <i class="fas fa-moon"></i>
+        <span id="liveHijri">—</span>
+      </div>
+    </div>
+    <div class="info-strip-right">
+      <div class="info-chip temp-chip" id="weatherChip">
+        <i class="fas fa-cloud-sun"></i>
+        <span id="liveWeather">Perlis · --°C</span>
+      </div>
+      <div class="info-chip">
+        <i class="fas fa-shield-alt" style="color:var(--teal);"></i>
+        <span>Sambungan Selamat</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+  <a href="index.html" class="back-link">
+    <i class="fas fa-arrow-left"></i>
+    <span>Kembali ke Laman Utama</span>
+  </a>
+  <div class="top-actions">
+    <div class="top-status">
+      <span class="dot"></span>
+      <span>Sistem Aktif</span>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="Tukar Tema Gelap/Cerah" aria-label="Tukar Tema">
+      <i class="fas fa-moon"></i>
+    </button>
+  </div>
+</div>
+
+<!-- MAIN SPLIT LAYOUT -->
+<main class="main-wrap">
+
+  <!-- LEFT PANEL: BRAND, QUOTE & FEATURES -->
+  <section class="showcase-panel">
+    <div class="brand-pill-row">
+      <div class="brand-logo" id="brandLogo">
+        <i class="fas fa-brain"></i>
+      </div>
+      <div class="brand-meta">
+        <div class="brand-greeting">
+          <i class="fas fa-sun"></i>
+          <span id="liveGreeting">Selamat Datang</span>
+        </div>
+        <h1 class="brand-name" id="brandName">e-<span class="accent">MindCare</span></h1>
+        <p class="brand-tagline" id="brandTagline">Unit Bimbingan & Kaunseling · SMK Syed Sirajuddin</p>
+      </div>
+    </div>
+
+    <p class="showcase-lead">
+      Portal rasmi kesejahteraan minda dan kaunseling digital <strong>SEMSIRA</strong>. Log masuk dengan pantas menggunakan <strong>Nama Penuh</strong> serta <strong>Nombor Kad Pengenalan</strong> anda.
+    </p>
+
+    <div class="quote-card">
+      <button class="quote-refresh" id="quoteRefresh" title="Tukar Kata Motivasi" aria-label="Tukar kata motivasi">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+      <div class="quote-text" id="quoteText">"Memuatkan kata-kata motivasi..."</div>
+      <div class="quote-author">
+        <i class="fas fa-quote-right"></i>
+        <span id="quoteAuthor">e-MindCare</span>
+      </div>
+    </div>
+
+    <div class="feature-pills">
+      <div class="feature-pill">
+        <div class="feature-pill-icon"><i class="fas fa-user-shield"></i></div>
+        <strong>Privasi Terjamin</strong>
+        <span>Maklumat sesi dan rekod anda dilindungi serta sulit.</span>
+      </div>
+      <div class="feature-pill">
+        <div class="feature-pill-icon"><i class="fas fa-bolt"></i></div>
+        <strong>Akses Pantas</strong>
+        <span>Auto-arah terus ke dashboard Murid, Guru atau Kaunselor.</span>
+      </div>
+      <div class="feature-pill">
+        <div class="feature-pill-icon"><i class="fas fa-hands-helping"></i></div>
+        <strong>Sokongan UBK</strong>
+        <span>Temujanji kaunseling & pemantauan emosi di hujung jari.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT PANEL: LOGIN CARD -->
+  <section class="login-shell">
+    <div class="login-card" id="loginCard">
+      <div class="login-header">
+        <div class="login-badge"><i class="fas fa-lock"></i> Portal Pengesahan</div>
+        <h2 class="login-title">Log Masuk Akaun</h2>
+        <p class="login-sub">Masukkan nama penuh dan 12 digit nombor Kad Pengenalan seperti dalam IC anda.</p>
+      </div>
+
+      <!-- Active Session Resume Banner -->
+      <div class="session-banner" id="sessionBanner">
+        <div class="session-banner-top">
+          <div class="session-avatar" id="sessionAvatar">U</div>
+          <div class="session-info">
+            <strong id="sessionName">Pengguna Aktif</strong>
+            <span id="sessionRole">Sesi masih aktif</span>
+          </div>
+        </div>
+        <div class="session-actions">
+          <button type="button" class="session-btn-go" id="resumeSessionBtn">
+            <i class="fas fa-arrow-right"></i> Teruskan ke Dashboard
+          </button>
+          <button type="button" class="session-btn-clear" id="clearSessionBtn">
+            Tukar Akaun
+          </button>
+        </div>
+      </div>
+
+      <form id="loginForm" autocomplete="off" novalidate>
+        <!-- Nama Penuh -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <label class="form-label" for="fullName">Nama Penuh <span class="req">*</span></label>
+            <span class="form-hint-inline">HURUF BESAR</span>
+          </div>
+          <div class="input-wrap">
+            <i class="fas fa-user input-icon"></i>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              class="input-field name-field"
+              placeholder="CONTOH: AHMAD BIN ALI"
+              maxlength="80"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            >
+            <div class="input-actions-right">
+              <button type="button" class="clear-btn" id="clearNameBtn" title="Padam nama" aria-label="Padam nama">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <div class="field-error" id="nameError">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="nameErrorText">Sila masukkan nama penuh anda.</span>
+          </div>
+        </div>
+
+        <!-- No. Kad Pengenalan -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <label class="form-label" for="icNumber">No. Kad Pengenalan <span class="req">*</span></label>
+            <span class="form-hint-inline">12 digit tanpa '-'</span>
+          </div>
+          <div class="input-wrap">
+            <i class="fas fa-id-card input-icon"></i>
+            <input
+              type="text"
+              id="icNumber"
+              name="icNumber"
+              class="input-field ic-field"
+              placeholder="09051409XXXX"
+              maxlength="12"
+              inputmode="numeric"
+              autocomplete="off"
+              pattern="[0-9]*"
+              required
+            >
+            <div class="input-actions-right">
+              <button type="button" class="eye-btn" id="toggleIcBtn" title="Sembunyi/Papar No. IC" aria-label="Sembunyi atau papar nombor IC">
+                <i class="fas fa-eye"></i>
+              </button>
+              <span class="ic-counter" id="icCounter">0/12</span>
+            </div>
+          </div>
+          <div class="field-error" id="icError">
+            <i class="fas fa-exclamation-circle"></i>
+            <span id="icErrorText">Sila masukkan 12 digit nombor IC.</span>
+          </div>
+          <div class="caps-warning" id="capsWarning">
+            <i class="fas fa-keyboard"></i>
+            <span>Caps Lock aktif — pastikan nombor IC dimasukkan dengan betul.</span>
+          </div>
+        </div>
+
+        <!-- Options -->
+        <div class="form-options">
+          <label class="remember-label">
+            <input type="checkbox" id="rememberName">
+            <span>Ingat nama saya</span>
+          </label>
+          <button type="button" class="help-trigger" id="openHelpBtn">
+            <i class="fas fa-question-circle"></i> Perlukan Bantuan?
+          </button>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-text">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Log Masuk Sekarang</span>
+          </span>
+          <span class="btn-loading">
+            <span class="spinner"></span>
+            <span>Mengesahkan Akaun...</span>
+          </span>
+        </button>
+      </form>
+
+      <div class="form-footer-note">
+        Sistem ini <strong>khusus untuk pelajar &amp; staf SEMSIRA</strong>.<br>
+        Masalah log masuk? Hubungi <strong>Kaunselor UBK</strong>.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="login-footer">
+  <p>© 2026 <strong>Unit Bimbingan &amp; Kaunseling SMK Syed Sirajuddin (SEMSIRA)</strong> · e-MindCare v2</p>
+  <p style="margin-top:0.25rem;">Dibina dengan <span class="heart">❤</span> untuk kesejahteraan pelajar</p>
+</footer>
+
+<!-- AUTH OVERLAY -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-overlay-card" id="authOverlayCard">
+    <div class="auth-spinner-ring"></div>
+    <div class="auth-overlay-title">Mengesahkan Akaun</div>
+    <div class="auth-overlay-sub">Sila tunggu sebentar...</div>
+  </div>
+</div>
+
+<!-- HELP MODAL -->
+<div class="help-modal" id="helpModal">
+  <div class="help-modal-card">
+    <div class="help-modal-header">
+      <h3><i class="fas fa-life-ring" style="color:var(--teal);margin-right:0.4rem;"></i> Panduan Log Masuk</h3>
+      <button type="button" class="help-close" id="closeHelpBtn" aria-label="Tutup">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="help-list">
+      <div class="help-item">
+        <i class="fas fa-user-check"></i>
+        <div>
+          <strong>Nama Penuh Mengikut IC</strong>
+          <p>Taip nama penuh anda sama seperti dalam Kad Pengenalan (ejaan penuh termasuk BIN / BINTI / A/L / A/P).</p>
+        </div>
+      </div>
+      <div class="help-item">
+        <i class="fas fa-id-card"></i>
+        <div>
+          <strong>12 Digit Nombor IC</strong>
+          <p>Masukkan 12 digit nombor sahaja tanpa tanda sengkang (<code>-</code>) atau ruang kosong.</p>
+        </div>
+      </div>
+      <div class="help-item">
+        <i class="fas fa-user-tie"></i>
+        <div>
+          <strong>Akaun Belum Didaftarkan?</strong>
+          <p>Jika sistem memaklumkan maklumat tidak wujud, hubungi Kaunselor UBK untuk pengaktifan akaun anda.</p>
+        </div>
+      </div>
+    </div>
+    <div class="help-actions">
+      <a href="https://wa.me/60123456789" target="_blank" rel="noopener" class="help-btn wa" id="helpWhatsappLink">
+        <i class="fab fa-whatsapp"></i> WhatsApp UBK
+      </a>
+      <a href="hubungi.html" class="help-btn contact">
+        <i class="fas fa-envelope"></i> Halaman Hubungi
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     ALL-IN-ONE FIREBASE SDK (NEW) + LOGIN LOGIC
+     ═══════════════════════════════════════════════════ -->
+<script type="module">
+/* ═══════ 1. FIREBASE SDK IMPORTS (CDN v10.12.2) ═══════ */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  updateDoc,
+  collection,
+  getDocs,
+  query,
+  where,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ═══════ 2. FIREBASE CONFIG BARU (emindcareversion2) ═══════ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAfXO8zWkBvBQUxTx4tNnuTx0lX7D_dgyE",
+  authDomain: "emindcareversion2.firebaseapp.com",
+  projectId: "emindcareversion2",
+  storageBucket: "emindcareversion2.firebasestorage.app",
+  messagingSenderId: "918688001032",
+  appId: "1:918688001032:web:31f7a12c02127d13edf5bd",
+  measurementId: "G-ZCDQ8Z705C"
+};
+
+/* ═══════ 3. INITIALIZE FIREBASE ═══════ */
+const app = initializeApp(firebaseConfig);
+const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.EMindCare = {
+  app, auth, db, analytics,
+  fs: { doc, getDoc, setDoc, updateDoc, collection, getDocs, query, where, serverTimestamp },
+  auth_fns: { onAuthStateChanged, signOut },
+  async getSiteConfig() {
+    try {
+      const snap = await getDoc(doc(db, "siteConfig", "main"));
+      return snap.exists() ? snap.data() : null;
+    } catch { return null; }
+  }
+};
+
+/* ═══════ 4. CONSTANTS & QUOTES ═══════ */
+const USERS_COLLECTION = 'users';
+const SESSION_KEY = 'emindcare_session';
+const SAVED_NAME_KEY = 'emindcare_saved_name';
+const SESSION_MAX_HOURS = 24;
+
+const REDIRECTS = {
+  kaunselor: 'dashboard-kaunselor.html',
+  guru: 'dashboard-guru.html',
+  murid: 'dashboard-murid.html'
+};
+
+const ROLE_ALIASES = {
+  'kaunselor': 'kaunselor',
+  'kaunselor ubk': 'kaunselor',
+  'counselor': 'kaunselor',
+  'counsellor': 'kaunselor',
+  'guru': 'guru',
+  'guru bimbingan': 'guru',
+  'teacher': 'guru',
+  'murid': 'murid',
+  'pelajar': 'murid',
+  'student': 'murid'
+};
+
+const ROLE_LABELS = {
+  kaunselor: 'Kaunselor UBK',
+  guru: 'Guru',
+  murid: 'Pelajar / Murid'
+};
+
+const NAME_REGEX = /^[A-Z][A-Z\s'\.\-\/@]{2,}$/;
+const IC_REGEX = /^\d{12}$/;
+
+const QUOTES = [
+  { text: "Anda tidak perlu sempurna untuk bermula, tetapi anda perlu bermula untuk menjadi sempurna.", author: "e-MindCare" },
+  { text: "Minda yang sihat bermula dengan hati yang tenang dan jiwa yang tabah.", author: "Unit Bimbingan & Kaunseling" },
+  { text: "Jangan takut untuk meminta bantuan. Keberanian sebenar adalah mengakui kelemahan diri.", author: "Kaunselor UBK" },
+  { text: "Setiap langkah kecil ke hadapan tetap membawa anda lebih dekat kepada ketenangan.", author: "UBK SEMSIRA" },
+  { text: "Bercakap tentang perasaan bukan tanda kelemahan, ia adalah tanda keberanian.", author: "e-MindCare" }
+];
+
+/* ═══════ 5. DOM REFERENCES ═══════ */
+const form = document.getElementById('loginForm');
+const nameInput = document.getElementById('fullName');
+const icInput = document.getElementById('icNumber');
+const clearNameBtn = document.getElementById('clearNameBtn');
+const toggleIcBtn = document.getElementById('toggleIcBtn');
+const icCounter = document.getElementById('icCounter');
+const rememberNameChk = document.getElementById('rememberName');
+const submitBtn = document.getElementById('submitBtn');
+const loginCard = document.getElementById('loginCard');
+const authOverlay = document.getElementById('authOverlay');
+const authOverlayCard = document.getElementById('authOverlayCard');
+const capsWarning = document.getElementById('capsWarning');
+
+/* ═══════ 6. LIVE TIME, HIJRAH, GREETING & WEATHER ═══════ */
+function initTimeAndWeather() {
+  updateTimeWidgets();
+  setInterval(updateTimeWidgets, 1000);
+  fetchWeather();
+  setInterval(fetchWeather, 30 * 60 * 1000);
+}
+
+function updateTimeWidgets() {
+  const now = new Date();
+  const tz = 'Asia/Kuala_Lumpur';
+
+  document.getElementById('liveClock').textContent = now.toLocaleTimeString('ms-MY', {
+    timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+  });
+
+  const days = ['Ahad', 'Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu'];
+  const months = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+  const parts = now.toLocaleDateString('en-GB', { timeZone: tz, day: 'numeric', month: 'numeric', year: 'numeric' }).split('/');
+  document.getElementById('liveDate').textContent = `${days[now.getDay()]}, ${parseInt(parts[0], 10)} ${months[parseInt(parts[1], 10) - 1]} ${parts[2]}`;
+
+  try {
+    const hijriParts = new Intl.DateTimeFormat('en-TN-u-ca-islamic', {
+      timeZone: tz, day: 'numeric', month: 'long', year: 'numeric'
+    }).formatToParts(now);
+    const d = hijriParts.find(p => p.type === 'day')?.value;
+    const m = hijriParts.find(p => p.type === 'month')?.value;
+    const y = hijriParts.find(p => p.type === 'year')?.value;
+    if (d && m && y) document.getElementById('liveHijri').textContent = `${parseInt(d, 10)} ${m} ${y}H`;
+  } catch {
+    document.getElementById('liveHijri').textContent = 'Takwim Hijrah';
+  }
+
+  const hour = Number(now.toLocaleTimeString('en-GB', { timeZone: tz, hour: '2-digit', hour12: false }));
+  let greet = 'Selamat Malam';
+  let icon = 'fa-moon';
+  if (hour >= 5 && hour < 12) { greet = 'Selamat Pagi'; icon = 'fa-sun'; }
+  else if (hour >= 12 && hour < 14) { greet = 'Selamat Tengah Hari'; icon = 'fa-sun'; }
+  else if (hour >= 14 && hour < 19) { greet = 'Selamat Petang'; icon = 'fa-cloud-sun'; }
+
+  const greetEl = document.getElementById('liveGreeting');
+  if (greetEl) {
+    greetEl.textContent = greet;
+    greetEl.previousElementSibling.className = `fas ${icon}`;
+  }
+}
+
+async function fetchWeather() {
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=6.4414&longitude=100.1986&current=temperature_2m,weather_code&timezone=Asia%2FKuala_Lumpur';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('weather');
+    const data = await res.json();
+    const temp = Math.round(data.current.temperature_2m);
+    const code = data.current.weather_code;
+    document.getElementById('liveWeather').textContent = `Perlis · ${temp}°C`;
+    document.getElementById('weatherChip').querySelector('i').className = `fas ${weatherIcon(code)}`;
+  } catch {
+    document.getElementById('liveWeather').textContent = 'Perlis · 28°C';
+  }
+}
+
+function weatherIcon(code) {
+  if (code === 0) return 'fa-sun';
+  if (code <= 2) return 'fa-cloud-sun';
+  if (code <= 3) return 'fa-cloud';
+  if (code <= 48) return 'fa-smog';
+  if (code <= 67) return 'fa-cloud-rain';
+  return 'fa-bolt';
+}
+
+/* ═══════ 7. THEME, QUOTES, PARTICLES & CURSOR GLOW ═══════ */
+function initTheme() {
+  const btn = document.getElementById('themeToggle');
+  if (localStorage.getItem('emc_theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    btn.innerHTML = '<i class="fas fa-sun"></i>';
+  }
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('emc_theme', next);
+    btn.innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+  });
+}
+
+function initQuote() {
+  let idx = new Date().getDate() % QUOTES.length;
+  const render = (q) => {
+    const t = document.getElementById('quoteText');
+    const a = document.getElementById('quoteAuthor');
+    t.style.opacity = '0';
+    setTimeout(() => {
+      t.textContent = `"${q.text}"`;
+      a.textContent = q.author;
+      t.style.opacity = '1';
+    }, 180);
+  };
+  render(QUOTES[idx]);
+  document.getElementById('quoteRefresh').addEventListener('click', () => {
+    idx = (idx + 1) % QUOTES.length;
+    render(QUOTES[idx]);
+  });
+}
+
+function initParticles() {
+  const canvas = document.getElementById('particleCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const count = window.innerWidth < 768 ? 20 : 40;
+  const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
+  resize();
+  window.addEventListener('resize', resize);
+
+  const pts = Array.from({ length: count }, () => ({
+    x: Math.random() * w, y: Math.random() * h,
+    vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
+    r: Math.random() * 2 + 0.6, a: Math.random() * 0.45 + 0.15
+  }));
+
+  (function animate() {
+    ctx.clearRect(0, 0, w, h);
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    pts.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = dark ? `rgba(34, 211, 238, ${p.a})` : `rgba(15, 118, 110, ${p.a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  })();
+}
+
+function initCursorGlow() {
+  const glow = document.getElementById('cursorGlow');
+  if (!glow || window.innerWidth < 768) return;
+  let mx = 0, my = 0, cx = 0, cy = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; glow.style.opacity = '1'; });
+  document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+  (function tick() {
+    cx += (mx - cx) * 0.12; cy += (my - cy) * 0.12;
+    glow.style.left = cx + 'px'; glow.style.top = cy + 'px';
+    requestAnimationFrame(tick);
+  })();
+}
+
+/* ═══════ 8. NORMALIZATION & VALIDATION HELPERS ═══════ */
+function normalizeRole(rawRole) {
+  if (!rawRole) return null;
+  const cleaned = String(rawRole).toLowerCase().trim().replace(/\s+/g, ' ');
+  if (REDIRECTS[cleaned]) return cleaned;
+  if (ROLE_ALIASES[cleaned]) return ROLE_ALIASES[cleaned];
+  for (const key in ROLE_ALIASES) {
+    if (cleaned.includes(key)) return ROLE_ALIASES[key];
+  }
+  return null;
+}
+
+function normalizeName(str) {
+  return str ? String(str).toUpperCase().replace(/\s+/g, ' ').trim() : '';
+}
+
+function normalizeIC(str) {
+  return str ? String(str).replace(/\D/g, '').trim() : '';
+}
+
+function sanitizeName(str) {
+  return str
+    .replace(/[^A-Za-z\s'\.\-\/@]/g, '')
+    .replace(/\s+/g, ' ')
+    .toUpperCase()
+    .slice(0, 80)
+    .replace(/^\s+/, '');
+}
+
+function sanitizeIC(str) {
+  return str.replace(/\D/g, '').slice(0, 12);
+}
+
+function updateICCounter(len) {
+  icCounter.textContent = `${len}/12`;
+  icCounter.classList.remove('complete', 'incomplete');
+  if (len === 12) icCounter.classList.add('complete');
+  else if (len > 0) icCounter.classList.add('incomplete');
+}
+
+function clearFieldError(input, errorId) {
+  input.classList.remove('error');
+  document.getElementById(errorId)?.classList.remove('show');
+}
+
+function showFieldError(input, errorId, message) {
+  input.classList.add('error');
+  const el = document.getElementById(errorId);
+  if (el) {
+    const span = el.querySelector('span');
+    if (span && message) span.textContent = message;
+    el.classList.add('show');
+  }
+}
+
+function validateForm() {
+  let valid = true;
+  const name = nameInput.value.trim();
+  const ic = icInput.value.trim();
+
+  if (!name) {
+    showFieldError(nameInput, 'nameError', 'Sila masukkan nama penuh anda.');
+    valid = false;
+  } else if (name.length < 3) {
+    showFieldError(nameInput, 'nameError', 'Nama terlalu pendek.');
+    valid = false;
+  } else if (!NAME_REGEX.test(name)) {
+    showFieldError(nameInput, 'nameError', 'Nama hanya boleh mengandungi huruf, ruang dan tanda baca sah.');
+    valid = false;
+  }
+
+  if (!ic) {
+    showFieldError(icInput, 'icError', 'Sila masukkan nombor Kad Pengenalan anda.');
+    valid = false;
+  } else if (ic.length !== 12 || !IC_REGEX.test(ic)) {
+    showFieldError(icInput, 'icError', `Nombor IC perlu 12 digit (anda masukkan ${ic.length} digit).`);
+    valid = false;
+  }
+
+  return valid;
+}
+
+/* ═══════ 9. UI FEEDBACK (TOAST, SHAKE, OVERLAY, MODAL) ═══════ */
+function showToast(title, message, type = 'success', duration = 4500) {
+  const container = document.getElementById('toastContainer');
+  const icons = { success: 'fa-check', error: 'fa-times', info: 'fa-info', warning: 'fa-exclamation' };
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `
+    <div class="toast-icon"><i class="fas ${icons[type] || 'fa-info'}"></i></div>
+    <div class="toast-content"><strong></strong><span></span></div>
+  `;
+  toast.querySelector('strong').textContent = title;
+  toast.querySelector('span').textContent = message;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('removing');
+    setTimeout(() => toast.remove(), 350);
+  }, duration);
+}
+
+function shakeCard() {
+  loginCard.classList.remove('shake');
+  void loginCard.offsetWidth;
+  loginCard.classList.add('shake');
+  setTimeout(() => loginCard.classList.remove('shake'), 650);
+}
+
+function setButtonLoading(loading) {
+  submitBtn.classList.toggle('loading', loading);
+  submitBtn.disabled = loading;
+}
+
+function showAuthSuccess(title, sub) {
+  authOverlayCard.innerHTML = `
+    <div class="auth-success"><i class="fas fa-check"></i></div>
+    <div class="auth-overlay-title"></div>
+    <div class="auth-overlay-sub"></div>
+  `;
+  authOverlayCard.querySelector('.auth-overlay-title').textContent = title;
+  authOverlayCard.querySelector('.auth-overlay-sub').textContent = sub;
+  authOverlay.classList.add('active');
+}
+
+/* ═══════ 10. INPUT EVENTS & USER CONVENIENCES ═══════ */
+nameInput.addEventListener('input', (e) => {
+  const pos = e.target.selectionStart;
+  const before = e.target.value.length;
+  e.target.value = sanitizeName(e.target.value);
+  const after = e.target.value.length;
+  const newPos = pos - (before - after);
+  if (newPos >= 0) e.target.setSelectionRange(newPos, newPos);
+  clearNameBtn.classList.toggle('show', e.target.value.length > 0);
+  clearFieldError(nameInput, 'nameError');
+});
+
+nameInput.addEventListener('paste', (e) => {
+  e.preventDefault();
+  const pasted = (e.clipboardData || window.clipboardData).getData('text');
+  nameInput.value = sanitizeName(pasted);
+  clearNameBtn.classList.toggle('show', nameInput.value.length > 0);
+  clearFieldError(nameInput, 'nameError');
+});
+
+clearNameBtn.addEventListener('click', () => {
+  nameInput.value = '';
+  clearNameBtn.classList.remove('show');
+  clearFieldError(nameInput, 'nameError');
+  nameInput.focus();
+});
+
+icInput.addEventListener('input', (e) => {
+  e.target.value = sanitizeIC(e.target.value);
+  updateICCounter(e.target.value.length);
+  clearFieldError(icInput, 'icError');
+});
+
+icInput.addEventListener('paste', (e) => {
+  e.preventDefault();
+  const pasted = (e.clipboardData || window.clipboardData).getData('text');
+  icInput.value = sanitizeIC(pasted);
+  updateICCounter(icInput.value.length);
+  clearFieldError(icInput, 'icError');
+});
+
+icInput.addEventListener('keypress', (e) => {
+  const allowed = ['Backspace', 'Delete', 'Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', 'Home', 'End'];
+  if (!/[0-9]/.test(e.key) && !allowed.includes(e.key) && !e.ctrlKey && !e.metaKey) e.preventDefault();
+});
+
+icInput.addEventListener('keyup', (e) => {
+  if (e.getModifierState) capsWarning.classList.toggle('show', e.getModifierState('CapsLock'));
+});
+icInput.addEventListener('blur', () => capsWarning.classList.remove('show'));
+
+let icMasked = false;
+toggleIcBtn.addEventListener('click', () => {
+  icMasked = !icMasked;
+  icInput.type = icMasked ? 'password' : 'text';
+  toggleIcBtn.innerHTML = icMasked ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+});
+
+nameInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); icInput.focus(); }
+});
+
+icInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (icInput.value.length === 12) form.requestSubmit();
+    else showToast('Nombor IC Tidak Lengkap', 'Sila masukkan 12 digit nombor IC.', 'warning', 3000);
+  }
+});
+
+submitBtn.addEventListener('click', (e) => {
+  if (submitBtn.disabled) return;
+  const rect = submitBtn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.width = ripple.style.height = `${size}px`;
+  ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+  ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+  submitBtn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+});
+
+// Help Modal
+const helpModal = document.getElementById('helpModal');
+document.getElementById('openHelpBtn').addEventListener('click', () => helpModal.classList.add('active'));
+document.getElementById('closeHelpBtn').addEventListener('click', () => helpModal.classList.remove('active'));
+helpModal.addEventListener('click', (e) => { if (e.target === helpModal) helpModal.classList.remove('active'); });
+
+/* ═══════ 11. MULTI-STRATEGY USER LOOKUP (FIRESTORE) ═══════ */
+async function findUser(fullName, icNumber) {
+  // Strategy 1: Exact match
+  let q = query(
+    collection(db, USERS_COLLECTION),
+    where('fullName', '==', fullName),
+    where('icNumber', '==', icNumber)
+  );
+  let snap = await getDocs(q);
+  if (!snap.empty) return snap.docs[0];
+
+  // Strategy 2: By IC only + client-side name check
+  q = query(collection(db, USERS_COLLECTION), where('icNumber', '==', icNumber));
+  snap = await getDocs(q);
+  if (!snap.empty) {
+    const targetName = normalizeName(fullName);
+    const matched = snap.docs.find(d => normalizeName(d.data().fullName || '') === targetName);
+    if (matched) return matched;
+    if (snap.size === 1) return snap.docs[0];
+  }
+
+  // Strategy 3: By name only + client-side IC check
+  q = query(collection(db, USERS_COLLECTION), where('fullName', '==', fullName));
+  snap = await getDocs(q);
+  if (!snap.empty) {
+    const matched = snap.docs.find(d => normalizeIC(d.data().icNumber) === icNumber);
+    if (matched) return matched;
+  }
+
+  // Strategy 4: Full scan fallback
+  const allSnap = await getDocs(collection(db, USERS_COLLECTION));
+  const targetName = normalizeName(fullName);
+  return allSnap.docs.find(d => {
+    const data = d.data();
+    return normalizeName(data.fullName) === targetName && normalizeIC(data.icNumber) === icNumber;
+  }) || null;
+}
+
+/* ═══════ 12. LOGIN SUBMIT HANDLER ═══════ */
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  if (!validateForm()) {
+    shakeCard();
+    showToast('Maklumat Tidak Lengkap', 'Sila semak semula medan yang bertanda merah.', 'warning');
+    return;
+  }
+
+  const fullName = nameInput.value.trim().toUpperCase();
+  const icNumber = icInput.value.trim();
+
+  if (rememberNameChk.checked) localStorage.setItem(SAVED_NAME_KEY, fullName);
+  else localStorage.removeItem(SAVED_NAME_KEY);
+
+  setButtonLoading(true);
+
+  try {
+    const userDoc = await findUser(fullName, icNumber);
+
+    if (!userDoc) {
+      setButtonLoading(false);
+      shakeCard();
+      showToast('Log Masuk Gagal', 'Maklumat tidak wujud atau tidak padan. Sila hubungi Kaunselor UBK.', 'error', 6000);
+      nameInput.classList.add('error');
+      icInput.classList.add('error');
+      setTimeout(() => { nameInput.classList.remove('error'); icInput.classList.remove('error'); }, 2500);
+      return;
+    }
+
+    const userData = userDoc.data();
+    const role = normalizeRole(userData.role);
+
+    if (!role) {
+      setButtonLoading(false);
+      showToast('Peranan Tidak Sah', `Peranan "${userData.role || '(kosong)'}" tidak dikenali. Sila hubungi Kaunselor UBK.`, 'error', 6000);
+      return;
+    }
+
+    const session = {
+      uid: userDoc.id,
+      fullName: userData.fullName,
+      icNumber: userData.icNumber,
+      role,
+      class: userData.class || null,
+      formLevel: userData.formLevel || null,
+      title: userData.title || null,
+      email: userData.email || null,
+      avatarUrl: userData.profileImage || userData.avatarUrl || null,
+      loginAt: new Date().toISOString()
+    };
+
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+
+    updateDoc(doc(db, USERS_COLLECTION, userDoc.id), {
+      lastLogin: serverTimestamp()
+    }).catch(err => console.warn('lastLogin update gagal:', err.message));
+
+    showAuthSuccess(
+      `Selamat Datang, ${(userData.fullName || 'Pengguna').split(' ')[0]}!`,
+      'Mengalihkan anda ke dashboard...'
+    );
+
+    setTimeout(() => { window.location.href = REDIRECTS[role]; }, 1200);
+  } catch (err) {
+    console.error('Login error:', err);
+    setButtonLoading(false);
+    shakeCard();
+
+    let message = 'Ralat sistem. Sila cuba sebentar lagi.';
+    if (err.code === 'permission-denied') message = 'Akses Firestore ditolak. Sila semak peraturan keselamatan.';
+    else if (err.code === 'unavailable') message = 'Tiada sambungan internet. Sila cuba lagi.';
+    showToast('Ralat Sistem', message, 'error', 6000);
+  }
+});
+
+/* ═══════ 13. SESSION CHECK, SAVED NAME & FIRESTORE BRANDING ═══════ */
+function checkExistingSession() {
+  const raw = localStorage.getItem(SESSION_KEY);
+  if (!raw) return;
+
+  try {
+    const session = JSON.parse(raw);
+    const hours = (Date.now() - new Date(session.loginAt).getTime()) / 3600000;
+    if (hours < SESSION_MAX_HOURS && session.role && REDIRECTS[session.role]) {
+      const banner = document.getElementById('sessionBanner');
+      const avatar = document.getElementById('sessionAvatar');
+      document.getElementById('sessionName').textContent = session.fullName || 'Pengguna';
+      document.getElementById('sessionRole').textContent = ROLE_LABELS[session.role] || session.role;
+      avatar.innerHTML = session.avatarUrl
+        ? `<img src="${session.avatarUrl}" alt="">`
+        : (session.fullName || 'U').charAt(0).toUpperCase();
+
+      banner.classList.add('active');
+      document.getElementById('resumeSessionBtn').onclick = () => {
+        window.location.href = REDIRECTS[session.role];
+      };
+      document.getElementById('clearSessionBtn').onclick = () => {
+        localStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+        banner.classList.remove('active');
+        showToast('Sesi Ditukar', 'Sila log masuk menggunakan akaun lain.', 'info', 3000);
+      };
+    } else {
+      localStorage.removeItem(SESSION_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+    }
+  } catch {
+    localStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
+  }
+}
+
+function loadSavedName() {
+  const saved = localStorage.getItem(SAVED_NAME_KEY);
+  if (saved) {
+    nameInput.value = sanitizeName(saved);
+    rememberNameChk.checked = true;
+    clearNameBtn.classList.toggle('show', nameInput.value.length > 0);
+  }
+}
+
+async function getDocSafe(coll, id) {
+  try {
+    const snap = await getDoc(doc(db, coll, id));
+    return snap.exists() ? snap.data() : null;
+  } catch { return null; }
+}
+
+async function applyBranding() {
+  const [cfg, landing, contact] = await Promise.all([
+    window.EMindCare.getSiteConfig(),
+    getDocSafe('site_settings', 'landing_page'),
+    getDocSafe('site_settings', 'contact')
+  ]);
+
+  const b = {
+    name: landing?.siteName || cfg?.branding?.name || null,
+    tagline: landing?.siteTagline || cfg?.branding?.tagline || null,
+    logoUrl: landing?.logoUrl || cfg?.branding?.logoUrl || null,
+    logoIcon: cfg?.branding?.logoIcon || null,
+    faviconUrl: landing?.faviconUrl || cfg?.branding?.faviconUrl || null,
+    primaryColor: cfg?.branding?.primaryColor || null,
+    accentColor: cfg?.branding?.accentColor || null
+  };
+
+  if (b.name) {
+    const match = b.name.match(/^(e-)?(.+)$/i);
+    document.getElementById('brandName').innerHTML = match
+      ? `${match[1] || ''}<span class="accent">${match[2]}</span>`
+      : `<span class="accent">${b.name}</span>`;
+    document.title = `Log Masuk · ${b.name} UBK SEMSIRA`;
+  }
+  if (b.tagline) document.getElementById('brandTagline').textContent = b.tagline;
+
+  const logoEl = document.getElementById('brandLogo');
+  if (b.logoUrl) logoEl.innerHTML = `<img src="${b.logoUrl}" alt="Logo">`;
+  else if (b.logoIcon) logoEl.innerHTML = `<i class="${b.logoIcon}"></i>`;
+
+  if (b.faviconUrl) {
+    let iconLink = document.querySelector("link[rel~='icon']");
+    if (!iconLink) {
+      iconLink = document.createElement('link');
+      iconLink.rel = 'icon';
+      document.head.appendChild(iconLink);
+    }
+    iconLink.href = b.faviconUrl;
+  }
+
+  if (b.primaryColor) document.documentElement.style.setProperty('--teal', b.primaryColor);
+  if (b.accentColor) document.documentElement.style.setProperty('--indigo', b.accentColor);
+
+  if (contact?.contactWhatsapp) {
+    const waEl = document.getElementById('helpWhatsappLink');
+    if (waEl) waEl.href = `https://wa.me/${String(contact.contactWhatsapp).replace(/\D/g, '')}`;
+  }
+}
+
+/* ═══════ 14. INIT ON LOAD ═══════ */
+window.addEventListener('load', () => {
+  initTheme();
+  initTimeAndWeather();
+  initQuote();
+  initParticles();
+  initCursorGlow();
+  checkExistingSession();
+  loadSavedName();
+  applyBranding();
+
+  setTimeout(() => {
+    if (window.innerWidth > 768 && !nameInput.value) nameInput.focus();
+  }, 600);
+});
+</script>
+
+</body>
+</html>
