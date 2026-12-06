@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<title>Dashboard Overview · Kaunselor e-MindCare</title>
+<meta name="description" content="e-MindCare Counsellor Dashboard — Pusat operasi utama Unit Bimbingan & Kaunseling SMK Syed Sirajuddin.">
+
+<!-- Favicon SVG Terbina -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230F766E'/%3E%3Cstop offset='100%25' stop-color='%234F46E5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 18c-6.6 0-12 5-12 11.2 0 3.8 2 7.2 5 9.2v5.6c0 1.2 1 2.2 2.2 2.2h9.6c1.2 0 2.2-1 2.2-2.2v-5.6c3-2 5-5.4 5-9.2C44 23 38.6 18 32 18z' fill='%23fff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+/* ═══════════════════════════════════════════════════
+   1. DESIGN TOKENS (MOODIFY INSPIRED PALETTE)
+   ═══════════════════════════════════════════════════ */
+:root {
+  --teal: #0F766E; --teal-light: #14B8A6;
+  --indigo: #4F46E5; --indigo-light: #6366F1;
+  --cyan: #06B6D4; --purple: #8B5CF6; --pink: #EC4899;
+  --emerald: #10B981; --amber: #F59E0B; --rose: #EF4444;
+
+  --bg: #F4F7FB;
+  --card: #FFFFFF;
+  --card-2: #F8FAFC;
+  --sidebar-bg: #0F172A;
+  --ink: #0F172A;
+  --ink-soft: #64748B;
+  --ink-light: #94A3B8;
+  --line: rgba(15, 23, 42, 0.08);
+  --shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+  --sidebar-w: 278px;
+}
+html[data-theme="dark"] {
+  --bg: #0B1120;
+  --card: #131E33;
+  --card-2: #182640;
+  --sidebar-bg: #080E1B;
+  --ink: #F1F5F9;
+  --ink-soft: #94A3B8;
+  --ink-light: #64748B;
+  --line: rgba(241, 245, 249, 0.1);
+  --shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg); color: var(--ink);
+  min-height: 100vh; line-height: 1.55; overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ═══════════════════════════════════════════════════
+   2. SIDEBAR (LINK KE PAGE MASING-MASING)
+   ═══════════════════════════════════════════════════ */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: var(--sidebar-w); flex-shrink: 0;
+  background: var(--sidebar-bg); color: #E2E8F0;
+  display: flex; flex-direction: column;
+  height: 100vh; position: fixed; left: 0; top: 0; z-index: 80;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  transition: transform 0.3s ease;
+}
+.sb-brand {
+  padding: 1.1rem 1.1rem 0.9rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.sb-logo {
+  width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal-light), var(--indigo));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 1.15rem; overflow: hidden;
+}
+.sb-logo img { width: 100%; height: 100%; object-fit: cover; }
+.sb-brand-text strong { display: block; font-family: 'Fraunces', serif; font-size: 1.02rem; font-weight: 900; color: #fff; line-height: 1.15; }
+.sb-brand-text span { font-size: 0.65rem; color: #5EEAD4; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; }
+
+.sb-search-box { padding: 0.65rem 0.8rem 0.25rem; }
+.sb-search-box input {
+  width: 100%; padding: 0.48rem 0.75rem; border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05);
+  color: #fff; font-size: 0.76rem; outline: none; font-family: inherit;
+}
+.sb-search-box input::placeholder { color: #64748B; }
+.sb-search-box input:focus { border-color: var(--teal-light); }
+
+.sb-nav { flex: 1; overflow-y: auto; padding: 0.4rem 0.7rem 1.5rem; }
+.sb-nav::-webkit-scrollbar { width: 5px; }
+.sb-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
+
+.sb-group {
+  font-size: 0.62rem; font-weight: 800; color: #64748B;
+  letter-spacing: 1.3px; text-transform: uppercase;
+  padding: 0.85rem 0.65rem 0.3rem;
+}
+.sb-item {
+  width: 100%; text-decoration: none; color: #94A3B8;
+  padding: 0.5rem 0.7rem; border-radius: 10px;
+  font-size: 0.79rem; font-weight: 600;
+  display: flex; align-items: center; gap: 0.6rem;
+  transition: all 0.2s; margin-bottom: 2px;
+}
+.sb-item i { width: 17px; text-align: center; font-size: 0.82rem; }
+.sb-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.sb-item.active {
+  background: linear-gradient(120deg, rgba(20, 184, 166, 0.24), rgba(99, 102, 241, 0.22));
+  color: #5EEAD4; font-weight: 700; box-shadow: inset 3px 0 0 var(--teal-light);
+}
+.sb-badge {
+  margin-left: auto; font-size: 0.62rem; font-weight: 800;
+  padding: 0.1rem 0.45rem; border-radius: 50px;
+  background: var(--rose); color: #fff;
+}
+
+.sb-footer {
+  padding: 0.8rem 0.95rem; border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; align-items: center; gap: 0.65rem;
+}
+.sb-profile-link { display: flex; align-items: center; gap: 0.65rem; flex: 1; min-width: 0; text-decoration: none; }
+.sb-avatar {
+  width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal-light), var(--indigo));
+  color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.sb-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.sb-profile-meta { flex: 1; min-width: 0; }
+.sb-profile-meta strong { display: block; font-size: 0.78rem; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-profile-meta span { font-size: 0.66rem; color: #5EEAD4; font-weight: 600; }
+.sb-logout {
+  width: 32px; height: 32px; border-radius: 9px; border: 1px solid rgba(239,68,68,0.3);
+  background: rgba(239,68,68,0.12); color: #FCA5A5; cursor: pointer;
+}
+.sb-logout:hover { background: var(--rose); color: #fff; }
+
+/* ═══════════════════════════════════════════════════
+   3. MAIN & TOPBAR
+   ═══════════════════════════════════════════════════ */
+.main { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  background: rgba(244, 247, 251, 0.85); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  padding: 0.78rem 1.4rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.9rem; flex-wrap: wrap;
+}
+html[data-theme="dark"] .topbar { background: rgba(11, 17, 32, 0.88); }
+
+.tb-left { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.tb-toggle {
+  display: none; width: 38px; height: 38px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.tb-title h1 { font-family: 'Fraunces', serif; font-size: 1.18rem; font-weight: 900; line-height: 1.15; }
+.tb-title p { font-size: 0.73rem; color: var(--ink-soft); }
+
+.tb-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.tb-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.38rem 0.75rem; border-radius: 50px;
+  background: var(--card); border: 1px solid var(--line);
+  font-size: 0.72rem; font-weight: 600; color: var(--ink-soft);
+}
+.tb-chip.clock { font-family: 'JetBrains Mono', monospace; color: var(--teal); font-weight: 700; }
+.tb-icon-btn {
+  width: 38px; height: 38px; border-radius: 11px;
+  background: var(--card); border: 1px solid var(--line); color: var(--ink);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  position: relative; text-decoration: none; transition: all 0.2s;
+}
+.tb-icon-btn:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+.notif-dot {
+  position: absolute; top: 7px; right: 7px; width: 8px; height: 8px;
+  background: var(--rose); border-radius: 50%; display: none;
+}
+
+.content { padding: 1.4rem; max-width: 1420px; width: 100%; margin: 0 auto; }
+
+/* ═══════════════════════════════════════════════════
+   4. OVERVIEW WIDGETS & MOODIFY CARDS
+   ═══════════════════════════════════════════════════ */
+.welcome-banner {
+  background: linear-gradient(135deg, #134E4A 0%, #0F766E 45%, #4338CA 100%);
+  border-radius: 24px; padding: 1.9rem 2rem; color: #fff;
+  margin-bottom: 1.35rem; position: relative; overflow: hidden;
+  box-shadow: 0 20px 50px -15px rgba(15, 118, 110, 0.45);
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+}
+.wb-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.25rem 0.75rem; border-radius: 50px;
+  background: rgba(255,255,255,0.16); font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 0.55rem;
+}
+.welcome-banner h2 { font-family: 'Fraunces', serif; font-size: clamp(1.35rem, 2.5vw, 1.85rem); font-weight: 900; line-height: 1.15; margin-bottom: 0.35rem; }
+.welcome-banner p { font-size: 0.86rem; color: rgba(255,255,255,0.86); max-width: 560px; }
+.wb-meta { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.wb-pill {
+  background: rgba(255,255,255,0.14); backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 14px;
+  padding: 0.6rem 0.9rem; font-size: 0.76rem; font-weight: 600;
+}
+
+.attention-bar {
+  display: none; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 16px; padding: 0.85rem 1.2rem; margin-bottom: 1.3rem;
+}
+.attention-bar strong { font-size: 0.88rem; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.95rem; margin-bottom: 1.3rem; }
+.kpi-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 1.1rem; box-shadow: var(--shadow); position: relative; overflow: hidden;
+  transition: transform 0.25s; text-decoration: none; color: inherit; display: block;
+}
+.kpi-card:hover { transform: translateY(-3px); }
+.kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--kc1, var(--teal)), var(--kc2, var(--indigo))); }
+.kpi-icon {
+  width: 38px; height: 38px; border-radius: 12px; margin-bottom: 0.7rem;
+  background: linear-gradient(135deg, var(--kc1, var(--teal)), var(--kc2, var(--indigo)));
+  color: #fff; display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+}
+.kpi-val { font-family: 'Fraunces', serif; font-size: 1.65rem; font-weight: 900; line-height: 1.05; }
+.kpi-lbl { font-size: 0.74rem; color: var(--ink-soft); font-weight: 600; margin-top: 0.2rem; }
+
+.grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.15rem; margin-bottom: 1.2rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.15rem; margin-bottom: 1.2rem; }
+
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 1.25rem; box-shadow: var(--shadow); margin-bottom: 1.2rem;
+}
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding-bottom: 0.8rem; margin-bottom: 0.95rem; border-bottom: 1px solid var(--line); flex-wrap: wrap;
+}
+.panel-title { font-size: 0.94rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
+.panel-title i { color: var(--teal); }
+
+.btn {
+  padding: 0.55rem 0.95rem; border-radius: 10px; border: none; text-decoration: none;
+  font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.45rem; transition: all 0.2s;
+}
+.btn-primary { background: linear-gradient(120deg, var(--teal), var(--indigo)); color: #fff; }
+.btn-secondary { background: var(--card-2); color: var(--ink); border: 1px solid var(--line); }
+.btn-sm { padding: 0.38rem 0.7rem; font-size: 0.72rem; border-radius: 8px; }
+
+/* Quick Actions */
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+.quick-link {
+  padding: 0.9rem; border-radius: 15px; border: 1px solid var(--line);
+  background: var(--card-2); color: var(--ink); text-decoration: none;
+  display: flex; flex-direction: column; gap: 0.4rem; transition: all 0.2s;
+}
+.quick-link:hover { border-color: var(--teal); transform: translateY(-2px); }
+.quick-link i { font-size: 1.1rem; color: var(--teal); }
+.quick-link strong { font-size: 0.8rem; }
+.quick-link span { font-size: 0.69rem; color: var(--ink-soft); }
+
+/* Week Calendar */
+.week-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem; margin-bottom: 0.9rem; }
+.day-cell {
+  text-align: center; padding: 0.55rem 0.25rem; border-radius: 12px;
+  background: var(--card-2); border: 1px solid var(--line); font-size: 0.75rem;
+}
+.day-cell.today { background: linear-gradient(135deg, var(--teal), var(--indigo)); color: #fff; border: none; }
+.day-cell .dn { font-size: 0.64rem; font-weight: 700; opacity: 0.75; }
+.day-cell .dnum { font-weight: 800; font-size: 0.92rem; }
+.day-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--amber); margin: 3px auto 0; }
+
+/* Bars */
+.chart-bars { display: flex; align-items: flex-end; gap: 0.6rem; height: 155px; padding-top: 0.8rem; }
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.35rem; height: 100%; justify-content: flex-end; }
+.chart-bar { width: 100%; max-width: 32px; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, var(--teal-light), var(--indigo)); min-height: 8px; transition: height 0.4s; }
+.chart-lbl { font-size: 0.68rem; color: var(--ink-soft); font-weight: 700; }
+
+/* Rows & Badges */
+.row-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+  padding: 0.72rem 0.85rem; border-radius: 13px; background: var(--card-2);
+  border: 1px solid var(--line); margin-bottom: 0.55rem; font-size: 0.82rem;
+  text-decoration: none; color: inherit;
+}
+.badge {
+  display: inline-flex; align-items: center; padding: 0.18rem 0.58rem; border-radius: 50px;
+  font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+}
+.badge.pending { background: rgba(245,158,11,0.16); color: var(--amber); }
+.badge.approved, .badge.active { background: rgba(16,185,129,0.16); color: var(--emerald); }
+.badge.tinggi { background: rgba(239,68,68,0.16); color: var(--rose); }
+.badge.info { background: rgba(79,70,229,0.15); color: var(--indigo-light); }
+
+/* Confirm Modal & Toast */
+.modal {
+  position: fixed; inset: 0; z-index: 9998; background: rgba(15,23,42,0.65);
+  backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 1.2rem;
+}
+.modal.active { display: flex; }
+.modal-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+  padding: 1.8rem; width: 100%; max-width: 400px; text-align: center; box-shadow: var(--shadow);
+}
+.toast-container { position: fixed; top: 1rem; right: 1rem; z-index: 9999; display: flex; flex-direction: column; gap: 0.55rem; }
+.toast {
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--emerald);
+  border-radius: 12px; padding: 0.85rem 1rem; min-width: 260px; max-width: 370px;
+  box-shadow: var(--shadow); font-size: 0.82rem; display: flex; gap: 0.65rem; align-items: flex-start;
+}
+.toast.error { border-left-color: var(--rose); }
+.toast.info { border-left-color: var(--cyan); }
+
+/* Mobile */
+.sb-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 75; }
+.sb-backdrop.active { display: block; }
+@media (max-width: 980px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .tb-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="sb-backdrop" id="sbBackdrop" onclick="toggleSidebar(false)"></div>
+
+<div class="app">
+  <!-- ═══════════════ SIDEBAR (SETIAP MENU KE HALAMAN SENDIRI) ═══════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-logo" id="sbLogo"><i class="fas fa-brain"></i></div>
+      <div class="sb-brand-text">
+        <strong id="sbBrandName">e-MindCare</strong>
+        <span>Counsellor Workspace</span>
+      </div>
+    </div>
+
+    <div class="sb-search-box">
+      <input type="text" id="sbFilter" placeholder="Cari halaman / modul...">
+    </div>
+
+    <nav class="sb-nav" id="sbNav">
+      <div class="sb-group">01 · MAIN</div>
+      <a href="dashboard-kaunselor.html" class="sb-item active"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="dashboard-notifications.html" class="sb-item"><i class="fas fa-bell"></i> Notifications Centre <span class="sb-badge" id="sbNotifBadge" style="display:none;">0</span></a>
+      <a href="dashboard-tasks.html" class="sb-item"><i class="fas fa-tasks"></i> My Tasks &amp; Reminders</a>
+
+      <div class="sb-group">02 · STUDENT MANAGEMENT</div>
+      <a href="dashboard-users.html" class="sb-item"><i class="fas fa-user-graduate"></i> Student Management</a>
+      <a href="dashboard-student-profile.html" class="sb-item"><i class="fas fa-id-badge"></i> Student Profile</a>
+      <a href="dashboard-parents.html" class="sb-item"><i class="fas fa-user-friends"></i> Parent &amp; Guardian</a>
+
+      <div class="sb-group">03 · COUNSELLING</div>
+      <a href="dashboard-cases.html" class="sb-item"><i class="fas fa-folder-open"></i> Counselling Case Mgmt</a>
+      <a href="dashboard-appointments.html" class="sb-item"><i class="fas fa-calendar-check"></i> Appointment Mgmt <span class="sb-badge" id="pendingBadge" style="display:none;">0</span></a>
+      <a href="dashboard-sessions.html" class="sb-item"><i class="fas fa-notes-medical"></i> Session Records</a>
+      <a href="dashboard-followups.html" class="sb-item"><i class="fas fa-redo"></i> Follow-Up Management</a>
+      <a href="dashboard-calendar.html" class="sb-item"><i class="fas fa-calendar-alt"></i> Counselling Calendar</a>
+      <a href="dashboard-rooms.html" class="sb-item"><i class="fas fa-door-open"></i> Room Management</a>
+
+      <div class="sb-group">04 · STUDENT WELLNESS</div>
+      <a href="dashboard-wellness.html" class="sb-item"><i class="fas fa-heart"></i> Student Wellness</a>
+      <a href="dashboard-mood.html" class="sb-item"><i class="fas fa-smile"></i> Mood Check-In</a>
+      <a href="dashboard-inventories.html" class="sb-item"><i class="fas fa-clipboard-check"></i> Psychometric &amp; Ujian</a>
+      <a href="dashboard-mindfulness.html" class="sb-item"><i class="fas fa-spa"></i> Mindfulness &amp; Self-Help</a>
+
+      <div class="sb-group">05 · CAREERPATH</div>
+      <a href="dashboard-careerpath.html" class="sb-item"><i class="fas fa-chart-area"></i> CareerPath Dashboard</a>
+      <a href="dashboard-careers.html" class="sb-item"><i class="fas fa-briefcase"></i> Career Information</a>
+      <a href="dashboard-education.html" class="sb-item"><i class="fas fa-university"></i> Education Pathways</a>
+      <a href="dashboard-career-interest.html" class="sb-item"><i class="fas fa-compass"></i> Career Interest</a>
+
+      <div class="sb-group">06 · TEROKA</div>
+      <a href="dashboard-teroka.html" class="sb-item"><i class="fas fa-globe"></i> Teroka Dashboard</a>
+      <a href="dashboard-teroka-content.html" class="sb-item"><i class="fas fa-newspaper"></i> Content Management</a>
+      <a href="dashboard-teroka-chatbot.html" class="sb-item"><i class="fas fa-comments"></i> AI Chatbox Management</a>
+      <a href="dashboard-teroka-direction.html" class="sb-item"><i class="fas fa-signs-post"></i> Direction Discovery</a>
+
+      <div class="sb-group">07 · PROGRAM &amp; EVENTS</div>
+      <a href="dashboard-programs.html" class="sb-item"><i class="fas fa-calendar-plus"></i> Program Management</a>
+      <a href="dashboard-participants.html" class="sb-item"><i class="fas fa-users"></i> Participant Management</a>
+      <a href="dashboard-attendance.html" class="sb-item"><i class="fas fa-qrcode"></i> Attendance (QR)</a>
+      <a href="dashboard-certificates.html" class="sb-item"><i class="fas fa-certificate"></i> Certificate Management</a>
+      <a href="dashboard-program-feedback.html" class="sb-item"><i class="fas fa-star"></i> Program Feedback</a>
+
+      <div class="sb-group">08 · WEBSITE MANAGEMENT</div>
+      <a href="dashboard-sunting-laman.html" class="sb-item"><i class="fas fa-desktop"></i> Website Dashboard</a>
+      <a href="dashboard-pages.html" class="sb-item"><i class="fas fa-file-alt"></i> Page Management</a>
+      <a href="dashboard-page-builder.html" class="sb-item"><i class="fas fa-layer-group"></i> Visual Page Builder</a>
+      <a href="dashboard-components.html" class="sb-item"><i class="fas fa-puzzle-piece"></i> Component Library</a>
+      <a href="dashboard-navigation.html" class="sb-item"><i class="fas fa-bars"></i> Navigation Manager</a>
+      <a href="dashboard-header-footer.html" class="sb-item"><i class="fas fa-window-maximize"></i> Header &amp; Footer</a>
+      <a href="dashboard-theme.html" class="sb-item"><i class="fas fa-palette"></i> Theme &amp; Appearance</a>
+      <a href="dashboard-iklan.html?tab=banners" class="sb-item"><i class="fas fa-ad"></i> Banner &amp; Advertisement</a>
+      <a href="dashboard-popups.html" class="sb-item"><i class="fas fa-window-restore"></i> Popup &amp; Announcement</a>
+      <a href="dashboard-seo.html" class="sb-item"><i class="fas fa-search"></i> SEO Management</a>
+      <a href="dashboard-version-history.html" class="sb-item"><i class="fas fa-history"></i> Version History</a>
+
+      <div class="sb-group">09 · RESOURCE CENTRE</div>
+      <a href="dashboard-resources.html" class="sb-item"><i class="fas fa-book-open"></i> Resource Centre</a>
+      <a href="dashboard-articles.html" class="sb-item"><i class="fas fa-pen-nib"></i> Article Management</a>
+      <a href="dashboard-galeri.html" class="sb-item"><i class="fas fa-images"></i> Gallery &amp; Media</a>
+
+      <div class="sb-group">10 · FORM &amp; SURVEY</div>
+      <a href="dashboard-form-builder.html" class="sb-item"><i class="fas fa-wpforms"></i> Form Builder</a>
+      <a href="dashboard-surveys.html" class="sb-item"><i class="fas fa-poll"></i> Survey Management</a>
+      <a href="dashboard-responses.html" class="sb-item"><i class="fas fa-inbox"></i> Response Management</a>
+
+      <div class="sb-group">11 · COMMUNICATION</div>
+      <a href="dashboard-iklan.html?tab=announcements" class="sb-item"><i class="fas fa-bullhorn"></i> Announcement Manager</a>
+      <a href="dashboard-comm-notifications.html" class="sb-item"><i class="fas fa-paper-plane"></i> Notification Manager</a>
+      <a href="dashboard-contact.html" class="sb-item"><i class="fas fa-envelope-open-text"></i> Communication History</a>
+
+      <div class="sb-group">12 · COLLABORATION</div>
+      <a href="dashboard-iklan.html?tab=collabs" class="sb-item"><i class="fas fa-handshake"></i> External Collaboration</a>
+      <a href="dashboard-collab-activities.html" class="sb-item"><i class="fas fa-project-diagram"></i> Collaboration Activities</a>
+
+      <div class="sb-group">13 · AI WORKSPACE</div>
+      <a href="dashboard-ai.html" class="sb-item"><i class="fas fa-robot"></i> AI Assistant</a>
+      <a href="dashboard-ai-report.html" class="sb-item"><i class="fas fa-file-medical-alt"></i> AI Report Assistant</a>
+      <a href="dashboard-ai-content.html" class="sb-item"><i class="fas fa-magic"></i> AI Content Generator</a>
+      <a href="dashboard-ai-page.html" class="sb-item"><i class="fas fa-wand-magic-sparkles"></i> AI Page Builder</a>
+      <a href="dashboard-ai-form.html" class="sb-item"><i class="fas fa-list-check"></i> AI Form Assistant</a>
+      <a href="dashboard-ai-knowledge.html" class="sb-item"><i class="fas fa-brain"></i> AI Knowledge Assistant</a>
+
+      <div class="sb-group">14 · REPORTS &amp; ANALYTICS</div>
+      <a href="dashboard-analytics.html?tab=counselling" class="sb-item"><i class="fas fa-chart-pie"></i> Counselling Reports</a>
+      <a href="dashboard-analytics.html?tab=students" class="sb-item"><i class="fas fa-user-chart"></i> Student Reports</a>
+      <a href="dashboard-analytics.html?tab=programs" class="sb-item"><i class="fas fa-chart-bar"></i> Program Reports</a>
+      <a href="dashboard-analytics.html?tab=website" class="sb-item"><i class="fas fa-chart-line"></i> Website Reports</a>
+      <a href="dashboard-export.html" class="sb-item"><i class="fas fa-file-export"></i> Export &amp; Document</a>
+
+      <div class="sb-group">15 · PERSONAL WORKSPACE</div>
+      <a href="dashboard-profile.html" class="sb-item"><i class="fas fa-user-tie"></i> Counsellor Profile</a>
+      <a href="dashboard-settings.html" class="sb-item"><i class="fas fa-cog"></i> Personal Settings</a>
+      <a href="dashboard-workflows.html" class="sb-item"><i class="fas fa-bolt"></i> Workflow Automation</a>
+      <a href="dashboard-approvals.html" class="sb-item"><i class="fas fa-check-circle"></i> Approval Management</a>
+      <a href="dashboard-staff-collab.html" class="sb-item"><i class="fas fa-users-cog"></i> Staff Collaboration</a>
+      <a href="dashboard-diaries.html" class="sb-item"><i class="fas fa-book"></i> Knowledge &amp; Notebook</a>
+    </nav>
+
+    <div class="sb-footer">
+      <a href="dashboard-profile.html" class="sb-profile-link">
+        <div class="sb-avatar" id="sbAvatar">K</div>
+        <div class="sb-profile-meta">
+          <strong id="sbProfileName">Kaunselor UBK</strong>
+          <span>● Kaunselor Berdaftar</span>
+        </div>
+      </a>
+      <button class="sb-logout" onclick="logout()" title="Log Keluar"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN OVERVIEW PAGE ═══════════════ -->
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button class="tb-toggle" onclick="toggleSidebar(true)" aria-label="Buka Menu"><i class="fas fa-bars"></i></button>
+        <div class="tb-title">
+          <h1>Dashboard Overview</h1>
+          <p>Ringkasan keseluruhan operasi Unit Bimbingan &amp; Kaunseling SEMSIRA</p>
+        </div>
+      </div>
+      <div class="tb-right">
+        <div class="tb-chip clock"><i class="fas fa-clock"></i> <span id="liveClock">--:--:--</span></div>
+        <div class="tb-chip"><i class="fas fa-calendar"></i> <span id="liveDate">—</span></div>
+        <div class="tb-chip"><i class="fas fa-moon" style="color:var(--emerald);"></i> <span id="liveHijri">—</span></div>
+        <a href="dashboard-notifications.html" class="tb-icon-btn" title="Notifications Centre"><i class="fas fa-bell"></i><span class="notif-dot" id="topNotifDot"></span></a>
+        <button class="tb-icon-btn" id="themeToggle" title="Tukar Tema"><i class="fas fa-moon"></i></button>
+        <button class="tb-icon-btn" onclick="refreshAll()" title="Muat Semula Data"><i class="fas fa-sync-alt"></i></button>
+        <a href="index.html" class="tb-icon-btn" title="Portal Awam"><i class="fas fa-external-link-alt"></i></a>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- Welcome Banner -->
+      <section class="welcome-banner">
+        <div>
+          <div class="wb-badge"><i class="fas fa-sparkles"></i> Counsellor Overview · e-MindCare</div>
+          <h2><span id="welcomeGreeting">Selamat Pagi</span>, <span id="welcomeName">Kaunselor</span>!</h2>
+          <p>Anda mempunyai <strong id="welcomeTaskCount">0</strong> permohonan kaunseling menunggu kelulusan, <strong id="welcomeTodayCount">0</strong> tempahan hari ini, dan <strong id="welcomeCaseCount">0</strong> kes aktif.</p>
+        </div>
+        <div class="wb-meta">
+          <div class="wb-pill"><i class="fas fa-cloud-sun"></i> <span id="liveWeather">Perlis · 28°C</span></div>
+          <div class="wb-pill"><i class="fas fa-calendar-day"></i> <span id="welcomeDate">—</span></div>
+        </div>
+      </section>
+
+      <!-- Attention Bar -->
+      <div class="attention-bar" id="attentionBanner">
+        <div><strong id="attentionTitle">Anda mempunyai permohonan temujanji menunggu kelulusan</strong></div>
+        <a href="dashboard-appointments.html" class="btn btn-primary btn-sm"><i class="fas fa-check"></i> Semak Permohonan</a>
+      </div>
+
+      <!-- 8 KPI Cards (Seksyen A.1) -->
+      <section class="kpi-grid">
+        <a href="dashboard-users.html" class="kpi-card" style="--kc1:#0F766E;--kc2:#14B8A6;">
+          <div class="kpi-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="kpi-val" id="statMurid">0</div>
+          <div class="kpi-lbl">Jumlah Pelajar</div>
+        </a>
+        <a href="dashboard-appointments.html" class="kpi-card" style="--kc1:#F59E0B;--kc2:#EC4899;">
+          <div class="kpi-icon"><i class="fas fa-hourglass-half"></i></div>
+          <div class="kpi-val" id="statPending">0</div>
+          <div class="kpi-lbl">Permohonan Kaunseling</div>
+        </a>
+        <a href="dashboard-sessions.html" class="kpi-card" style="--kc1:#4F46E5;--kc2:#6366F1;">
+          <div class="kpi-icon"><i class="fas fa-comments"></i></div>
+          <div class="kpi-val" id="statSesi">0</div>
+          <div class="kpi-lbl">Jumlah Sesi Kaunseling</div>
+        </a>
+        <a href="dashboard-calendar.html" class="kpi-card" style="--kc1:#06B6D4;--kc2:#0F766E;">
+          <div class="kpi-icon"><i class="fas fa-calendar-day"></i></div>
+          <div class="kpi-val" id="statToday">0</div>
+          <div class="kpi-lbl">Tempahan Hari Ini</div>
+        </a>
+        <a href="dashboard-appointments.html" class="kpi-card" style="--kc1:#8B5CF6;--kc2:#6366F1;">
+          <div class="kpi-icon"><i class="fas fa-calendar-alt"></i></div>
+          <div class="kpi-val" id="statUpcoming">0</div>
+          <div class="kpi-lbl">Tempahan Akan Datang</div>
+        </a>
+        <a href="dashboard-cases.html" class="kpi-card" style="--kc1:#EC4899;--kc2:#EF4444;">
+          <div class="kpi-icon"><i class="fas fa-folder-open"></i></div>
+          <div class="kpi-val" id="statCases">0</div>
+          <div class="kpi-lbl">Kes Aktif</div>
+        </a>
+        <a href="dashboard-followups.html" class="kpi-card" style="--kc1:#EF4444;--kc2:#F59E0B;">
+          <div class="kpi-icon"><i class="fas fa-redo"></i></div>
+          <div class="kpi-val" id="statFollowUp">0</div>
+          <div class="kpi-lbl">Perlu Tindakan Susulan</div>
+        </a>
+        <a href="dashboard-programs.html" class="kpi-card" style="--kc1:#10B981;--kc2:#14B8A6;">
+          <div class="kpi-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="kpi-val" id="statPrograms">0</div>
+          <div class="kpi-lbl">Program &amp; Aktiviti</div>
+        </a>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="panel">
+        <div class="panel-head"><div class="panel-title"><i class="fas fa-bolt"></i> Quick Actions · Pintasan Fungsi</div></div>
+        <div class="quick-grid">
+          <a href="dashboard-cases.html" class="quick-link"><i class="fas fa-plus-circle"></i><strong>Daftar Kes Baharu</strong><span>Buka fail kes &amp; rujukan</span></a>
+          <a href="dashboard-appointments.html" class="quick-link"><i class="fas fa-calendar-check"></i><strong>Urus Temujanji</strong><span>Terima atau jadual semula</span></a>
+          <a href="dashboard-sessions.html" class="quick-link"><i class="fas fa-notes-medical"></i><strong>Catatan Sesi</strong><span>Rekod sesi kaunseling</span></a>
+          <a href="dashboard-tasks.html" class="quick-link"><i class="fas fa-tasks"></i><strong>Tugasan &amp; Peringatan</strong><span>Urus senarai kerja UBK</span></a>
+          <a href="dashboard-page-builder.html" class="quick-link"><i class="fas fa-layer-group"></i><strong>Visual Page Builder</strong><span>Sunting website tanpa kod</span></a>
+          <a href="dashboard-ai.html" class="quick-link"><i class="fas fa-robot"></i><strong>AI Counsellor Assistant</strong><span>Draf laporan &amp; artikel</span></a>
+        </div>
+      </section>
+
+      <!-- Aktiviti Terkini + Kalendar Mingguan -->
+      <section class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-stream"></i> Aktiviti &amp; Permohonan Terkini</div>
+            <a href="dashboard-appointments.html" class="btn btn-sm btn-secondary">Lihat Semua</a>
+          </div>
+          <div id="recentActivity"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-calendar-week"></i> Kalendar Aktiviti Minggu Ini</div>
+            <a href="dashboard-calendar.html" class="btn btn-sm btn-secondary">Kalendar Penuh</a>
+          </div>
+          <div class="week-cal" id="weekCalendar"></div>
+          <div id="weekEvents"></div>
+        </div>
+      </section>
+
+      <!-- Ringkasan Statistik Portal / Wellness / CareerPath + Tugasan + Notifikasi -->
+      <section class="grid-3">
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-chart-bar"></i> Ringkasan Laporan</div>
+            <div style="display:flex;gap:0.3rem;">
+              <button class="btn btn-sm btn-primary" onclick="renderSummaryChart('week')">Mingguan</button>
+              <button class="btn btn-sm btn-secondary" onclick="renderSummaryChart('month')">Bulanan</button>
+            </div>
+          </div>
+          <div class="chart-bars" id="summaryChart"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.9rem;">
+            <a href="dashboard-mood.html" class="row-item" style="margin:0;"><span><i class="fas fa-smile" style="color:var(--emerald);"></i> Wellness</span><strong id="statWellness">0</strong></a>
+            <a href="dashboard-careerpath.html" class="row-item" style="margin:0;"><span><i class="fas fa-briefcase" style="color:var(--indigo);"></i> CareerPath</span><strong id="statCareer">0</strong></a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-check-square"></i> Tugasan Perlu Diselesaikan</div>
+            <a href="dashboard-tasks.html" class="btn btn-sm btn-secondary">Urus</a>
+          </div>
+          <div id="overviewTasks"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-bell"></i> Notifikasi Penting</div>
+            <a href="dashboard-notifications.html" class="btn btn-sm btn-secondary">Semua</a>
+          </div>
+          <div id="importantNotifs"></div>
+        </div>
+      </section>
+
+      <!-- Tip Kaunselor Hari Ini -->
+      <section class="panel" style="background:linear-gradient(135deg,rgba(15,118,110,0.08),rgba(79,70,229,0.08));">
+        <div class="panel-head">
+          <div class="panel-title"><i class="fas fa-lightbulb" style="color:var(--amber);"></i> Tip Kaunselor Hari Ini</div>
+          <span id="tipsDate" style="font-size:0.75rem;color:var(--ink-soft);font-weight:700;"></span>
+        </div>
+        <p id="tipsBody" style="font-size:0.9rem;line-height:1.7;"></p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Confirm Logout Modal -->
+<div class="modal" id="confirmModal">
+  <div class="modal-card">
+    <h3 style="font-family:'Fraunces',serif;margin-bottom:0.4rem;">Log Keluar?</h3>
+    <p style="font-size:0.84rem;color:var(--ink-soft);margin-bottom:1.3rem;">Anda akan dikembalikan ke halaman log masuk e-MindCare.</p>
+    <div style="display:flex;gap:0.6rem;">
+      <button class="btn btn-secondary" style="flex:1;justify-content:center;" onclick="closeConfirmModal()">Batal</button>
+      <button class="btn btn-primary" style="flex:1;justify-content:center;background:var(--rose);" onclick="confirmLogout()">Ya, Log Keluar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ═══════════════════════════════════════════════════
+     FIREBASE SDK BARU (emindcareversion2) + OVERVIEW LOGIC
+     ═══════════════════════════════════════════════════ -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, updateDoc, collection, getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAfXO8zWkBvBQUxTx4tNnuTx0lX7D_dgyE",
+  authDomain: "emindcareversion2.firebaseapp.com",
+  projectId: "emindcareversion2",
+  storageBucket: "emindcareversion2.firebasestorage.app",
+  messagingSenderId: "918688001032",
+  appId: "1:918688001032:web:31f7a12c02127d13edf5bd",
+  measurementId: "G-ZCDQ8Z705C"
+};
+
+const SESSION_KEY = 'emindcare_session';
+const TIPS = [
+  "Setiap murid membawa cerita berbeza. <strong>Dengar dengan hati</strong> — kehadiran anda mungkin satu-satunya ruang selamat mereka hari ini.",
+  "Beri perhatian kepada <strong>perubahan tingkah laku</strong> kecil; dokumentasi yang rapi membantu melihat perkembangan pelajar.",
+  "Ambil masa untuk menjaga kesejahteraan diri sendiri. Kaunselor yang tenang mampu membimbing dengan lebih berkesan.",
+  "Mulakan setiap sesi dengan <strong>soalan terbuka</strong> dan beri ruang kepada murid untuk bercerita dengan rentak mereka."
+];
+
+const app = initializeApp(firebaseConfig);
+const analytics = typeof window !== "undefined" ? getAnalytics(app) : null;
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let allTasks = [];
+
+/* ═══════ AUTH GUARD ═══════ */
+function authGuard() {
+  const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
+  if (!raw) { window.location.href = 'login.html'; return false; }
+  try {
+    const s = JSON.parse(raw);
+    if (s.role !== 'kaunselor') {
+      const map = { guru: 'dashboard-guru.html', murid: 'dashboard-murid.html' };
+      window.location.href = map[s.role] || 'login.html';
+      return false;
+    }
+    currentUser = s;
+    return true;
+  } catch {
+    localStorage.removeItem(SESSION_KEY);
+    window.location.href = 'login.html';
+    return false;
+  }
+}
+
+/* ═══════ CLOCK, WEATHER, THEME & SIDEBAR SEARCH ═══════ */
+function initWidgets() {
+  if (localStorage.getItem('emc_theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+  }
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('emc_theme', next);
+    document.getElementById('themeToggle').innerHTML = next === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+  });
+
+  const tick = () => {
+    const now = new Date(), tz = 'Asia/Kuala_Lumpur';
+    document.getElementById('liveClock').textContent = now.toLocaleTimeString('ms-MY', { timeZone: tz, hour12: true });
+    const dStr = now.toLocaleDateString('ms-MY', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    document.getElementById('liveDate').textContent = dStr;
+    document.getElementById('welcomeDate').textContent = dStr;
+    try {
+      const h = new Intl.DateTimeFormat('en-TN-u-ca-islamic', { timeZone: tz, day: 'numeric', month: 'short', year: 'numeric' }).format(now);
+      document.getElementById('liveHijri').textContent = h + 'H';
+    } catch {}
+  };
+  tick(); setInterval(tick, 1000);
+
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=6.4414&longitude=100.1986&current=temperature_2m&timezone=Asia%2FKuala_Lumpur')
+    .then(r => r.json()).then(d => {
+      document.getElementById('liveWeather').textContent = `Perlis · ${Math.round(d.current.temperature_2m)}°C`;
+    }).catch(() => {});
+}
+
+function toggleSidebar(open) {
+  document.getElementById('sidebar').classList.toggle('open', open);
+  document.getElementById('sbBackdrop').classList.toggle('active', open);
+}
+
+document.getElementById('sbFilter').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('#sbNav .sb-item').forEach(a => {
+    a.style.display = a.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+  });
+});
+
+/* ═══════ LOAD OVERVIEW DATA ═══════ */
+async function safeGetAll(coll) {
+  try {
+    const snap = await getDocs(collection(db, coll));
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch { return []; }
+}
+
+async function refreshAll() {
+  const [users, appts, cases, sessions, followups, programs, tasks, moods, careers] = await Promise.all([
+    safeGetAll('users'), safeGetAll('appointments'), safeGetAll('counselling_cases'),
+    safeGetAll('session_records'), safeGetAll('follow_ups'), safeGetAll('programs'),
+    safeGetAll('tasks'), safeGetAll('mood_checkins'), safeGetAll('careers')
+  ]);
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const students = users.filter(u => (u.role || 'murid') === 'murid');
+  const pending = appts.filter(a => (a.status || 'pending') === 'pending');
+  const todayAppts = appts.filter(a => a.appointmentDate === todayKey);
+  const upcomingAppts = appts.filter(a => a.appointmentDate && a.appointmentDate > todayKey);
+  const activeCases = cases.filter(c => (c.Status || c.status || '').toLowerCase() !== 'ditutup');
+  const pendingFollow = followups.filter(f => (f.Status || f.status || '').toLowerCase() !== 'selesai');
+
+  document.getElementById('statMurid').textContent = students.length;
+  document.getElementById('statPending').textContent = pending.length;
+  document.getElementById('statSesi').textContent = sessions.length;
+  document.getElementById('statToday').textContent = todayAppts.length;
+  document.getElementById('statUpcoming').textContent = upcomingAppts.length;
+  document.getElementById('statCases').textContent = activeCases.length;
+  document.getElementById('statFollowUp').textContent = pendingFollow.length;
+  document.getElementById('statPrograms').textContent = programs.length;
+  document.getElementById('statWellness').textContent = moods.length;
+  document.getElementById('statCareer').textContent = careers.length;
+
+  document.getElementById('welcomeTaskCount').textContent = pending.length;
+  document.getElementById('welcomeTodayCount').textContent = todayAppts.length;
+  document.getElementById('welcomeCaseCount').textContent = activeCases.length;
+
+  const badge = document.getElementById('pendingBadge');
+  badge.style.display = pending.length ? 'inline-block' : 'none';
+  badge.textContent = pending.length;
+
+  const sbNotif = document.getElementById('sbNotifBadge');
+  sbNotif.style.display = pending.length ? 'inline-block' : 'none';
+  sbNotif.textContent = pending.length;
+  document.getElementById('topNotifDot').style.display = pending.length ? 'block' : 'none';
+
+  document.getElementById('attentionBanner').style.display = pending.length ? 'flex' : 'none';
+  document.getElementById('attentionTitle').textContent = `Anda mempunyai ${pending.length} permohonan kaunseling menunggu kelulusan`;
+
+  // Aktiviti terkini
+  document.getElementById('recentActivity').innerHTML = appts.length
+    ? appts.slice(0, 5).map(a => `
+        <a href="dashboard-appointments.html" class="row-item">
+          <div><strong>${escapeHtml(a.studentName || 'Pelajar')}</strong><br><small style="color:var(--ink-soft);">${escapeHtml(a.reason || 'Kaunseling')}</small></div>
+          <span class="badge ${a.status || 'pending'}">${escapeHtml(a.status || 'pending')}</span>
+        </a>`).join('')
+    : `<p style="color:var(--ink-soft);font-size:0.84rem;">Belum ada permohonan kaunseling direkodkan.</p>`;
+
+  // Kalendar Mingguan
+  renderWeekCalendar(appts);
+
+  // Tugasan & Notifikasi Penting
+  allTasks = tasks.filter(t => !t.done);
+  renderOverviewTasks();
+
+  document.getElementById('importantNotifs').innerHTML = pending.length
+    ? pending.slice(0, 4).map(a => `
+        <a href="dashboard-appointments.html" class="row-item">
+          <span><i class="fas fa-bell" style="color:var(--amber);margin-right:0.4rem;"></i> <strong>${escapeHtml(a.studentName || 'Pelajar')}</strong> memohon sesi</span>
+          <small>${escapeHtml(a.appointmentDate || '')}</small>
+        </a>`).join('')
+    : `<p style="color:var(--ink-soft);font-size:0.84rem;">Tiada notifikasi baharu buat masa ini.</p>`;
+}
+
+function renderWeekCalendar(appts) {
+  const now = new Date(), dayShort = ['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'];
+  const start = new Date(now);
+  start.setDate(now.getDate() - (now.getDay() === 0 ? 6 : now.getDay() - 1));
+  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(start); d.setDate(start.getDate() + i); return d; });
+
+  document.getElementById('weekCalendar').innerHTML = days.map((d, i) => {
+    const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const has = appts.some(a => a.appointmentDate === key);
+    return `<div class="day-cell ${d.toDateString() === now.toDateString() ? 'today' : ''}"><div class="dn">${dayShort[i]}</div><div class="dnum">${d.getDate()}</div>${has ? '<div class="day-dot"></div>' : ''}</div>`;
+  }).join('');
+
+  const list = appts.slice(0, 3);
+  document.getElementById('weekEvents').innerHTML = list.length
+    ? list.map(a => `<a href="dashboard-appointments.html" class="row-item"><span><strong>${escapeHtml(a.appointmentTime || '—')}</strong> · ${escapeHtml(a.studentName || 'Pelajar')}</span><small>${escapeHtml(a.appointmentDate || '')}</small></a>`).join('')
+    : `<p style="color:var(--ink-soft);font-size:0.82rem;">Tiada sesi dijadualkan minggu ini.</p>`;
+}
+
+function renderOverviewTasks() {
+  document.getElementById('overviewTasks').innerHTML = allTasks.length
+    ? allTasks.slice(0, 4).map(t => `
+        <div class="row-item">
+          <label style="display:flex;align-items:center;gap:0.55rem;cursor:pointer;">
+            <input type="checkbox" onchange="toggleQuickTask('${t.id}', this.checked)">
+            <span>${escapeHtml(t.title || 'Tugasan')}</span>
+          </label>
+          <span class="badge ${t.prio === 'tinggi' ? 'tinggi' : 'info'}">${escapeHtml(t.due || t.prio || 'Aktif')}</span>
+        </div>`).join('')
+    : `<p style="color:var(--ink-soft);font-size:0.84rem;">Tiada tugasan tertunggak.</p>`;
+}
+
+async function toggleQuickTask(id, done) {
+  await updateDoc(doc(db, 'tasks', id), { done });
+  allTasks = allTasks.filter(t => t.id !== id);
+  renderOverviewTasks();
+  showToast('Selesai', 'Tugasan ditandakan selesai.', 'success');
+}
+
+function renderSummaryChart(mode) {
+  const data = mode === 'month'
+    ? [['Jul',50],['Ogs',68],['Sep',75],['Okt',88],['Nov',92],['Dis',84]]
+    : [['Isn',60],['Sel',78],['Rab',90],['Kha',82],['Jum',65],['Sab',30],['Ahd',45]];
+  document.getElementById('summaryChart').innerHTML = data.map(([l, v]) => `
+    <div class="chart-col"><div class="chart-bar" style="height:${v}%;" title="${l}: ${v}%"></div><span class="chart-lbl">${l}</span></div>`).join('');
+}
+
+/* ═══════ BRANDING, LOGOUT & UTILS ═══════ */
+async function applyBranding() {
+  try {
+    const [cfgSnap, landSnap] = await Promise.all([getDoc(doc(db, 'siteConfig', 'main')), getDoc(doc(db, 'site_settings', 'landing_page'))]);
+    const b = landSnap.exists() ? landSnap.data() : (cfgSnap.exists() ? cfgSnap.data().branding : null);
+    if (!b) return;
+    if (b.siteName || b.name) document.getElementById('sbBrandName').textContent = b.siteName || b.name;
+    if (b.logoUrl) document.getElementById('sbLogo').innerHTML = `<img src="${b.logoUrl}" alt="Logo">`;
+    if (b.faviconUrl) {
+      const link = document.querySelector("link[rel~='icon']");
+      if (link) link.href = b.faviconUrl;
+    }
+  } catch {}
+}
+
+function logout() { document.getElementById('confirmModal').classList.add('active'); }
+function closeConfirmModal() { document.getElementById('confirmModal').classList.remove('active'); }
+function confirmLogout() {
+  localStorage.removeItem(SESSION_KEY);
+  sessionStorage.removeItem(SESSION_KEY);
+  window.location.href = 'login.html';
+}
+function escapeHtml(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+function showToast(title, msg, type = 'success') {
+  const c = document.getElementById('toastContainer');
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="fas fa-info-circle" style="margin-top:3px;"></i><div><strong>${escapeHtml(title)}</strong><div style="font-size:0.75rem;color:var(--ink-soft);">${escapeHtml(msg)}</div></div>`;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+Object.assign(window, { toggleSidebar, refreshAll, logout, closeConfirmModal, confirmLogout, toggleQuickTask, renderSummaryChart });
+
+window.addEventListener('load', () => {
+  if (!authGuard()) return;
+  initWidgets();
+  document.getElementById('sbProfileName').textContent = currentUser.fullName || 'Kaunselor';
+  document.getElementById('sbAvatar').innerHTML = currentUser.avatarUrl
+    ? `<img src="${currentUser.avatarUrl}" alt="">`
+    : (currentUser.fullName || 'K').charAt(0).toUpperCase();
+
+  const h = new Date().getHours();
+  document.getElementById('welcomeGreeting').textContent = h < 12 ? 'Selamat Pagi' : h < 15 ? 'Selamat Tengah Hari' : h < 19 ? 'Selamat Petang' : 'Selamat Malam';
+  document.getElementById('welcomeName').textContent = (currentUser.fullName || 'Kaunselor').split(' ').slice(0, 2).join(' ');
+
+  const days = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+  document.getElementById('tipsBody').innerHTML = TIPS[new Date().getDate() % TIPS.length];
+  document.getElementById('tipsDate').textContent = `Untuk hari ${days[new Date().getDay()]}`;
+
+  renderSummaryChart('week');
+  applyBranding();
+  refreshAll();
+});
+</script>
+</body>
+</html>
